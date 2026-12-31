@@ -1,0 +1,21 @@
+stages:
+  generate_data:
+    cmd: python -m src.data.synthetic_generator
+    deps:
+      - src/data/synthetic_generator.py
+    outs:
+      - data/train_claims.json
+      - data/val_claims.json
+      - data/golden_set.json
+      - data/demo_samples.json
+  train_and_eval:
+    cmd: python -m src.eval.eval_harness
+    deps:
+      - src/models/baselines.py
+      - src/models/fraud_detector.py
+      - src/eval/eval_harness.py
+      - data/train_claims.json
+      - data/golden_set.json
+    outs:
+      - data/fraud_model.json
+      - data/eval_report.json

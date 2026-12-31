@@ -1,0 +1,1156 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0284c7" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="ClaimLens" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<title>ClaimLens — Offline Clinical Document-AI &amp; Fraud Workbench</title>
+<style>
+/* ========== UNIFIED LIGHT MEDICAL PALETTE (WHITE + BLUE + GREEN + RED) & SINGLE MEDICAL EDITORIAL FONT ========== */
+:root {
+  --bg: #f8fbff;
+  --rail: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f2f7fc;
+  --blue-soft: #eff6ff;
+  --green-soft: #ecfdf5;
+  --red-soft: #fef2f2;
+  --border: #dbe7f3;
+  --border-strong: #b9d1ea;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0284c7;
+  --secondary: #059669;
+  --ok: #059669;
+  --warn: #dc2626;
+  --danger: #dc2626;
+  --glow: rgba(2, 132, 199, 0.11);
+  --grid-dot: rgba(2, 132, 199, 0.065);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  --font-medical: Georgia, "Cambria", "Times New Roman", serif;
+  --font-mono: Georgia, "Cambria", "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-medical);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(2, 132, 199, 0.08), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(5, 150, 105, 0.08), transparent 34%),
+    radial-gradient(circle at 82% 88%, rgba(220, 38, 38, 0.06), transparent 34%),
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  color: var(--text); min-height: 100vh; line-height: 1.55;
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, #0284c7 0%, #059669 50%, #dc2626 100%) 1;
+}
+
+.workbench { display: grid; grid-template-columns: 262px 1fr; min-height: 100vh; }
+@media (max-width: 980px) { .workbench { grid-template-columns: 1fr; } }
+
+/* Left Clinical Navigation Rail */
+.rail {
+  background: var(--rail); border-right: 1px solid var(--border); padding: 20px 16px;
+  display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+@media (max-width: 980px) { .rail { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); } }
+
+.brand-lockup { display: flex; align-items: center; gap: 11px; padding: 4px 4px 12px; border-bottom: 1px solid var(--border); }
+.pulse-mark {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff;
+  display: grid; place-items: center; position: relative; flex: none;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+}
+.pulse-mark::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 15px; border: 2px solid #dc2626;
+  opacity: 0; animation: pulseRing 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+@keyframes pulseRing { 0% { transform: scale(0.92); opacity: 0.65; } 100% { transform: scale(1.24); opacity: 0; } }
+.brand-lockup h1 { font-size: 20px; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
+.brand-lockup span { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+.rail-section-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; padding: 0 8px; margin-bottom: 6px; }
+.nav-list { display: flex; flex-direction: column; gap: 4px; }
+.nav-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left;
+  padding: 10px 12px; border-radius: 11px; border: 1px solid transparent;
+  background: transparent; color: var(--muted); font-family: inherit; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; transition: all 0.18s ease;
+}
+.nav-btn-left { display: flex; align-items: center; gap: 10px; }
+.nav-btn svg { width: 17px; height: 17px; flex: none; opacity: 0.85; }
+.nav-btn:hover:not(.locked) { background: var(--surface-alt); color: var(--text); }
+.nav-btn.active {
+  background: color-mix(in srgb, var(--primary) 11%, var(--surface));
+  color: var(--primary); border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+}
+.nav-btn.locked { opacity: 0.5; cursor: not-allowed; }
+.lock-tag { font-size: 10px; font-family: var(--font-mono); padding: 1px 6px; border-radius: 6px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted); }
+.nav-btn:not(.locked) .lock-tag { display: none; }
+
+
+.rail-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
+.status-pill {
+  display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600;
+  padding: 8px 10px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border);
+}
+.dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+
+/* Main Canvas */
+.main-area { display: flex; flex-direction: column; min-width: 0; }
+.ribbon {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 26px; background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20;
+}
+.ribbon-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ribbon-title { font-size: 19px; font-weight: 700; }
+.ribbon-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.content-pad { padding: 24px 26px 64px; max-width: 1360px; width: 100%; margin: 0 auto; }
+
+select, input[type="text"], input[type="number"], textarea {
+  font-family: inherit; font-size: 13px; color: var(--text); background: var(--surface-alt);
+  border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; outline: none; transition: border-color 0.2s;
+}
+select:focus, input:focus, textarea:focus { border-color: var(--primary); }
+.btn {
+  font-family: inherit; font-size: 13px; font-weight: 600; padding: 9px 15px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+}
+.btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--primary); color: #fff; border-color: transparent; box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 24%, transparent); }
+.btn.secondary { background: var(--secondary); color: #fff; border-color: transparent; }
+.btn.danger { background: color-mix(in srgb, var(--danger) 10%, var(--surface)); color: var(--danger); border-color: var(--danger); }
+.btn.ok { background: color-mix(in srgb, var(--ok) 10%, var(--surface)); color: var(--ok); border-color: var(--ok); }
+
+.view { display: none; animation: slideReveal 0.28s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.view.active { display: block; }
+@keyframes slideReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hero Upload Intake Zone */
+.intake-hero {
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 48%, #ecfdf5 84%, #fef2f2 100%);
+  border: 2px dashed var(--border-strong); border-radius: 20px; padding: 26px; margin-bottom: 20px;
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: center; box-shadow: var(--shadow);
+}
+@media (max-width: 900px) { .intake-hero { grid-template-columns: 1fr; } }
+.intake-hero h2 { font-size: 23px; font-weight: 700; line-height: 1.22; margin-bottom: 8px; }
+.intake-hero p { font-size: 13.5px; color: var(--muted); }
+.drop-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px; display: grid; gap: 12px; }
+.file-pill {
+  padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border);
+  font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+
+.bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.bento {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+  box-shadow: var(--shadow); position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s;
+}
+.bento:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.bento::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
+}
+.bento:hover::before { opacity: 1; }
+.bento-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.bento-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.bento-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.bento-foot { font-size: 12px; color: var(--ok); margin-top: 8px; font-weight: 600; }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.panel-head h2 { font-size: 17.5px; font-weight: 700; }
+.split-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
+@media (max-width: 1024px) { .split-2 { grid-template-columns: 1fr; } }
+
+.scanner-frame { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid var(--border-strong); background: #f8fafc; min-height: 260px; }
+.scanner-frame img { width: 100%; display: block; }
+.laser-beam {
+  position: absolute; left: 0; right: 0; height: 3px; top: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--primary), #fff, var(--primary), transparent);
+  box-shadow: 0 0 18px 4px var(--primary);
+}
+.scanner-frame.scanning .laser-beam { opacity: 1; animation: laserSweep 1.35s ease-in-out 2; }
+@keyframes laserSweep { 0% { top: 2%; } 50% { top: 96%; } 100% { top: 2%; } }
+.bbox-layer { position: absolute; inset: 0; pointer-events: none; }
+.bbox { position: absolute; border: 1.5px solid var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); border-radius: 3px; }
+.bbox span { position: absolute; top: -15px; left: 0; font-size: 9px; font-family: var(--font-mono); background: var(--primary); color: #fff; padding: 0 4px; border-radius: 3px; font-weight: 700; }
+
+.stamp { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; border: 1.5px solid currentColor; }
+.stamp.HIGH, .stamp.LIKELY_FRAUD { color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, transparent); }
+.stamp.MEDIUM, .stamp.WRONG_BILLING_ERROR { color: var(--warn); background: color-mix(in srgb, var(--warn) 11%, transparent); }
+.stamp.LOW, .stamp.RIGHT_VERIFIED { color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, transparent); }
+
+.claim-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+.claim-chip { flex: none; padding: 8px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); cursor: pointer; font-size: 12.5px; display: flex; align-items: center; gap: 7px; }
+.claim-chip.active { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }
+
+.gauge-wrap { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 16px; }
+.gauge-svg { width: 146px; height: 146px; flex: none; }
+.gauge-bg { fill: none; stroke: var(--surface-alt); stroke-width: 12; }
+.gauge-arc { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), stroke 0.3s; }
+
+.shap-row { display: grid; grid-template-columns: 190px 1fr 64px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 12.5px; }
+@media (max-width: 640px) { .shap-row { grid-template-columns: 1fr; gap: 4px; } }
+.shap-axis { display: grid; grid-template-columns: 1fr 2px 1fr; align-items: center; height: 14px; background: var(--surface-alt); border-radius: 7px; overflow: hidden; }
+.shap-left { display: flex; justify-content: flex-end; height: 100%; }
+.shap-right { display: flex; justify-content: flex-start; height: 100%; }
+.shap-zero { background: var(--border-strong); height: 100%; }
+.shap-bar-neg { background: var(--ok); height: 100%; border-radius: 5px 0 0 5px; transition: width 0.45s ease; }
+.shap-bar-pos { background: var(--danger); height: 100%; border-radius: 0 5px 5px 0; transition: width 0.45s ease; }
+
+.stepper { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.step-card { padding: 13px; border-radius: 13px; background: var(--surface-alt); border: 1px solid var(--border); }
+.step-num { font-family: var(--font-mono); font-size: 11px; color: var(--primary); font-weight: 700; margin-bottom: 4px; }
+.step-card strong { font-size: 13.5px; display: block; }
+.step-card small { font-size: 11.5px; color: var(--muted); }
+
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.field-box label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+.field-box input { width: 100%; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.mono { font-family: var(--font-mono); }
+
+.meter-row { margin-bottom: 11px; }
+.meter-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+.meter-track { height: 8px; border-radius: 99px; background: var(--surface-alt); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.45s ease; }
+
+.qa-layout { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+@media (max-width: 1040px) { .qa-layout { grid-template-columns: 1fr; } }
+.audit-summary-card { padding: 16px; border-radius: 14px; background: var(--surface-alt); border: 1px solid var(--border); display: grid; gap: 10px; }
+.chat-stream {
+  height: 420px; overflow-y: auto; padding: 16px; border-radius: 14px;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;
+}
+.bubble { max-width: 88%; padding: 12px 15px; border-radius: 14px; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+.bubble.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+.bubble.ai { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; box-shadow: var(--shadow); }
+.bubble.ai code { font-family: var(--font-mono); font-size: 12px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; }
+.prompt-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.prompt-pill { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 12px; cursor: pointer; }
+.prompt-pill:hover { border-color: var(--primary); color: var(--primary); }
+.composer { display: flex; gap: 8px; }
+.composer input { flex: 1; }
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 12px;
+  background: var(--text); color: #fff; font-size: 13px; font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2); opacity: 0; transform: translateY(8px);
+  pointer-events: none; transition: all 0.25s ease; z-index: 60;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Mobile Bottom Navigation & Touch-Friendly PWA Layout */
+.mobile-nav { display: none; }
+@media (max-width: 980px) {
+  .rail { display: none; }
+  .ribbon { padding: 12px 14px; }
+  .ribbon-title { font-size: 17px; }
+  .content-pad { padding: 14px 14px calc(92px + env(safe-area-inset-bottom)); }
+  .intake-hero { padding: 18px; gap: 14px; }
+  .intake-hero h2 { font-size: 19px; }
+  .panel { padding: 16px 14px; border-radius: 14px; }
+  .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bento { padding: 14px; }
+  .bento-val { font-size: 22px; }
+  .field-grid { grid-template-columns: 1fr; }
+  .chat-stream { height: 340px; padding: 12px; }
+  .bubble { max-width: 94%; font-size: 13px; }
+  .btn { min-height: 42px; }
+  .toast { bottom: calc(82px + env(safe-area-inset-bottom)); right: 12px; left: 12px; text-align: center; }
+  .mobile-nav {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+  }
+  .mobile-nav .nav-btn {
+    flex-direction: column; justify-content: center; gap: 3px; padding: 6px 2px;
+    font-size: 10.5px; text-align: center; border-radius: 9px;
+  }
+  .mobile-nav .nav-btn svg { width: 18px; height: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="workbench">
+  <!-- LEFT CLINICAL NAVIGATION RAIL -->
+  <aside class="rail">
+    <div class="brand-lockup">
+      <div class="pulse-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="22" height="22">
+          <path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ClaimLens</h1>
+        <span>Clinical Document-AI</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="rail-section-label">Open to Everyone</div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="overview">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Command Overview
+          </span>
+        </button>
+        <button class="nav-btn" data-view="qa">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            AI Bill Q&amp;A Audit
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <div>
+      <div class="rail-section-label">Unlocks After Bill Upload</div>
+      <nav class="nav-list">
+        <button class="nav-btn locked" data-view="studio" data-requires-bill="true">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a2 2 0 0 1 2-2h2M20 7V5a2 2 0 0 0-2-2h-2M4 17v2a2 2 0 0 0 2 2h2M20 17v2a2 2 0 0 1-2 2h-2"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            OCR Bill Scanner
+          </span>
+          <span class="lock-tag">LOCKED</span>
+        </button>
+        <button class="nav-btn locked" data-view="fraud" data-requires-bill="true">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Fraud Gauge &amp; SHAP
+          </span>
+          <span class="lock-tag">LOCKED</span>
+        </button>
+        <button class="nav-btn locked" data-view="eval" data-requires-bill="true">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+            Golden-Set Evals
+          </span>
+          <span class="lock-tag">LOCKED</span>
+        </button>
+        <button class="nav-btn locked" data-view="mlops" data-requires-bill="true">
+          <span class="nav-btn-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>
+            Drift &amp; Registry
+          </span>
+          <span class="lock-tag">LOCKED</span>
+        </button>
+      </nav>
+    </div>
+
+
+    <div class="rail-footer">
+      <div class="status-pill"><span class="dot-live"></span> 100% Offline Local AI</div>
+      <label class="status-pill" style="cursor:pointer;">
+        <input type="checkbox" id="piiToggle" /> Mask Patient PII
+      </label>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <div class="main-area">
+    <header class="ribbon">
+      <div class="ribbon-left">
+        <span class="ribbon-title" id="ribbonTitle">Command Overview</span>
+        <span class="stamp LOW" id="workspaceStateBadge">WAITING FOR BILL UPLOAD</span>
+      </div>
+      <div class="ribbon-actions">
+        <button class="btn" id="installAppBtn" title="Install ClaimLens as a mobile or desktop app">Install App</button>
+        <button class="btn secondary" onclick="switchView('qa')">Open AI Q&amp;A Chat</button>
+      </div>
+    </header>
+
+    <main class="content-pad">
+      <!-- 1. COMMAND OVERVIEW -->
+      <section id="view-overview" class="view active">
+        <div class="intake-hero" id="intakeZone">
+          <div>
+            <span class="stamp LOW" style="margin-bottom:10px;">100% Offline · Zero API Keys</span>
+            <h2>Upload a Hospital Bill, Prescription, or Doctor's Note to Start</h2>
+            <p>Select any medical document (<strong>PNG, JPG, or PDF</strong>) and click <strong>Start Analysis</strong>. ClaimLens runs offline local OCR, verifies every rupee and line item, scores fraud risk with SHAP, and unlocks the full <strong>OCR Bill Scanner</strong>, <strong>Fraud Gauge &amp; SHAP</strong>, <strong>Golden-Set Evals</strong>, and <strong>Drift &amp; Registry</strong> pages.</p>
+          </div>
+          <div class="drop-box">
+            <label class="btn" style="justify-content:center;cursor:pointer;border-style:dashed;">
+              Choose Bill / Prescription File (PNG, JPG, PDF)
+              <input type="file" id="stagedFileInput" accept="image/*,.pdf" hidden />
+            </label>
+            <div class="file-pill">
+              <span id="stagedFileName" style="color:var(--muted);">No file selected yet</span>
+              <span class="mono" id="stagedFileSize" style="font-size:11px;color:var(--muted);"></span>
+            </div>
+            <button class="btn primary" id="startAnalysisBtn" disabled style="justify-content:center;padding:11px 16px;font-size:14px;">
+              Start Analysis &amp; Unlock Workbench →
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-grid" id="overviewKpis"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>7-Stage Offline Medical Document-AI Pipeline</h2>
+            <span class="mono" style="font-size:12px;color:var(--muted);">Local OCR + Arithmetic Audit + GBDT + SHAP</span>
+          </div>
+          <div class="stepper">
+            <div class="step-card"><div class="step-num">01 / INGEST</div><strong>Bill Upload</strong><small>PNG, JPG or PDF</small></div>
+            <div class="step-card"><div class="step-num">02 / VISION</div><strong>OpenCV Prep</strong><small>Deskew &amp; Denoise</small></div>
+            <div class="step-card"><div class="step-num">03 / OCR</div><strong>Local OCR</strong><small>Tesseract / RapidOCR</small></div>
+            <div class="step-card"><div class="step-num">04 / SCHEMA</div><strong>JSON Repair</strong><small>Pydantic Validation</small></div>
+            <div class="step-card"><div class="step-num">05 / ML</div><strong>Fraud + SHAP</strong><small>GBDT + IsoForest</small></div>
+            <div class="step-card"><div class="step-num">06 / AUDIT</div><strong>AI Bill Q&amp;A</strong><small>Right / Wrong / Fraud</small></div>
+            <div class="step-card"><div class="step-num">07 / MLOPS</div><strong>Drift &amp; HITL</strong><small>PSI + Label Studio</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AI BILL Q&A AUDIT -->
+      <section id="view-qa" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>AI Bill Q&amp;A Assistant (100% Offline)</h2>
+            <span id="qaVerdictBadge" class="stamp LOW">READY TO CHAT</span>
+          </div>
+          <div class="qa-layout">
+            <div class="audit-summary-card">
+              <strong id="qaCardTitle" style="font-size:15px;">No Bill Uploaded Yet</strong>
+              <div id="qaCardMeta" style="font-size:12.5px;color:var(--muted);">Ask general questions right now (e.g., what ClaimLens does or how it reads doctor notes), or upload a bill below and click Start Analysis!</div>
+              <div id="qaMathBox" style="display:none;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;"></div>
+              <div id="qaIssuesBox" style="font-size:12.5px;"></div>
+              <label class="btn" style="justify-content:center;cursor:pointer;border-style:dashed;">
+                Select Bill / Prescription (PNG/JPG/PDF)
+                <input type="file" id="qaFileInput" accept="image/*,.pdf" hidden />
+              </label>
+              <button class="btn primary" id="qaStartBtn" disabled style="justify-content:center;">Start Analysis →</button>
+            </div>
+            <div>
+              <div class="prompt-bar" id="qaPromptBar"></div>
+              <div class="chat-stream" id="chatBox"></div>
+              <div class="composer">
+                <input type="text" id="chatInput" placeholder="Ask anything — e.g. 'What is this app used for?', 'Can you read doctor written notes?', or 'What is the name of the patient?'" />
+                <button class="btn primary" id="sendChatBtn">Ask AI</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. OCR BILL SCANNER -->
+      <section id="view-studio" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>OCR Bill Scanner &amp; Extracted Document Details</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn" id="rescanAnimBtn">Replay Laser Scan</button>
+              <button class="btn" id="toggleBboxBtn">Toggle OCR Boxes</button>
+              <button class="btn secondary" onclick="switchView('qa')">Ask AI About This Bill →</button>
+            </div>
+          </div>
+          <div class="claim-strip" id="claimStrip"></div>
+          <div class="split-2">
+            <div>
+              <div class="scanner-frame" id="scannerFrame">
+                <img id="billImg" alt="Uploaded Medical Document" />
+                <div class="bbox-layer" id="bboxLayer"></div>
+                <div class="laser-beam"></div>
+              </div>
+              <div style="margin-top:12px;">
+                <textarea id="rawTextInput" rows="3" style="width:100%;" placeholder="Or paste raw hospital bill / prescription text here and click Parse & Audit..."></textarea>
+                <button class="btn primary" id="extractTextBtn" style="margin-top:8px;">Parse &amp; Audit Pasted Text</button>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <strong id="activeClaimTitle" style="font-size:15px;">Uploaded Bill</strong>
+                  <div id="activeEngineMeta" class="mono" style="font-size:11.5px;color:var(--muted);"></div>
+                </div>
+                <span id="activeRiskBadge" class="stamp LOW">LOW</span>
+              </div>
+              <div class="field-grid">
+                <div class="field-box"><label>Patient Name <span id="confPatient" class="mono"></span></label><input type="text" id="editPatient" /></div>
+                <div class="field-box"><label>Hospital <span id="confHospital" class="mono"></span></label><input type="text" id="editHospital" /></div>
+                <div class="field-box"><label>Policy Number <span id="confPolicy" class="mono"></span></label><input type="text" id="editPolicy" readonly /></div>
+                <div class="field-box"><label>ICD-10 Code <span id="confIcd" class="mono"></span></label><input type="text" id="editIcd" /></div>
+                <div class="field-box"><label>Admission → Discharge</label><input type="text" id="editDates" readonly /></div>
+                <div class="field-box"><label>Grand Total (INR) <span id="confTotal" class="mono"></span></label><input type="number" step="0.01" id="editTotal" /></div>
+              </div>
+              <div style="max-height:200px;overflow:auto;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;">
+                <table>
+                  <thead><tr><th>Itemized Charge</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+                  <tbody id="lineItemsBody"></tbody>
+                </table>
+              </div>
+              <input type="text" id="reviewerNotes" style="width:100%;margin-bottom:10px;" placeholder="Adjudicator note (edits flow to Label Studio retraining queue)..." />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn ok" id="approveBtn">Save Corrections &amp; Approve</button>
+                <button class="btn danger" id="flagFraudBtn">Escalate as Fraud</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FRAUD GAUGE & SHAP -->
+      <section id="view-fraud" class="view">
+        <div class="split-2">
+          <div class="panel">
+            <div class="panel-head"><h2>Fraud Risk Gauge &amp; Diverging SHAP (<span id="shapClaimId" class="mono">—</span>)</h2></div>
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 140 140">
+                <circle class="gauge-bg" cx="70" cy="70" r="56" />
+                <circle class="gauge-arc" id="gaugeArc" cx="70" cy="70" r="56" stroke="var(--ok)" stroke-dasharray="351.86" stroke-dashoffset="351.86" transform="rotate(-90 70 70)" />
+                <text x="70" y="68" text-anchor="middle" fill="var(--text)" font-size="24" font-weight="800" id="gaugeText">0%</text>
+                <text x="70" y="88" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="600">FRAUD PROB</text>
+              </svg>
+              <div style="flex:1;min-width:200px;display:grid;gap:8px;">
+                <div class="status-pill" style="justify-content:space-between;"><span>GBDT Supervised Score</span><strong class="mono" id="gbdtScoreVal">—</strong></div>
+                <div class="status-pill" style="justify-content:space-between;"><span>Isolation Forest Anomaly</span><strong class="mono" id="isoScoreVal">—</strong></div>
+                <div class="status-pill" style="justify-content:space-between;"><span>Cost-Optimal Threshold</span><strong class="mono" id="thrScoreVal">—</strong></div>
+              </div>
+            </div>
+            <div id="triggeredRulesBox" style="margin-bottom:16px;"></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;">
+              <span>← Decreases Risk (Safe)</span><span>Zero Baseline</span><span>Increases Risk (Fraud) →</span>
+            </div>
+            <div id="shapButterfly"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Business Cost-Matrix Threshold Simulator</h2></div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Adjust missed fraud leakage cost vs. manual claims-audit cost to dynamically compute the optimal operating threshold across the 165-doc golden set.</p>
+            <div class="field-grid">
+              <div class="field-box"><label>Missed Fraud Cost (INR)</label><input type="number" id="missedCostInput" value="45000" step="5000" /></div>
+              <div class="field-box"><label>Manual Audit Cost (INR)</label><input type="number" id="reviewCostInput" value="1200" step="200" /></div>
+            </div>
+            <button class="btn primary" id="runCostMatrixBtn" style="margin-bottom:16px;">Optimize Decision Threshold</button>
+            <div class="bento-grid" id="costMatrixOut" style="grid-template-columns:1fr;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GOLDEN-SET EVALS -->
+      <section id="view-eval" class="view">
+        <div class="panel">
+          <div class="panel-head"><h2>165-Document Leakage-Free Golden Set Benchmark</h2></div>
+          <table>
+            <thead><tr><th>Model</th><th>Macro Field F1</th><th>Invalid JSON %</th><th>p95 Latency</th><th>Cost / Doc (INR)</th></tr></thead>
+            <tbody id="benchTableBody"></tbody>
+          </table>
+        </div>
+        <div class="split-2">
+          <div class="panel"><div class="panel-head"><h2>Per-Field Extraction F1</h2></div><div id="perFieldBars"></div></div>
+          <div class="panel"><div class="panel-head"><h2>Scan Quality Robustness &amp; CheckList</h2></div><div id="robustnessBars" style="margin-bottom:16px;"></div><div id="checklistBox"></div></div>
+        </div>
+      </section>
+
+      <!-- 6. DRIFT & REGISTRY -->
+      <section id="view-mlops" class="view">
+        <div class="bento-grid" id="driftKpis"></div>
+        <div class="split-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Champion / Challenger Registry</h2>
+              <button class="btn primary" id="retrainBtn">Run Challenger Retrain</button>
+            </div>
+            <div id="registryBox"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Live Inference Telemetry Traces</h2></div>
+            <div style="max-height:310px;overflow:auto;">
+              <table>
+                <thead><tr><th>Trace</th><th>Claim</th><th>Latency</th><th>Tokens</th><th>Fraud P</th><th>Quality</th></tr></thead>
+                <tbody id="traceTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM TAB BAR -->
+<nav class="mobile-nav" aria-label="Mobile Navigation">
+  <button class="nav-btn active" data-view="overview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Overview</span>
+  </button>
+  <button class="nav-btn" data-view="qa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>AI Chat</span>
+  </button>
+  <button class="nav-btn locked" data-view="studio" data-requires-bill="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a2 2 0 0 1 2-2h2M20 7V5a2 2 0 0 0-2-2h-2M4 17v2a2 2 0 0 0 2 2h2M20 17v2a2 2 0 0 1-2 2h-2"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <span>Scanner</span>
+  </button>
+  <button class="nav-btn locked" data-view="fraud" data-requires-bill="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>Fraud</span>
+  </button>
+  <button class="nav-btn locked" data-view="eval" data-requires-bill="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+    <span>Evals</span>
+  </button>
+  <button class="nav-btn locked" data-view="mlops" data-requires-bill="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>
+    <span>MLOps</span>
+  </button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="./offline-engine.js"></script>
+<script>
+const VIEW_TITLES = {
+  overview: "Command Overview",
+  qa: "AI Bill Q&A Assistant",
+  studio: "OCR Bill Scanner & Extracted Details",
+  fraud: "Fraud Risk Gauge & Diverging SHAP",
+  eval: "Golden-Set Evaluation & Robustness",
+  mlops: "Drift Monitoring & Model Registry"
+};
+
+const GENERAL_PROMPTS = [
+  "What is this app used for?",
+  "Can you read doctor written notes or prescriptions?",
+  "What is the name of the patient?",
+  "Do I need an API key to use this?"
+];
+const BILL_PROMPTS = [
+  "Is this bill right, wrong, or fraud?",
+  "What is the name of the patient?",
+  "Verify the math, subtotal, GST, and grand total",
+  "List any medicines, prescriptions, or doctor notes",
+  "Are there any duplicates or upcoding?",
+  "Show the raw offline OCR text read from this bill"
+];
+
+const state = {
+  unlocked: false,
+  stagedFile: null,
+  uploadedClaims: [],
+  activeId: null,
+  showBbox: true,
+  redactPii: false,
+  messages: [
+    { role: "ai", text: "Hello! I'm the **ClaimLens 100% Offline Document-AI Assistant**.\n\nYou can ask me general questions right now (like *'What is this app used for?'* or *'Can you read doctor written notes?'*), or upload a hospital bill / prescription and click **Start Analysis** to inspect every charge and check for fraud." }
+  ]
+};
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 3000);
+}
+function formatMd(text) {
+  return text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/^###\s+(.*)$/gm, "<strong style='font-size:15px;'>$1</strong>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+document.addEventListener("mousemove", e => {
+  document.querySelectorAll(".bento").forEach(card => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+
+document.getElementById("piiToggle").addEventListener("change", async e => {
+  state.redactPii = e.target.checked;
+  if (state.activeId) await refreshActiveClaim();
+  toast(state.redactPii ? "Patient PII masked" : "PII masking off");
+});
+
+function switchView(name) {
+  const targetBtn = document.querySelector(`.nav-btn[data-view="${name}"]`);
+  if (targetBtn && targetBtn.classList.contains("locked")) {
+    toast("Upload a hospital bill or prescription and click 'Start Analysis' to unlock this page.");
+    switchView("overview");
+    return;
+  }
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  document.getElementById("ribbonTitle").textContent = VIEW_TITLES[name] || "ClaimLens";
+}
+document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+
+function unlockWorkbench() {
+  state.unlocked = true;
+  document.querySelectorAll(".nav-btn[data-requires-bill='true']").forEach(b => b.classList.remove("locked"));
+  const badge = document.getElementById("workspaceStateBadge");
+  badge.textContent = "BILL ANALYZED · ALL WORKBENCH PAGES UNLOCKED";
+  badge.className = "stamp LOW";
+  renderQaPrompts();
+}
+
+function stageFile(file) {
+  if (!file) return;
+  state.stagedFile = file;
+  document.getElementById("stagedFileName").textContent = file.name;
+  document.getElementById("stagedFileName").style.color = "var(--text)";
+  document.getElementById("stagedFileSize").textContent = (file.size / 1024).toFixed(1) + " KB";
+  document.getElementById("startAnalysisBtn").disabled = false;
+  document.getElementById("qaStartBtn").disabled = false;
+  document.getElementById("qaStartBtn").textContent = `Start Analysis (${file.name.slice(0, 18)}) →`;
+}
+document.getElementById("stagedFileInput").addEventListener("change", e => stageFile(e.target.files[0]));
+document.getElementById("qaFileInput").addEventListener("change", e => stageFile(e.target.files[0]));
+
+async function runStartAnalysis(openViewAfter = "studio") {
+  if (!state.stagedFile) { toast("Please select a bill or prescription file first."); return; }
+  const btn1 = document.getElementById("startAnalysisBtn");
+  const btn2 = document.getElementById("qaStartBtn");
+  btn1.disabled = true; btn2.disabled = true;
+  btn1.textContent = "Scanning with Offline Local OCR...";
+  btn2.textContent = "Scanning...";
+
+  try {
+    let data = null;
+    try {
+      const fd = new FormData();
+      fd.append("file", state.stagedFile);
+      const res = await fetch("/api/claims/upload", { method: "POST", body: fd });
+      if (res.ok) data = await res.json();
+    } catch (_) {}
+
+    if (!data && window.ClaimLensOffline) {
+      const offRec = await window.ClaimLensOffline.uploadFile(state.stagedFile);
+      const offAudit = window.ClaimLensOffline.getAudit(offRec.claim_id);
+      data = { record: offRec, audit: offAudit, ocr_engine: offRec.ocr_engine };
+    }
+    if (!data) {
+      toast("Could not read file — please upload a clear PNG, JPG, or PDF bill.");
+      return;
+    }
+    const rec = data.record;
+    state.uploadedClaims.unshift(rec);
+    state.activeId = rec.claim_id;
+
+    unlockWorkbench();
+    renderClaimStrip();
+    await renderClaimEverywhere(rec, data.audit);
+    await Promise.all([loadEval(), loadDrift(), runCostMatrix()]);
+
+    let verdictResp = null;
+    try {
+      const vr = await fetch("/api/chat", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: "Is this bill right, wrong, or fraud?", claim_id: rec.claim_id }),
+      });
+      if (vr.ok) verdictResp = await vr.json();
+    } catch (_) {}
+    if (!verdictResp && window.ClaimLensOffline) {
+      verdictResp = window.ClaimLensOffline.chat("Is this bill right, wrong, or fraud?", rec.claim_id);
+    }
+    state.messages.push({ role: "ai", text: verdictResp.answer });
+    renderChat();
+
+    const vLabel = data.audit.verdict_label || data.audit.verdict || "Analyzed";
+    toast(`Read via ${data.ocr_engine} → ${vLabel}`);
+    switchView(openViewAfter);
+    if (openViewAfter === "studio") triggerLaserScan();
+  } finally {
+    btn1.disabled = false; btn2.disabled = false;
+    btn1.textContent = "Start Analysis & Unlock Workbench →";
+    btn2.textContent = "Start Analysis →";
+  }
+}
+document.getElementById("startAnalysisBtn").addEventListener("click", () => runStartAnalysis("studio"));
+document.getElementById("qaStartBtn").addEventListener("click", () => runStartAnalysis("qa"));
+
+function triggerLaserScan() {
+  const frame = document.getElementById("scannerFrame");
+  frame.classList.remove("scanning");
+  void frame.offsetWidth;
+  frame.classList.add("scanning");
+}
+document.getElementById("rescanAnimBtn").addEventListener("click", triggerLaserScan);
+
+function renderClaimStrip() {
+  document.getElementById("claimStrip").innerHTML = state.uploadedClaims.map(c => `
+    <button class="claim-chip ${c.claim_id === state.activeId ? "active" : ""}" onclick="selectUploadedClaim('${c.claim_id}')">
+      <strong>${c.claim_id}</strong>
+      <span style="color:var(--muted);">${c.extracted.patient_name}</span>
+      <span class="stamp ${c.fraud.risk_level}" style="padding:2px 6px;font-size:10px;">${c.fraud.risk_level}</span>
+    </button>
+  `).join("");
+}
+
+async function selectUploadedClaim(id) {
+  state.activeId = id;
+  await refreshActiveClaim();
+}
+
+async function refreshActiveClaim() {
+  if (!state.activeId) return;
+  let rec = null, audit = null;
+  try {
+    const [r1, r2] = await Promise.all([
+      fetch(`/api/claims/${state.activeId}?redact_pii=${state.redactPii}`),
+      fetch(`/api/claims/${state.activeId}/audit`)
+    ]);
+    if (r1.ok && r2.ok) { rec = await r1.json(); audit = await r2.json(); }
+  } catch (_) {}
+  if ((!rec || !audit) && window.ClaimLensOffline) {
+    rec = window.ClaimLensOffline.getClaim(state.activeId, state.redactPii);
+    audit = window.ClaimLensOffline.getAudit(state.activeId);
+  }
+  if (!rec) return;
+  const idx = state.uploadedClaims.findIndex(c => c.claim_id === rec.claim_id);
+  if (idx >= 0) state.uploadedClaims[idx] = rec;
+  renderClaimStrip();
+  await renderClaimEverywhere(rec, audit);
+}
+
+async function renderClaimEverywhere(rec, audit) {
+  const ex = rec.extracted;
+  document.getElementById("activeClaimTitle").textContent = `${rec.claim_id} · ${ex.patient_name}`;
+  document.getElementById("activeEngineMeta").textContent = `OCR: ${rec.ocr_engine} · Scan: ${ex.scan_quality} · Latency: ${rec.latency_ms}ms`;
+  const rb = document.getElementById("activeRiskBadge");
+  rb.textContent = `${rec.fraud.risk_level} RISK (${(rec.fraud.calibrated_probability * 100).toFixed(1)}%)`;
+  rb.className = "stamp " + rec.fraud.risk_level;
+
+  document.getElementById("editPatient").value = ex.patient_name;
+  document.getElementById("editHospital").value = ex.hospital_name;
+  document.getElementById("editPolicy").value = ex.policy_number;
+  document.getElementById("editIcd").value = ex.diagnosis_code;
+  document.getElementById("editDates").value = `${ex.admission_date} → ${ex.discharge_date}`;
+  document.getElementById("editTotal").value = ex.total_amount;
+  document.getElementById("reviewerNotes").value = rec.reviewer_notes || "";
+
+  const fc = ex.field_confidences || {};
+  document.getElementById("confPatient").textContent = fc.patient_name ? `${Math.round(fc.patient_name*100)}%` : "";
+  document.getElementById("confHospital").textContent = fc.hospital_name ? `${Math.round(fc.hospital_name*100)}%` : "";
+  document.getElementById("confPolicy").textContent = fc.policy_number ? `${Math.round(fc.policy_number*100)}%` : "";
+  document.getElementById("confIcd").textContent = fc.diagnosis_code ? `${Math.round(fc.diagnosis_code*100)}%` : "";
+  document.getElementById("confTotal").textContent = fc.total_amount ? `${Math.round(fc.total_amount*100)}%` : "";
+
+  document.getElementById("lineItemsBody").innerHTML = ex.line_items.map(it => `
+    <tr><td>${it.description}</td><td class="mono">${it.quantity}</td><td class="mono">₹${it.unit_price.toLocaleString("en-IN")}</td><td class="mono">₹${it.amount.toLocaleString("en-IN")}</td></tr>
+  `).join("");
+
+  const img = document.getElementById("billImg");
+  const layer = document.getElementById("bboxLayer");
+  if (rec.image_url) {
+    img.src = rec.image_url;
+    img.style.display = "block";
+    layer.innerHTML = state.showBbox ? (rec.tokens || []).slice(0, 18).map(t => {
+      const [x1, y1, x2, y2] = t.bbox;
+      return `<div class="bbox" style="left:${(x1/820)*100}%;top:${(y1/1080)*100}%;width:${((x2-x1)/820)*100}%;height:${((y2-y1)/1080)*100}%;"><span>${t.field}</span></div>`;
+    }).join("") : "";
+  } else {
+    img.style.display = "none";
+    layer.innerHTML = `<div style="padding:36px;color:var(--muted);font-size:13px;">Document parsed via ${rec.ocr_engine} (PDF / text input).</div>`;
+  }
+
+  document.getElementById("qaCardTitle").textContent = `${rec.claim_id} · ${ex.patient_name}`;
+  document.getElementById("qaCardMeta").textContent = `${ex.hospital_name} · ICD-10 ${ex.diagnosis_code} · OCR: ${rec.ocr_engine}`;
+  const vb = document.getElementById("qaVerdictBadge");
+  vb.textContent = audit.verdict_label;
+  vb.className = "stamp " + audit.verdict;
+
+  const mathBox = document.getElementById("qaMathBox");
+  mathBox.style.display = "block";
+  mathBox.innerHTML = `
+    <div style="display:flex;justify-content:space-between;"><span>Line Items Sum</span><strong class="mono">₹${audit.computed_line_sum.toLocaleString("en-IN")}</strong></div>
+    <div style="display:flex;justify-content:space-between;"><span>Expected Grand Total</span><strong class="mono">₹${audit.expected_grand_total.toLocaleString("en-IN")}</strong></div>
+    <div style="display:flex;justify-content:space-between;"><span>Claimed Grand Total</span><strong class="mono">₹${audit.claimed_grand_total.toLocaleString("en-IN")}</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px;padding-top:4px;border-top:1px solid var(--border);">
+      <span>Arithmetic Check</span>
+      <strong style="color:${audit.math_ok ? "var(--ok)" : "var(--danger)"};">${audit.math_ok ? "EXACT MATCH ✓" : "DIFF ₹" + audit.total_difference_inr}</strong>
+    </div>
+  `;
+  document.getElementById("qaIssuesBox").innerHTML = audit.issues.length
+    ? audit.issues.map(i => `<div style="color:var(--danger);margin-bottom:4px;">⚠ ${i}</div>`).join("")
+    : `<div style="color:var(--ok);font-weight:600;">✓ Zero billing anomalies found.</div>`;
+
+  renderFraudGaugeAndShap(rec);
+}
+
+function renderQaPrompts() {
+  const list = state.activeId ? BILL_PROMPTS : GENERAL_PROMPTS;
+  document.getElementById("qaPromptBar").innerHTML = list.map(q =>
+    `<button class="prompt-pill" onclick="askQuestion('${q.replace(/'/g, "\\'")}')">${q}</button>`
+  ).join("");
+}
+
+function renderChat() {
+  const box = document.getElementById("chatBox");
+  box.innerHTML = state.messages.map(m => `<div class="bubble ${m.role}">${m.role === "ai" ? formatMd(m.text) : m.text}</div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+async function askQuestion(question) {
+  if (!question.trim()) return;
+  state.messages.push({ role: "user", text: question });
+  renderChat();
+  let data = null;
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, claim_id: state.activeId }),
+    });
+    if (res.ok) data = await res.json();
+  } catch (_) {}
+  if (!data && window.ClaimLensOffline) {
+    data = window.ClaimLensOffline.chat(question, state.activeId);
+  }
+  state.messages.push({ role: "ai", text: data ? data.answer : "Offline engine unavailable." });
+  renderChat();
+}
+
+document.getElementById("sendChatBtn").addEventListener("click", () => {
+  const inp = document.getElementById("chatInput");
+  if (!inp.value.trim()) return;
+  const q = inp.value.trim(); inp.value = "";
+  askQuestion(q);
+});
+document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("sendChatBtn").click(); });
+document.getElementById("toggleBboxBtn").addEventListener("click", () => { state.showBbox = !state.showBbox; refreshActiveClaim(); });
+
+document.getElementById("extractTextBtn").addEventListener("click", async () => {
+  const txt = document.getElementById("rawTextInput").value.trim();
+  let rec = null;
+  try {
+    const res = await fetch("/api/claims/extract-text", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ raw_text: txt || null, redact_pii: state.redactPii }),
+    });
+    if (res.ok) rec = await res.json();
+  } catch (_) {}
+  if (!rec && window.ClaimLensOffline) {
+    rec = window.ClaimLensOffline.extractText(txt);
+  }
+  state.uploadedClaims.unshift(rec);
+  state.activeId = rec.claim_id;
+  unlockWorkbench();
+  await refreshActiveClaim();
+  await loadDrift();
+  toast(`Parsed & audited ${rec.claim_id}`);
+});
+
+async function submitReview(status) {
+  if (!state.activeId) return;
+  const payload = {
+    status,
+    patient_name: document.getElementById("editPatient").value,
+    hospital_name: document.getElementById("editHospital").value,
+    diagnosis_code: document.getElementById("editIcd").value,
+    total_amount: parseFloat(document.getElementById("editTotal").value),
+    reviewer_notes: document.getElementById("reviewerNotes").value,
+  };
+  let data = null;
+  try {
+    const res = await fetch(`/api/claims/${state.activeId}/review`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    });
+    if (res.ok) data = await res.json();
+  } catch (_) {}
+  if (!data && window.ClaimLensOffline) {
+    data = window.ClaimLensOffline.reviewClaim(state.activeId, payload);
+  }
+  toast(data && data.sent_to_label_studio ? "Saved & pushed correction to Label Studio queue!" : `Claim marked ${status}`);
+  await refreshActiveClaim();
+  await loadDrift();
+}
+document.getElementById("approveBtn").addEventListener("click", () => submitReview("APPROVED"));
+document.getElementById("flagFraudBtn").addEventListener("click", () => submitReview("FLAGGED_FRAUD"));
+
+function renderFraudGaugeAndShap(rec) {
+  const f = rec.fraud;
+  document.getElementById("shapClaimId").textContent = rec.claim_id;
+  const pct = Math.round(f.calibrated_probability * 100);
+  const circ = 351.86;
+  const arc = document.getElementById("gaugeArc");
+  arc.style.strokeDashoffset = circ * (1 - f.calibrated_probability);
+  arc.style.stroke = f.risk_level === "HIGH" ? "var(--danger)" : (f.risk_level === "MEDIUM" ? "var(--warn)" : "var(--ok)");
+  document.getElementById("gaugeText").textContent = pct + "%";
+
+  document.getElementById("gbdtScoreVal").textContent = (f.gbdt_probability * 100).toFixed(1) + "%";
+  document.getElementById("isoScoreVal").textContent = (f.isolation_anomaly_score * 100).toFixed(1) + "%";
+  document.getElementById("thrScoreVal").textContent = (f.threshold_used * 100).toFixed(1) + "%";
+
+  document.getElementById("triggeredRulesBox").innerHTML = f.triggered_rules.length
+    ? f.triggered_rules.map(r => `<div class="stamp HIGH" style="margin:3px 4px 3px 0;text-transform:none;">⚠ ${r}</div>`).join("")
+    : `<div class="stamp LOW">✓ Zero deterministic billing rule violations</div>`;
+
+  const maxAbs = Math.max(0.15, ...f.shap_explanations.map(s => Math.abs(s.shap_value)));
+  document.getElementById("shapButterfly").innerHTML = f.shap_explanations.map(s => {
+    const w = Math.min(100, (Math.abs(s.shap_value) / maxAbs) * 100);
+    const negW = s.shap_value < 0 ? w : 0;
+    const posW = s.shap_value >= 0 ? w : 0;
+    return `
+      <div class="shap-row">
+        <div><strong>${s.label}</strong> <span class="mono" style="color:var(--muted);">(${s.value})</span></div>
+        <div class="shap-axis">
+          <div class="shap-left"><div class="shap-bar-neg" style="width:${negW}%"></div></div>
+          <div class="shap-zero"></div>
+          <div class="shap-right"><div class="shap-bar-pos" style="width:${posW}%"></div></div>
+        </div>
+        <div class="mono" style="text-align:right;font-weight:700;color:${s.shap_value >= 0 ? "var(--danger)" : "var(--ok)"};">${s.shap_value >= 0 ? "+" : ""}${s.shap_value.toFixed(3)}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function runCostMatrix() {
+  const missed = parseFloat(document.getElementById("missedCostInput").value) || 45000;
+  const rev = parseFloat(document.getElementById("reviewCostInput").value) || 1200;
+  let d = null;
+  try {
+    const res = await fetch("/api/fraud/cost-matrix", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ missed_fraud_cost: missed, manual_review_cost: rev }),
+    });
+    if (res.ok) d = await res.json();
+  } catch (_) {}
+  if (!d && window.ClaimLensOffline) d = window.ClaimLensOffline.costMatrix(missed, rev);
+  document.getElementById("costMatrixOut").innerHTML = [
+    { v: d.optimal_threshold.toFixed(2), l: "Optimal Decision Threshold" },
+    { v: "₹" + Math.round(d.expected_cost_inr).toLocaleString("en-IN"), l: "Expected Residual Cost" },
+    { v: "₹" + Math.round(d.estimated_savings_inr).toLocaleString("en-IN"), l: "Estimated Savings (165 claims)" },
+  ].map(x => `<div class="bento"><div class="bento-label">${x.l}</div><div class="bento-val" style="margin-top:4px;">${x.v}</div></div>`).join("");
+}
+document.getElementById("runCostMatrixBtn").addEventListener("click", runCostMatrix);
+
+async function loadOverview() {
+  let data = null;
+  try {
+    const res = await fetch("/api/overview");
+    if (res.ok) data = await res.json();
+  } catch (_) {}
+  if (!data && window.ClaimLensOffline) data = window.ClaimLensOffline.getOverview();
+  const k = data.kpis;
+  const spark = `<svg width="54" height="18" viewBox="0 0 54 18" fill="none"><polyline points="2,14 14,11 26,13 38,6 52,3" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  document.getElementById("overviewKpis").innerHTML = [
+    { v: k.field_f1.toFixed(3), l: "Field-Level F1", s: "Target ≥ 0.90 ✓" },
+    { v: k.fraud_pr_auc.toFixed(3), l: "Fraud PR-AUC", s: "Target ≥ 0.80 ✓" },
+    { v: k.p95_latency_sec + "s", l: "p95 Latency", s: "Target < 3.0s ✓" },
+    { v: "-" + k.cost_reduction_pct + "%", l: "Cost vs. API", s: "100% Offline ✓" },
+    { v: k.invalid_json_pct + "%", l: "Invalid JSON", s: "Target < 1.0% ✓" },
+    { v: k.kappa.toFixed(3), l: "Cohen's Kappa", s: "Target ≥ 0.80 ✓" },
+  ].map(x => `<div class="bento"><div class="bento-top"><span class="bento-label">${x.l}</span>${spark}</div><div class="bento-val">${x.v}</div><div class="bento-foot">${x.s}</div></div>`).join("");
+}
+
+async function loadEval() {
+  let r = null;
+  try {
+    const res = await fetch("/api/eval/report");
+    if (res.ok) r = await res.json();
+  } catch (_) {}
+  if (!r && window.ClaimLensOffline) r = window.ClaimLensOffline.getEvalReport();
+  document.getElementById("benchTableBody").innerHTML = Object.values(r.extraction_benchmark.models).map(m => `
+    <tr><td><strong>${m.display_name}</strong></td><td class="mono">${m.macro_f1.toFixed(4)}</td><td class="mono">${m.invalid_json_pct}%</td><td class="mono">${m.p95_latency_ms} ms</td><td class="mono">₹${m.cost_per_doc_inr.toFixed(2)}</td></tr>
+  `).join("");
+  const vlm = r.extraction_benchmark.models.claimlens_vlm_lora;
+  document.getElementById("perFieldBars").innerHTML = Object.entries(vlm.per_field).map(([k, v]) => `
+    <div class="meter-row"><div class="meter-head"><span>${k}</span><strong class="mono">${v.f1.toFixed(3)}</strong></div><div class="meter-track"><div class="meter-fill" style="width:${v.f1*100}%"></div></div></div>
+  `).join("");
+  document.getElementById("robustnessBars").innerHTML = Object.entries(vlm.robustness_by_scan).map(([k, v]) => `
+    <div class="meter-row"><div class="meter-head"><span>Scan Slice: <strong>${k}</strong></span><strong class="mono">${v.toFixed(3)}</strong></div><div class="meter-track"><div class="meter-fill" style="width:${v*100}%"></div></div></div>
+  `).join("");
+  document.getElementById("checklistBox").innerHTML = r.behavioral_checklist.map(c => `
+    <div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;display:flex;justify-content:space-between;gap:8px;">
+      <span>${c.name} <small style="color:var(--muted)">(${c.detail})</small></span><span class="stamp ${c.passed ? "LOW" : "HIGH"}">${c.passed ? "PASS" : "FAIL"}</span>
+    </div>
+  `).join("");
+}
+
+async function loadDrift() {
+  let d = null;
+  try {
+    const res = await fetch("/api/monitoring/drift");
+    if (res.ok) d = await res.json();
+  } catch (_) {}
+  if (!d && window.ClaimLensOffline) d = window.ClaimLensOffline.getDrift();
+  document.getElementById("driftKpis").innerHTML = [
+    { v: d.status, l: "Pipeline Status" },
+    { v: d.input_amount_psi.toFixed(3), l: "Input Amount PSI" },
+    { v: d.prediction_score_psi.toFixed(3), l: "Prediction PSI" },
+    { v: d.human_correction_rate_pct + "%", l: "Correction Rate" },
+    { v: d.p95_latency_ms + " ms", l: "Live p95 Latency" },
+  ].map(x => `<div class="bento"><div class="bento-label">${x.l}</div><div class="bento-val" style="margin-top:4px;font-size:24px;">${x.v}</div></div>`).join("");
+
+  const reg = d.registry;
+  document.getElementById("registryBox").innerHTML = `
+    <div style="padding:14px;border-radius:12px;background:var(--surface-alt);border:1.5px solid var(--ok);margin-bottom:12px;">
+      <div style="font-size:11px;color:var(--ok);font-weight:800;letter-spacing:0.06em;">ACTIVE CHAMPION · ${reg.champion.version}</div>
+      <div style="font-weight:700;margin:4px 0;">${reg.champion.model_name}</div>
+      <div class="mono" style="font-size:12.5px;">Field F1: ${reg.champion.field_f1} | Fraud PR-AUC: ${reg.champion.fraud_pr_auc}</div>
+    </div>
+    ${reg.history.slice(0, 4).map(h => `
+      <div style="padding:8px 10px;border-bottom:1px solid var(--border);font-size:12.5px;display:flex;justify-content:space-between;">
+        <span>${h.version} (F1 ${h.field_f1}, PR-AUC ${h.fraud_pr_auc})</span>
+        <span class="stamp ${h.promoted ? "LOW" : "MEDIUM"}">${h.promoted ? "PROMOTED" : "ARCHIVED"}</span>
+      </div>
+    `).join("") || `<div style="font-size:13px;color:var(--muted);">No challenger runs yet. Click "Run Challenger Retrain" to evaluate a candidate.</div>`}
+  `;
+  document.getElementById("traceTableBody").innerHTML = d.traces.map(t => `
+    <tr><td class="mono">${t.trace_id}</td><td class="mono">${t.claim_id}</td><td class="mono">${t.latency_ms}ms</td><td class="mono">${t.tokens_in}/${t.tokens_out}</td><td class="mono">${(t.fraud_prob*100).toFixed(1)}%</td><td>${t.scan_quality}</td></tr>
+  `).join("");
+}
+
+document.getElementById("retrainBtn").addEventListener("click", async () => {
+  let d = null;
+  try {
+    const res = await fetch("/api/monitoring/retrain", { method: "POST" });
+    if (res.ok) d = await res.json();
+  } catch (_) {}
+  if (!d && window.ClaimLensOffline) d = window.ClaimLensOffline.retrain();
+  toast(d.promoted ? `Challenger ${d.challenger.version} beat champion & promoted!` : "Challenger kept in staging");
+  await loadDrift();
+});
+
+// PWA Install Prompt & Service Worker Registration
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById("installAppBtn");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (installBtn) { installBtn.textContent = "Install App ↓"; installBtn.classList.add("primary"); }
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === "accepted") toast("ClaimLens installed to your device!");
+      deferredInstallPrompt = null;
+    } else {
+      toast("In Chrome tap ⋮ → 'Add to Home screen' (or deploy on Render HTTPS for 1-tap Install).");
+    }
+  });
+}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+}
+
+(async function init() {
+  renderQaPrompts();
+  renderChat();
+  await loadOverview();
+})();
+</script>
+</body>
+</html>

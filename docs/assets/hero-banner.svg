@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f7ff"/>
+      <stop offset="48%" stop-color="#ffffff"/>
+      <stop offset="82%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#fef2f2"/>
+    </linearGradient>
+    <linearGradient id="triBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="redBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#0284c7" fill-opacity="0.12"/>
+    </pattern>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="4" y="4" width="1192" height="332" rx="22" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="332" rx="22" fill="url(#dots)"/>
+
+  <!-- Animated Top Tri-Color Medical Bar -->
+  <rect x="4" y="4" width="1192" height="7" rx="3" fill="url(#triBar)">
+    <animate attributeName="opacity" values="0.82;1;0.82" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Red Pulse Logo Emblem -->
+  <g transform="translate(64, 72)">
+    <rect x="-8" y="-8" width="96" height="96" rx="24" fill="none" stroke="#dc2626" stroke-width="2" opacity="0.5">
+      <animate attributeName="opacity" values="0.65;0;0.65" dur="2.6s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="0.96;1.14;0.96" additive="sum" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="80" height="80" rx="20" fill="url(#redBadge)" filter="url(#softShadow)"/>
+    <path d="M14 40h15l9-22 14 44 10-22h10" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" values="140;0;0" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Title & Editorial Subtitle -->
+  <text x="170" y="108" font-family="Georgia, Cambria, 'Times New Roman', serif" font-size="54" font-weight="700" fill="#0f172a" letter-spacing="-0.5">ClaimLens</text>
+  <rect x="454" y="76" width="194" height="30" rx="15" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+  <circle cx="472" cy="91" r="4.5" fill="#059669">
+    <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="485" y="96" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#047857" letter-spacing="0.6">100% OFFLINE LOCAL AI</text>
+
+  <text x="170" y="146" font-family="Georgia, Cambria, 'Times New Roman', serif" font-size="22" font-style="italic" fill="#334155">Clinical Document-AI, Fraud Detection &amp; Audit Copilot for Medical Claims</text>
+
+  <text x="64" y="198" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" fill="#475569">Upload any hospital bill, prescription, or doctor's note (PNG, JPG, PDF) — read every charge with</text>
+  <text x="64" y="222" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" fill="#475569">local OCR, verify arithmetic &amp; GST, score fraud risk with SHAP, and ask questions with zero API keys.</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(64, 250)">
+    <rect x="0" y="0" width="166" height="34" rx="17" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="83" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0369a1">OCR: RapidOCR / Tess</text>
+
+    <rect x="178" y="0" width="168" height="34" rx="17" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+    <text x="262" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#b91c1c">GBDT + SHAP + IsoF</text>
+
+    <rect x="358" y="0" width="166" height="34" rx="17" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="441" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">PWA: Laptop + Mobile</text>
+
+    <rect x="536" y="0" width="150" height="34" rx="17" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="611" y="22" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#334155">Zero API Keys</text>
+  </g>
+
+  <!-- Animated Mini Bill Scanner Card on Right -->
+  <g transform="translate(860, 48)" filter="url(#softShadow)">
+    <rect width="276" height="246" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <rect x="18" y="18" width="240" height="24" rx="6" fill="#0284c7"/>
+    <text x="30" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">FINAL HOSPITAL BILL — IPD</text>
+
+    <rect x="18" y="54" width="128" height="10" rx="4" fill="#cbd5e1"/>
+    <rect x="18" y="72" width="180" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="18" y="92" width="240" height="1" fill="#e2e8f0"/>
+
+    <!-- Line items -->
+    <rect x="18" y="104" width="150" height="8" rx="3" fill="#dbeafe"/>
+    <rect x="206" y="104" width="52" height="8" rx="3" fill="#93c5fd"/>
+    <rect x="18" y="122" width="132" height="8" rx="3" fill="#dbeafe"/>
+    <rect x="206" y="122" width="52" height="8" rx="3" fill="#93c5fd"/>
+    <rect x="18" y="140" width="164" height="8" rx="3" fill="#fee2e2"/>
+    <rect x="206" y="140" width="52" height="8" rx="3" fill="#fca5a5"/>
+    <rect x="18" y="158" width="120" height="8" rx="3" fill="#dcfce7"/>
+    <rect x="206" y="158" width="52" height="8" rx="3" fill="#6ee7b7"/>
+
+    <!-- Verdict Badge inside mini bill -->
+    <rect x="18" y="184" width="240" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="32" y="203" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#dc2626">AUDIT: LIKELY FRAUD (86.2%)</text>
+    <text x="32" y="219" font-family="'Segoe UI', Arial, sans-serif" font-size="10" fill="#7f1d1d">Math mismatch ₹-2,055 · Upcoding 11.7×</text>
+
+    <!-- Animated OCR Bounding Box Highlight -->
+    <rect x="14" y="135" width="248" height="18" rx="4" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Animated Laser Scan Beam -->
+    <rect x="6" y="18" width="264" height="4" rx="2" fill="url(#laserGrad)">
+      <animate attributeName="y" values="18;228;18" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>

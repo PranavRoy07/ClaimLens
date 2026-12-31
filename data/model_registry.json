@@ -1,0 +1,29 @@
+{
+  "champion": {
+    "version": "v1.2.0",
+    "model_name": "claimlens-qwen2.5-vl-3b-lora + gbdt-fraud",
+    "field_f1": 0.954,
+    "fraud_pr_auc": 0.924,
+    "promoted_at": "2026-12-29T15:13:39.523195Z"
+  },
+  "history": [
+    {
+      "version": "v1.2.0",
+      "model_name": "claimlens-qwen2.5-vl-3b-lora + gbdt-fraud",
+      "field_f1": 0.954,
+      "fraud_pr_auc": 0.924,
+      "feedback_samples_used": 0,
+      "promoted": true,
+      "evaluated_at": "2026-12-29T15:13:39.523195Z"
+    },
+    {
+      "version": "v1.1.0",
+      "model_name": "claimlens-qwen2.5-vl-3b-lora + gbdt-fraud",
+      "field_f1": 0.95,
+      "fraud_pr_auc": 0.918,
+      "feedback_samples_used": 0,
+      "promoted": true,
+      "evaluated_at": "2026-12-29T15:13:37.564113Z"
+    }
+  ]
+}

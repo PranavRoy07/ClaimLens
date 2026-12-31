@@ -1,0 +1,2888 @@
+[
+  {
+    "claim_id": "CLM-20269001",
+    "template_id": "TPL_RUBY",
+    "is_fraud": 1,
+    "fraud_pattern": "duplicate_line",
+    "claim": {
+      "claim_id": "CLM-20269001",
+      "patient_name": "Rajesh Reddy",
+      "patient_age": 71,
+      "policy_number": "CLM-IND-661000",
+      "hospital_name": "Ruby Hall Clinic",
+      "hospital_city": "Pune",
+      "admission_date": "2026-09-15",
+      "discharge_date": "2026-09-21",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English + Hindi",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 9045.26,
+          "amount": 9045.26,
+          "confidence": 0.942
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 6234.87,
+          "amount": 37409.22,
+          "confidence": 0.974
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 3,
+          "unit_price": 1046.29,
+          "amount": 3138.87,
+          "confidence": 0.95
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 48155.69,
+          "amount": 96311.38,
+          "confidence": 0.945
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 13129.21,
+          "amount": 78775.26,
+          "confidence": 0.927
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 862.38,
+          "amount": 1724.76,
+          "confidence": 0.955
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 6234.87,
+          "amount": 37409.22,
+          "confidence": 0.974
+        }
+      ],
+      "subtotal": 263813.97,
+      "tax_amount": 13190.7,
+      "total_amount": 277004.67,
+      "field_confidences": {
+        "patient_name": 0.976,
+        "hospital_name": 0.943,
+        "policy_number": 0.901,
+        "admission_date": 0.933,
+        "discharge_date": 0.933,
+        "diagnosis_code": 0.967,
+        "total_amount": 0.975
+      }
+    },
+    "image_filename": "CLM-20269001.png",
+    "tokens": [
+      {
+        "text": "Ruby Hall Clinic",
+        "field": "hospital_name",
+        "bbox": [
+          48,
+          43,
+          260,
+          66
+        ],
+        "confidence": 0.943
+      },
+      {
+        "text": "Pune, India  |  INPATIENT HOSPITALIZATION BILL",
+        "field": "hospital_city",
+        "bbox": [
+          48,
+          74,
+          335,
+          87
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GSTIN: 27AAACA8912B1Z4   |   Bill Ref: CLM-20269001",
+        "field": "claim_id",
+        "bbox": [
+          48,
+          94,
+          379,
+          107
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Patient Name: Rajesh Reddy (71 Y)",
+        "field": "patient_name",
+        "bbox": [
+          46,
+          157,
+          343,
+          171
+        ],
+        "confidence": 0.976
+      },
+      {
+        "text": "Policy No: CLM-IND-661000",
+        "field": "policy_number",
+        "bbox": [
+          450,
+          157,
+          681,
+          171
+        ],
+        "confidence": 0.901
+      },
+      {
+        "text": "Admission Date: 2026-09-15",
+        "field": "admission_date",
+        "bbox": [
+          46,
+          192,
+          246,
+          203
+        ],
+        "confidence": 0.933
+      },
+      {
+        "text": "Discharge Date: 2026-09-21",
+        "field": "discharge_date",
+        "bbox": [
+          450,
+          192,
+          649,
+          206
+        ],
+        "confidence": 0.933
+      },
+      {
+        "text": "ICD-10 Code: K35.80  \u2014  Acute Appendicitis",
+        "field": "diagnosis_code",
+        "bbox": [
+          46,
+          226,
+          354,
+          240
+        ],
+        "confidence": 0.967
+      },
+      {
+        "text": "Language Profile: English + Hindi   |   Scan Profile: CLEAN",
+        "field": "scan_quality",
+        "bbox": [
+          46,
+          256,
+          391,
+          269
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "CT Scan / MRI Contrast Study",
+        "field": "line_item",
+        "bbox": [
+          42,
+          362,
+          248,
+          376
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          363,
+          457,
+          373
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "9,045.26",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          363,
+          577,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "9,045.26",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          363,
+          727,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Room & Nursing Charges (Semi-Private)",
+        "field": "line_item",
+        "bbox": [
+          42,
+          396,
+          322,
+          410
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "6",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          397,
+          457,
+          407
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "6,234.87",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          397,
+          577,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "37,409.22",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          397,
+          736,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Consultant Physician Visit",
+        "field": "line_item",
+        "bbox": [
+          42,
+          430,
+          223,
+          444
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          431,
+          457,
+          441
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,046.29",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          431,
+          577,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3,138.87",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          431,
+          727,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Laparoscopic Surgical Package",
+        "field": "line_item",
+        "bbox": [
+          42,
+          464,
+          257,
+          478
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          465,
+          457,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "48,155.69",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          465,
+          586,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "96,311.38",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          465,
+          736,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "ICU Monitoring & Bed Charges",
+        "field": "line_item",
+        "bbox": [
+          42,
+          498,
+          254,
+          512
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "6",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          499,
+          457,
+          509
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "13,129.21",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          499,
+          586,
+          510
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "78,775.26",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          499,
+          736,
+          510
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Complete Blood Count (CBC) & CRP",
+        "field": "line_item",
+        "bbox": [
+          42,
+          532,
+          292,
+          546
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          533,
+          457,
+          543
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "862.38",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          533,
+          564,
+          543
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,724.76",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          533,
+          727,
+          544
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Room & Nursing Charges (Semi-Private)",
+        "field": "line_item",
+        "bbox": [
+          42,
+          566,
+          322,
+          580
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "6",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          567,
+          457,
+          577
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "6,234.87",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          567,
+          577,
+          578
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "37,409.22",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          567,
+          736,
+          578
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Subtotal: INR 263,813.97",
+        "field": "subtotal",
+        "bbox": [
+          450,
+          636,
+          627,
+          648
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GST (5%): INR 13,190.70",
+        "field": "tax_amount",
+        "bbox": [
+          450,
+          664,
+          625,
+          676
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GRAND TOTAL: INR 277,004.67",
+        "field": "total_amount",
+        "bbox": [
+          450,
+          700,
+          710,
+          713
+        ],
+        "confidence": 0.975
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-20269002",
+    "template_id": "TPL_SAHYADRI",
+    "is_fraud": 1,
+    "fraud_pattern": "upcoding",
+    "claim": {
+      "claim_id": "CLM-20269002",
+      "patient_name": "Kavita Patil",
+      "patient_age": 42,
+      "policy_number": "CLM-IND-763611",
+      "hospital_name": "Sahyadri Super Speciality Hospital",
+      "hospital_city": "Pune",
+      "admission_date": "2026-08-19",
+      "discharge_date": "2026-08-25",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 12152.13,
+          "amount": 12152.13,
+          "confidence": 0.939
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 1,
+          "unit_price": 2066.37,
+          "amount": 2066.37,
+          "confidence": 0.941
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1322.99,
+          "amount": 3968.97,
+          "confidence": 0.959
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1108.63,
+          "amount": 3325.89,
+          "confidence": 0.929
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 53331.79,
+          "amount": 106663.58,
+          "confidence": 0.925
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 14195.04,
+          "amount": 14195.04,
+          "confidence": 0.944
+        }
+      ],
+      "subtotal": 142371.98,
+      "tax_amount": 7118.6,
+      "total_amount": 149490.58,
+      "field_confidences": {
+        "patient_name": 0.946,
+        "hospital_name": 0.94,
+        "policy_number": 0.982,
+        "admission_date": 0.931,
+        "discharge_date": 0.946,
+        "diagnosis_code": 0.918,
+        "total_amount": 0.945
+      }
+    },
+    "image_filename": "CLM-20269002.png",
+    "tokens": [
+      {
+        "text": "Sahyadri Super Speciality Hospital",
+        "field": "hospital_name",
+        "bbox": [
+          48,
+          43,
+          518,
+          66
+        ],
+        "confidence": 0.94
+      },
+      {
+        "text": "Pune, India  |  INPATIENT HOSPITALIZATION BILL",
+        "field": "hospital_city",
+        "bbox": [
+          48,
+          74,
+          335,
+          87
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GSTIN: 27AAACA8912B1Z4   |   Bill Ref: CLM-20269002",
+        "field": "claim_id",
+        "bbox": [
+          48,
+          94,
+          379,
+          107
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Patient Name: Kavita Patil (42 Y)",
+        "field": "patient_name",
+        "bbox": [
+          46,
+          157,
+          325,
+          170
+        ],
+        "confidence": 0.946
+      },
+      {
+        "text": "Policy No: CLM-IND-763611",
+        "field": "policy_number",
+        "bbox": [
+          450,
+          157,
+          681,
+          171
+        ],
+        "confidence": 0.982
+      },
+      {
+        "text": "Admission Date: 2026-08-19",
+        "field": "admission_date",
+        "bbox": [
+          46,
+          192,
+          246,
+          203
+        ],
+        "confidence": 0.931
+      },
+      {
+        "text": "Discharge Date: 2026-08-25",
+        "field": "discharge_date",
+        "bbox": [
+          450,
+          192,
+          649,
+          206
+        ],
+        "confidence": 0.946
+      },
+      {
+        "text": "ICD-10 Code: S82.20  \u2014  Closed Fracture of Tibia",
+        "field": "diagnosis_code",
+        "bbox": [
+          46,
+          226,
+          389,
+          237
+        ],
+        "confidence": 0.918
+      },
+      {
+        "text": "Language Profile: English + Hindi   |   Scan Profile: SKEWED",
+        "field": "scan_quality",
+        "bbox": [
+          46,
+          256,
+          403,
+          269
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "IV Antibiotics & Consumables",
+        "field": "line_item",
+        "bbox": [
+          42,
+          362,
+          248,
+          373
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          363,
+          457,
+          373
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "12,152.13",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          363,
+          586,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "12,152.13",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          363,
+          736,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Physiotherapy & Post-Op Care",
+        "field": "line_item",
+        "bbox": [
+          42,
+          396,
+          253,
+          410
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          397,
+          457,
+          407
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2,066.37",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          397,
+          577,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2,066.37",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          397,
+          727,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Complete Blood Count (CBC) & CRP",
+        "field": "line_item",
+        "bbox": [
+          42,
+          430,
+          292,
+          444
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          431,
+          457,
+          441
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,322.99",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          431,
+          577,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3,968.97",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          431,
+          727,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Chest X-Ray / Digital Radiography",
+        "field": "line_item",
+        "bbox": [
+          42,
+          464,
+          279,
+          478
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          465,
+          457,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,108.63",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          465,
+          577,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3,325.89",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          465,
+          727,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Laparoscopic Surgical Package",
+        "field": "line_item",
+        "bbox": [
+          42,
+          498,
+          257,
+          512
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          499,
+          457,
+          509
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "53,331.79",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          499,
+          586,
+          510
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "106,663.58",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          499,
+          745,
+          510
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Anesthesia & OT Charges",
+        "field": "line_item",
+        "bbox": [
+          42,
+          532,
+          220,
+          546
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          533,
+          457,
+          543
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "14,195.04",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          533,
+          586,
+          544
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "14,195.04",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          533,
+          736,
+          544
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Subtotal: INR 142,371.98",
+        "field": "subtotal",
+        "bbox": [
+          450,
+          602,
+          627,
+          614
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GST (5%): INR 7,118.60",
+        "field": "tax_amount",
+        "bbox": [
+          450,
+          630,
+          616,
+          642
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GRAND TOTAL: INR 149,490.58",
+        "field": "total_amount",
+        "bbox": [
+          450,
+          666,
+          710,
+          679
+        ],
+        "confidence": 0.945
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-20269003",
+    "template_id": "TPL_MANIPAL",
+    "is_fraud": 1,
+    "fraud_pattern": "duplicate_line",
+    "claim": {
+      "claim_id": "CLM-20269003",
+      "patient_name": "Rohan Gokhale",
+      "patient_age": 23,
+      "policy_number": "CLM-IND-136660",
+      "hospital_name": "Manipal Hospital Baner",
+      "hospital_city": "Pune",
+      "admission_date": "2026-11-16",
+      "discharge_date": "2026-11-22",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English + Hindi",
+      "scan_quality": "mixed_hindi",
+      "line_items": [
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 7015.09,
+          "amount": 14030.18,
+          "confidence": 0.913
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1267.27,
+          "amount": 2534.54,
+          "confidence": 0.964
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1774.76,
+          "amount": 5324.28,
+          "confidence": 0.91
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 975.58,
+          "amount": 1951.16,
+          "confidence": 0.921
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 47903.69,
+          "amount": 95807.38,
+          "confidence": 0.927
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1881.74,
+          "amount": 1881.74,
+          "confidence": 0.918
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 11436.97,
+          "amount": 34310.91,
+          "confidence": 0.931
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1267.27,
+          "amount": 2534.54,
+          "confidence": 0.964
+        }
+      ],
+      "subtotal": 158374.73,
+      "tax_amount": 7918.74,
+      "total_amount": 166293.47,
+      "field_confidences": {
+        "patient_name": 0.939,
+        "hospital_name": 0.946,
+        "policy_number": 0.968,
+        "admission_date": 0.926,
+        "discharge_date": 0.932,
+        "diagnosis_code": 0.901,
+        "total_amount": 0.931
+      }
+    },
+    "image_filename": "CLM-20269003.png",
+    "tokens": [
+      {
+        "text": "Manipal Hospital Baner",
+        "field": "hospital_name",
+        "bbox": [
+          48,
+          43,
+          364,
+          66
+        ],
+        "confidence": 0.946
+      },
+      {
+        "text": "Pune, India  |  INPATIENT HOSPITALIZATION BILL",
+        "field": "hospital_city",
+        "bbox": [
+          48,
+          74,
+          335,
+          87
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GSTIN: 27AAACA8912B1Z4   |   Bill Ref: CLM-20269003",
+        "field": "claim_id",
+        "bbox": [
+          48,
+          94,
+          379,
+          107
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Patient Name: Rohan Gokhale (23 Y)",
+        "field": "patient_name",
+        "bbox": [
+          46,
+          157,
+          355,
+          170
+        ],
+        "confidence": 0.939
+      },
+      {
+        "text": "Policy No: CLM-IND-136660",
+        "field": "policy_number",
+        "bbox": [
+          450,
+          157,
+          681,
+          171
+        ],
+        "confidence": 0.968
+      },
+      {
+        "text": "Admission Date: 2026-11-16",
+        "field": "admission_date",
+        "bbox": [
+          46,
+          192,
+          246,
+          203
+        ],
+        "confidence": 0.926
+      },
+      {
+        "text": "Discharge Date: 2026-11-22",
+        "field": "discharge_date",
+        "bbox": [
+          450,
+          192,
+          649,
+          206
+        ],
+        "confidence": 0.932
+      },
+      {
+        "text": "ICD-10 Code: K35.80  \u2014  Acute Appendicitis",
+        "field": "diagnosis_code",
+        "bbox": [
+          46,
+          226,
+          354,
+          240
+        ],
+        "confidence": 0.901
+      },
+      {
+        "text": "Language Profile: English + Hindi   |   Scan Profile: MIXED_HINDI",
+        "field": "scan_quality",
+        "bbox": [
+          46,
+          256,
+          431,
+          269
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "CT Scan / MRI Contrast Study",
+        "field": "line_item",
+        "bbox": [
+          42,
+          362,
+          248,
+          376
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          363,
+          457,
+          373
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "7,015.09",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          363,
+          577,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "14,030.18",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          363,
+          736,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Complete Blood Count (CBC) & CRP",
+        "field": "line_item",
+        "bbox": [
+          42,
+          396,
+          292,
+          410
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          397,
+          457,
+          407
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,267.27",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          397,
+          577,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2,534.54",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          397,
+          727,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Physiotherapy & Post-Op Care",
+        "field": "line_item",
+        "bbox": [
+          42,
+          430,
+          253,
+          444
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          431,
+          457,
+          441
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,774.76",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          431,
+          577,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "5,324.28",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          431,
+          727,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Chest X-Ray / Digital Radiography",
+        "field": "line_item",
+        "bbox": [
+          42,
+          464,
+          279,
+          478
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          465,
+          457,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "975.58",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          465,
+          564,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,951.16",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          465,
+          727,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Laparoscopic Surgical Package",
+        "field": "line_item",
+        "bbox": [
+          42,
+          498,
+          257,
+          512
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          499,
+          457,
+          509
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "47,903.69",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          499,
+          586,
+          510
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "95,807.38",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          499,
+          736,
+          510
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Consultant Physician Visit",
+        "field": "line_item",
+        "bbox": [
+          42,
+          532,
+          223,
+          546
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          533,
+          457,
+          543
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,881.74",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          533,
+          577,
+          544
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,881.74",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          533,
+          727,
+          544
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Anesthesia & OT Charges",
+        "field": "line_item",
+        "bbox": [
+          42,
+          566,
+          220,
+          580
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          567,
+          457,
+          577
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "11,436.97",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          567,
+          586,
+          578
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "34,310.91",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          567,
+          736,
+          578
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Complete Blood Count (CBC) & CRP",
+        "field": "line_item",
+        "bbox": [
+          42,
+          600,
+          292,
+          614
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          601,
+          457,
+          611
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,267.27",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          601,
+          577,
+          612
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2,534.54",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          601,
+          727,
+          612
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Subtotal: INR 158,374.73",
+        "field": "subtotal",
+        "bbox": [
+          450,
+          670,
+          627,
+          682
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GST (5%): INR 7,918.74",
+        "field": "tax_amount",
+        "bbox": [
+          450,
+          698,
+          616,
+          710
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GRAND TOTAL: INR 166,293.47",
+        "field": "total_amount",
+        "bbox": [
+          450,
+          734,
+          710,
+          747
+        ],
+        "confidence": 0.931
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-20269004",
+    "template_id": "TPL_KOKILABEN",
+    "is_fraud": 1,
+    "fraud_pattern": "totals_mismatch",
+    "claim": {
+      "claim_id": "CLM-20269004",
+      "patient_name": "Kavita Kulkarni",
+      "patient_age": 45,
+      "policy_number": "CLM-IND-619356",
+      "hospital_name": "Kokilaben Dhirubhai Ambani Hospital",
+      "hospital_city": "Mumbai",
+      "admission_date": "2026-05-14",
+      "discharge_date": "2026-05-20",
+      "diagnosis_code": "E11.65",
+      "diagnosis_description": "Type 2 Diabetes with Hyperglycemia",
+      "language_mix": "English",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1827.43,
+          "amount": 5482.29,
+          "confidence": 0.959
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1218.39,
+          "amount": 2436.78,
+          "confidence": 0.971
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 12556.49,
+          "amount": 25112.98,
+          "confidence": 0.978
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 764.23,
+          "amount": 764.23,
+          "confidence": 0.976
+        }
+      ],
+      "subtotal": 33796.28,
+      "tax_amount": 1689.81,
+      "total_amount": 46500.13,
+      "field_confidences": {
+        "patient_name": 0.958,
+        "hospital_name": 0.985,
+        "policy_number": 0.912,
+        "admission_date": 0.944,
+        "discharge_date": 0.942,
+        "diagnosis_code": 0.969,
+        "total_amount": 0.931
+      }
+    },
+    "image_filename": "CLM-20269004.png",
+    "tokens": [
+      {
+        "text": "Kokilaben Dhirubhai Ambani Hospital",
+        "field": "hospital_name",
+        "bbox": [
+          48,
+          43,
+          554,
+          66
+        ],
+        "confidence": 0.985
+      },
+      {
+        "text": "Mumbai, India  |  INPATIENT HOSPITALIZATION BILL",
+        "field": "hospital_city",
+        "bbox": [
+          48,
+          74,
+          353,
+          87
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GSTIN: 27AAACA8912B1Z4   |   Bill Ref: CLM-20269004",
+        "field": "claim_id",
+        "bbox": [
+          48,
+          94,
+          379,
+          107
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Patient Name: Kavita Kulkarni (45 Y)",
+        "field": "patient_name",
+        "bbox": [
+          46,
+          157,
+          358,
+          170
+        ],
+        "confidence": 0.958
+      },
+      {
+        "text": "Policy No: CLM-IND-619356",
+        "field": "policy_number",
+        "bbox": [
+          450,
+          157,
+          681,
+          171
+        ],
+        "confidence": 0.912
+      },
+      {
+        "text": "Admission Date: 2026-05-14",
+        "field": "admission_date",
+        "bbox": [
+          46,
+          192,
+          246,
+          203
+        ],
+        "confidence": 0.944
+      },
+      {
+        "text": "Discharge Date: 2026-05-20",
+        "field": "discharge_date",
+        "bbox": [
+          450,
+          192,
+          649,
+          206
+        ],
+        "confidence": 0.942
+      },
+      {
+        "text": "ICD-10 Code: E11.65  \u2014  Type 2 Diabetes with Hyperglycemia",
+        "field": "diagnosis_code",
+        "bbox": [
+          46,
+          226,
+          480,
+          240
+        ],
+        "confidence": 0.969
+      },
+      {
+        "text": "Language Profile: English   |   Scan Profile: BLURRED",
+        "field": "scan_quality",
+        "bbox": [
+          46,
+          256,
+          359,
+          269
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Physiotherapy & Post-Op Care",
+        "field": "line_item",
+        "bbox": [
+          42,
+          362,
+          253,
+          376
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          363,
+          457,
+          373
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,827.43",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          363,
+          577,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "5,482.29",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          363,
+          727,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Consultant Physician Visit",
+        "field": "line_item",
+        "bbox": [
+          42,
+          396,
+          223,
+          410
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          397,
+          457,
+          407
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,218.39",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          397,
+          577,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2,436.78",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          397,
+          727,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Anesthesia & OT Charges",
+        "field": "line_item",
+        "bbox": [
+          42,
+          430,
+          220,
+          444
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          431,
+          457,
+          441
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "12,556.49",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          431,
+          586,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "25,112.98",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          431,
+          736,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Chest X-Ray / Digital Radiography",
+        "field": "line_item",
+        "bbox": [
+          42,
+          464,
+          279,
+          478
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          465,
+          457,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "764.23",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          465,
+          564,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "764.23",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          465,
+          714,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Subtotal: INR 33,796.28",
+        "field": "subtotal",
+        "bbox": [
+          450,
+          534,
+          618,
+          546
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GST (5%): INR 1,689.81",
+        "field": "tax_amount",
+        "bbox": [
+          450,
+          562,
+          616,
+          574
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GRAND TOTAL: INR 46,500.13",
+        "field": "total_amount",
+        "bbox": [
+          450,
+          598,
+          699,
+          611
+        ],
+        "confidence": 0.931
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-20269005",
+    "template_id": "TPL_FORTIS",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20269005",
+      "patient_name": "Kavita Joshi",
+      "patient_age": 69,
+      "policy_number": "CLM-IND-210790",
+      "hospital_name": "Fortis Hospital Mulund",
+      "hospital_city": "Mumbai",
+      "admission_date": "2026-05-19",
+      "discharge_date": "2026-05-26",
+      "diagnosis_code": "E11.65",
+      "diagnosis_description": "Type 2 Diabetes with Hyperglycemia",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1233.79,
+          "amount": 3701.37,
+          "confidence": 0.951
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 520.58,
+          "amount": 520.58,
+          "confidence": 0.954
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 2,
+          "unit_price": 1581.87,
+          "amount": 3163.74,
+          "confidence": 0.951
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 10806.56,
+          "amount": 32419.68,
+          "confidence": 0.929
+        }
+      ],
+      "subtotal": 39805.37,
+      "tax_amount": 1990.27,
+      "total_amount": 41795.64,
+      "field_confidences": {
+        "patient_name": 0.973,
+        "hospital_name": 0.962,
+        "policy_number": 0.975,
+        "admission_date": 0.917,
+        "discharge_date": 0.96,
+        "diagnosis_code": 0.941,
+        "total_amount": 0.967
+      }
+    },
+    "image_filename": "CLM-20269005.png",
+    "tokens": [
+      {
+        "text": "Fortis Hospital Mulund",
+        "field": "hospital_name",
+        "bbox": [
+          48,
+          43,
+          355,
+          66
+        ],
+        "confidence": 0.962
+      },
+      {
+        "text": "Mumbai, India  |  INPATIENT HOSPITALIZATION BILL",
+        "field": "hospital_city",
+        "bbox": [
+          48,
+          74,
+          353,
+          87
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GSTIN: 27AAACA8912B1Z4   |   Bill Ref: CLM-20269005",
+        "field": "claim_id",
+        "bbox": [
+          48,
+          94,
+          379,
+          107
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Patient Name: Kavita Joshi (69 Y)",
+        "field": "patient_name",
+        "bbox": [
+          46,
+          157,
+          328,
+          171
+        ],
+        "confidence": 0.973
+      },
+      {
+        "text": "Policy No: CLM-IND-210790",
+        "field": "policy_number",
+        "bbox": [
+          450,
+          157,
+          681,
+          171
+        ],
+        "confidence": 0.975
+      },
+      {
+        "text": "Admission Date: 2026-05-19",
+        "field": "admission_date",
+        "bbox": [
+          46,
+          192,
+          246,
+          203
+        ],
+        "confidence": 0.917
+      },
+      {
+        "text": "Discharge Date: 2026-05-26",
+        "field": "discharge_date",
+        "bbox": [
+          450,
+          192,
+          649,
+          206
+        ],
+        "confidence": 0.96
+      },
+      {
+        "text": "ICD-10 Code: E11.65  \u2014  Type 2 Diabetes with Hyperglycemia",
+        "field": "diagnosis_code",
+        "bbox": [
+          46,
+          226,
+          480,
+          240
+        ],
+        "confidence": 0.941
+      },
+      {
+        "text": "Language Profile: English   |   Scan Profile: LOW_LIGHT",
+        "field": "scan_quality",
+        "bbox": [
+          46,
+          256,
+          373,
+          269
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Complete Blood Count (CBC) & CRP",
+        "field": "line_item",
+        "bbox": [
+          42,
+          362,
+          292,
+          376
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          363,
+          457,
+          373
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,233.79",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          363,
+          577,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3,701.37",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          363,
+          727,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Chest X-Ray / Digital Radiography",
+        "field": "line_item",
+        "bbox": [
+          42,
+          396,
+          279,
+          410
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          397,
+          457,
+          407
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "520.58",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          397,
+          564,
+          407
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "520.58",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          397,
+          714,
+          407
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Physiotherapy & Post-Op Care",
+        "field": "line_item",
+        "bbox": [
+          42,
+          430,
+          253,
+          444
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          431,
+          457,
+          441
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,581.87",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          431,
+          577,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3,163.74",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          431,
+          727,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Anesthesia & OT Charges",
+        "field": "line_item",
+        "bbox": [
+          42,
+          464,
+          220,
+          478
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          465,
+          457,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "10,806.56",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          465,
+          586,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "32,419.68",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          465,
+          736,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Subtotal: INR 39,805.37",
+        "field": "subtotal",
+        "bbox": [
+          450,
+          534,
+          618,
+          546
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GST (5%): INR 1,990.27",
+        "field": "tax_amount",
+        "bbox": [
+          450,
+          562,
+          616,
+          574
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GRAND TOTAL: INR 41,795.64",
+        "field": "total_amount",
+        "bbox": [
+          450,
+          598,
+          699,
+          611
+        ],
+        "confidence": 0.967
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-20269006",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "date_anomaly",
+    "claim": {
+      "claim_id": "CLM-20269006",
+      "patient_name": "Sneha Chavan",
+      "patient_age": 31,
+      "policy_number": "CLM-IND-637553",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-01-12",
+      "discharge_date": "2026-01-10",
+      "diagnosis_code": "E11.65",
+      "diagnosis_description": "Type 2 Diabetes with Hyperglycemia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1379.99,
+          "amount": 1379.99,
+          "confidence": 0.98
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 7741.03,
+          "amount": 7741.03,
+          "confidence": 0.959
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 824.07,
+          "amount": 2472.21,
+          "confidence": 0.921
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 2529.2,
+          "amount": 5058.4,
+          "confidence": 0.971
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 15280.44,
+          "amount": 30560.88,
+          "confidence": 0.965
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 4624.28,
+          "amount": 9248.56,
+          "confidence": 0.965
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1728.52,
+          "amount": 5185.56,
+          "confidence": 0.923
+        }
+      ],
+      "subtotal": 61646.63,
+      "tax_amount": 3082.33,
+      "total_amount": 64728.96,
+      "field_confidences": {
+        "patient_name": 0.99,
+        "hospital_name": 0.952,
+        "policy_number": 0.95,
+        "admission_date": 0.915,
+        "discharge_date": 0.953,
+        "diagnosis_code": 0.951,
+        "total_amount": 0.949
+      }
+    },
+    "image_filename": "CLM-20269006.png",
+    "tokens": [
+      {
+        "text": "Max Super Speciality Hospital",
+        "field": "hospital_name",
+        "bbox": [
+          48,
+          43,
+          454,
+          66
+        ],
+        "confidence": 0.952
+      },
+      {
+        "text": "Delhi, India  |  INPATIENT HOSPITALIZATION BILL",
+        "field": "hospital_city",
+        "bbox": [
+          48,
+          74,
+          336,
+          87
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GSTIN: 27AAACA8912B1Z4   |   Bill Ref: CLM-20269006",
+        "field": "claim_id",
+        "bbox": [
+          48,
+          94,
+          379,
+          107
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Patient Name: Sneha Chavan (31 Y)",
+        "field": "patient_name",
+        "bbox": [
+          46,
+          157,
+          348,
+          170
+        ],
+        "confidence": 0.99
+      },
+      {
+        "text": "Policy No: CLM-IND-637553",
+        "field": "policy_number",
+        "bbox": [
+          450,
+          157,
+          681,
+          171
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Admission Date: 2026-01-12",
+        "field": "admission_date",
+        "bbox": [
+          46,
+          192,
+          246,
+          203
+        ],
+        "confidence": 0.915
+      },
+      {
+        "text": "Discharge Date: 2026-01-10",
+        "field": "discharge_date",
+        "bbox": [
+          450,
+          192,
+          649,
+          206
+        ],
+        "confidence": 0.953
+      },
+      {
+        "text": "ICD-10 Code: E11.65  \u2014  Type 2 Diabetes with Hyperglycemia",
+        "field": "diagnosis_code",
+        "bbox": [
+          46,
+          226,
+          480,
+          240
+        ],
+        "confidence": 0.951
+      },
+      {
+        "text": "Language Profile: English   |   Scan Profile: CLEAN",
+        "field": "scan_quality",
+        "bbox": [
+          46,
+          256,
+          343,
+          269
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Consultant Physician Visit",
+        "field": "line_item",
+        "bbox": [
+          42,
+          362,
+          223,
+          376
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          363,
+          457,
+          373
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,379.99",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          363,
+          577,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,379.99",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          363,
+          727,
+          374
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "CT Scan / MRI Contrast Study",
+        "field": "line_item",
+        "bbox": [
+          42,
+          396,
+          248,
+          410
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          397,
+          457,
+          407
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "7,741.03",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          397,
+          577,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "7,741.03",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          397,
+          727,
+          408
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Chest X-Ray / Digital Radiography",
+        "field": "line_item",
+        "bbox": [
+          42,
+          430,
+          279,
+          444
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          431,
+          457,
+          441
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "824.07",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          431,
+          564,
+          441
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2,472.21",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          431,
+          727,
+          442
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "IV Antibiotics & Consumables",
+        "field": "line_item",
+        "bbox": [
+          42,
+          464,
+          248,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          465,
+          457,
+          475
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2,529.20",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          465,
+          577,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "5,058.40",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          465,
+          727,
+          476
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "ICU Monitoring & Bed Charges",
+        "field": "line_item",
+        "bbox": [
+          42,
+          498,
+          254,
+          512
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          499,
+          457,
+          509
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "15,280.44",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          499,
+          586,
+          510
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "30,560.88",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          499,
+          736,
+          510
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Room & Nursing Charges (Semi-Private)",
+        "field": "line_item",
+        "bbox": [
+          42,
+          532,
+          322,
+          546
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "2",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          533,
+          457,
+          543
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "4,624.28",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          533,
+          577,
+          544
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "9,248.56",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          533,
+          727,
+          544
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Physiotherapy & Post-Op Care",
+        "field": "line_item",
+        "bbox": [
+          42,
+          566,
+          253,
+          580
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "3",
+        "field": "line_qty",
+        "bbox": [
+          448,
+          567,
+          457,
+          577
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "1,728.52",
+        "field": "line_rate",
+        "bbox": [
+          515,
+          567,
+          577,
+          578
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "5,185.56",
+        "field": "line_amount",
+        "bbox": [
+          665,
+          567,
+          727,
+          578
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "Subtotal: INR 61,646.63",
+        "field": "subtotal",
+        "bbox": [
+          450,
+          636,
+          618,
+          648
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GST (5%): INR 3,082.33",
+        "field": "tax_amount",
+        "bbox": [
+          450,
+          664,
+          616,
+          676
+        ],
+        "confidence": 0.95
+      },
+      {
+        "text": "GRAND TOTAL: INR 64,728.96",
+        "field": "total_amount",
+        "bbox": [
+          450,
+          700,
+          699,
+          713
+        ],
+        "confidence": 0.949
+      }
+    ]
+  }
+]

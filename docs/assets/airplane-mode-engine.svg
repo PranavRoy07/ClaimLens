@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="100%">
+  <defs>
+    <linearGradient id="airBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f2922"/>
+    </linearGradient>
+    <linearGradient id="triGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#f87171"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="1192" height="242" rx="20" fill="url(#airBg)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="5" rx="2" fill="url(#triGlow)"/>
+
+  <!-- Header -->
+  <text x="36" y="44" font-family="Georgia, Cambria, serif" font-size="22" font-weight="700" fill="#f8fafc">Option 2 · Standalone Airplane-Mode In-Browser AI Engine</text>
+  <rect x="944" y="22" width="220" height="28" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+  <circle cx="964" cy="36" r="4.5" fill="#34d399">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="978" y="40" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#a7f3d0">0 KB NETWORK · AIRPLANE OK</text>
+
+  <!-- Animated Bus Line -->
+  <line x1="120" y1="148" x2="1080" y2="148" stroke="url(#triGlow)" stroke-width="3" opacity="0.45"/>
+  <circle cy="148" r="5" fill="#38bdf8">
+    <animate attributeName="cx" values="120;1080" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cy="148" r="4.5" fill="#34d399">
+    <animate attributeName="cx" values="120;1080" dur="3.4s" begin="1.7s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 4 Engine Modules -->
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <g transform="translate(36, 78)">
+      <rect width="260" height="136" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3"/>
+      <text x="16" y="28" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#38bdf8">01 · SERVICE WORKER v2</text>
+      <text x="16" y="56" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#ffffff">Offline App Shell</text>
+      <text x="16" y="80" font-size="12" fill="#cbd5e1">Caches index.html, manifest,</text>
+      <text x="16" y="98" font-size="12" fill="#cbd5e1">icons &amp; offline-engine.js</text>
+      <text x="16" y="120" font-family="Consolas, monospace" font-size="11" fill="#34d399">● Instant Cold Boot Offline</text>
+    </g>
+
+    <g transform="translate(324, 78)">
+      <rect width="260" height="136" rx="14" fill="#1e293b" stroke="#34d399" stroke-width="1.3"/>
+      <text x="16" y="28" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#34d399">02 · ON-DEVICE PARSER</text>
+      <text x="16" y="56" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#ffffff">PDF + OCR + Text</text>
+      <text x="16" y="80" font-size="12" fill="#cbd5e1">Native JS PDF stream reader,</text>
+      <text x="16" y="98" font-size="12" fill="#cbd5e1">Tesseract.js hook &amp; text parse</text>
+      <text x="16" y="120" font-family="Consolas, monospace" font-size="11" fill="#38bdf8">● Runs on Phone CPU/RAM</text>
+    </g>
+
+    <g transform="translate(612, 78)">
+      <rect width="260" height="136" rx="14" fill="#1e293b" stroke="#f87171" stroke-width="1.3"/>
+      <text x="16" y="28" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#f87171">03 · ML + AUDIT ENGINE</text>
+      <text x="16" y="56" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#ffffff">Fraud, SHAP &amp; Q&amp;A</text>
+      <text x="16" y="80" font-size="12" fill="#cbd5e1">7-feature GBDT + IsoForest,</text>
+      <text x="16" y="98" font-size="12" fill="#cbd5e1">GST/Math proof &amp; chat copilot</text>
+      <text x="16" y="120" font-family="Consolas, monospace" font-size="11" fill="#f87171">● Right / Wrong / Fraud Verdict</text>
+    </g>
+
+    <g transform="translate(900, 78)">
+      <rect width="264" height="136" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+      <text x="16" y="28" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#e2e8f0">04 · HYBRID AUTO-SWITCH</text>
+      <text x="16" y="56" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#ffffff">FastAPI ↔ Local JS</text>
+      <text x="16" y="80" font-size="12" fill="#cbd5e1">Uses Python backend if online,</text>
+      <text x="16" y="98" font-size="12" fill="#cbd5e1">falls back to JS seamlessly</text>
+      <text x="16" y="120" font-family="Consolas, monospace" font-size="11" fill="#34d399">● Saved in localStorage</text>
+    </g>
+  </g>
+</svg>

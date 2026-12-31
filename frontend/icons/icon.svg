@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="triBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="redBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#f8fbff"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="#ffffff" stroke="#dbe7f3" stroke-width="10"/>
+  <rect x="86" y="74" width="340" height="18" rx="9" fill="url(#triBar)"/>
+  <rect x="128" y="136" width="256" height="256" rx="64" fill="url(#redBadge)"/>
+  <path d="M164 264h46l30-78 44 156 32-78h32" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

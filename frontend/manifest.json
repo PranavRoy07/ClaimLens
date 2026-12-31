@@ -1,0 +1,32 @@
+{
+  "name": "ClaimLens — Offline Clinical Document-AI",
+  "short_name": "ClaimLens",
+  "description": "100% offline medical insurance bill OCR, arithmetic audit, fraud detection with SHAP, and AI Q&A copilot.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fbff",
+  "theme_color": "#0284c7",
+  "categories": ["medical", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

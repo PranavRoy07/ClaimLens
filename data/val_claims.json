@@ -1,0 +1,4240 @@
+[
+  {
+    "claim_id": "CLM-20260006",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "upcoding",
+    "claim": {
+      "claim_id": "CLM-20260006",
+      "patient_name": "Meera Gokhale",
+      "patient_age": 45,
+      "policy_number": "CLM-IND-589710",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-02-20",
+      "discharge_date": "2026-02-21",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 6078.1,
+          "amount": 12156.2,
+          "confidence": 0.921
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 1,
+          "unit_price": 1745.9,
+          "amount": 1745.9,
+          "confidence": 0.984
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 14141.26,
+          "amount": 28282.52,
+          "confidence": 0.975
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1187.37,
+          "amount": 3562.11,
+          "confidence": 0.953
+        }
+      ],
+      "subtotal": 45746.73,
+      "tax_amount": 2287.34,
+      "total_amount": 48034.07,
+      "field_confidences": {
+        "patient_name": 0.979,
+        "hospital_name": 0.948,
+        "policy_number": 0.944,
+        "admission_date": 0.925,
+        "discharge_date": 0.938,
+        "diagnosis_code": 0.886,
+        "total_amount": 0.953
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260016",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260016",
+      "patient_name": "Neha Mehta",
+      "patient_age": 72,
+      "policy_number": "CLM-IND-121369",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-05-03",
+      "discharge_date": "2026-05-05",
+      "diagnosis_code": "A90",
+      "diagnosis_description": "Dengue Fever (Classical)",
+      "language_mix": "English + Hindi",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 57304.67,
+          "amount": 171914.01,
+          "confidence": 0.972
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 878.08,
+          "amount": 878.08,
+          "confidence": 0.987
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 5463.98,
+          "amount": 5463.98,
+          "confidence": 0.956
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 11772.43,
+          "amount": 23544.86,
+          "confidence": 0.983
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 9723.54,
+          "amount": 19447.08,
+          "confidence": 0.916
+        }
+      ],
+      "subtotal": 221248.01,
+      "tax_amount": 11062.4,
+      "total_amount": 232310.41,
+      "field_confidences": {
+        "patient_name": 0.964,
+        "hospital_name": 0.945,
+        "policy_number": 0.97,
+        "admission_date": 0.97,
+        "discharge_date": 0.952,
+        "diagnosis_code": 0.892,
+        "total_amount": 0.989
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260026",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260026",
+      "patient_name": "Pooja Verma",
+      "patient_age": 23,
+      "policy_number": "CLM-IND-563187",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-10-28",
+      "discharge_date": "2026-10-31",
+      "diagnosis_code": "N20.0",
+      "diagnosis_description": "Renal Calculus (Kidney Stone)",
+      "language_mix": "English",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 44258.87,
+          "amount": 44258.87,
+          "confidence": 0.941
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 390.74,
+          "amount": 781.48,
+          "confidence": 0.934
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 844.84,
+          "amount": 2534.52,
+          "confidence": 0.942
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 1,
+          "unit_price": 1242.82,
+          "amount": 1242.82,
+          "confidence": 0.97
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 2740.65,
+          "amount": 2740.65,
+          "confidence": 0.983
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 3,
+          "unit_price": 4448.37,
+          "amount": 13345.11,
+          "confidence": 0.982
+        }
+      ],
+      "subtotal": 64903.45,
+      "tax_amount": 3245.17,
+      "total_amount": 68148.62,
+      "field_confidences": {
+        "patient_name": 0.936,
+        "hospital_name": 0.98,
+        "policy_number": 0.92,
+        "admission_date": 0.923,
+        "discharge_date": 0.928,
+        "diagnosis_code": 0.956,
+        "total_amount": 0.976
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260036",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260036",
+      "patient_name": "Nikhil Kulkarni",
+      "patient_age": 41,
+      "policy_number": "CLM-IND-631981",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-06-08",
+      "discharge_date": "2026-06-12",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English + Hindi",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 4,
+          "unit_price": 18428.9,
+          "amount": 73715.6,
+          "confidence": 0.913
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1614.07,
+          "amount": 4842.21,
+          "confidence": 0.962
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 2500.89,
+          "amount": 5001.78,
+          "confidence": 0.987
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1019.22,
+          "amount": 2038.44,
+          "confidence": 0.918
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1033.44,
+          "amount": 2066.88,
+          "confidence": 0.962
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 8430.46,
+          "amount": 8430.46,
+          "confidence": 0.93
+        }
+      ],
+      "subtotal": 96095.37,
+      "tax_amount": 4804.77,
+      "total_amount": 100900.14,
+      "field_confidences": {
+        "patient_name": 0.951,
+        "hospital_name": 0.966,
+        "policy_number": 0.914,
+        "admission_date": 0.936,
+        "discharge_date": 0.93,
+        "diagnosis_code": 0.921,
+        "total_amount": 0.95
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260046",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260046",
+      "patient_name": "Rajesh Gupta",
+      "patient_age": 73,
+      "policy_number": "CLM-IND-182690",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-04-11",
+      "discharge_date": "2026-04-17",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "mixed_hindi",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 3,
+          "unit_price": 1186.58,
+          "amount": 3559.74,
+          "confidence": 0.985
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1083.0,
+          "amount": 1083.0,
+          "confidence": 0.982
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 17578.83,
+          "amount": 105472.98,
+          "confidence": 0.937
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 16746.51,
+          "amount": 50239.53,
+          "confidence": 0.916
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 9266.6,
+          "amount": 27799.8,
+          "confidence": 0.972
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 42039.67,
+          "amount": 84079.34,
+          "confidence": 0.943
+        }
+      ],
+      "subtotal": 272234.39,
+      "tax_amount": 13611.72,
+      "total_amount": 285846.11,
+      "field_confidences": {
+        "patient_name": 0.955,
+        "hospital_name": 0.971,
+        "policy_number": 0.926,
+        "admission_date": 0.977,
+        "discharge_date": 0.944,
+        "diagnosis_code": 0.96,
+        "total_amount": 0.971
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260056",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260056",
+      "patient_name": "Aarav Mehta",
+      "patient_age": 56,
+      "policy_number": "CLM-IND-176577",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-08-05",
+      "discharge_date": "2026-08-08",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 3,
+          "unit_price": 10903.01,
+          "amount": 32709.03,
+          "confidence": 0.971
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 53565.13,
+          "amount": 160695.39,
+          "confidence": 0.962
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 3,
+          "unit_price": 2017.51,
+          "amount": 6052.53,
+          "confidence": 0.941
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 2027.88,
+          "amount": 4055.76,
+          "confidence": 0.94
+        }
+      ],
+      "subtotal": 203512.71,
+      "tax_amount": 10175.64,
+      "total_amount": 213688.35,
+      "field_confidences": {
+        "patient_name": 0.966,
+        "hospital_name": 0.967,
+        "policy_number": 0.959,
+        "admission_date": 0.934,
+        "discharge_date": 0.922,
+        "diagnosis_code": 0.934,
+        "total_amount": 0.962
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260066",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "date_anomaly",
+    "claim": {
+      "claim_id": "CLM-20260066",
+      "patient_name": "Swati Bhosale",
+      "patient_age": 70,
+      "policy_number": "CLM-IND-445549",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-06-21",
+      "discharge_date": "2026-06-20",
+      "diagnosis_code": "K80.20",
+      "diagnosis_description": "Cholelithiasis (Gallstones)",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 957.92,
+          "amount": 957.92,
+          "confidence": 0.987
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 7904.81,
+          "amount": 15809.62,
+          "confidence": 0.949
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1572.25,
+          "amount": 4716.75,
+          "confidence": 0.973
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 40135.66,
+          "amount": 80271.32,
+          "confidence": 0.941
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1952.71,
+          "amount": 1952.71,
+          "confidence": 0.985
+        }
+      ],
+      "subtotal": 103708.32,
+      "tax_amount": 5185.42,
+      "total_amount": 108893.74,
+      "field_confidences": {
+        "patient_name": 0.968,
+        "hospital_name": 0.968,
+        "policy_number": 0.986,
+        "admission_date": 0.942,
+        "discharge_date": 0.96,
+        "diagnosis_code": 0.924,
+        "total_amount": 0.947
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260076",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260076",
+      "patient_name": "Siddharth Mehta",
+      "patient_age": 66,
+      "policy_number": "CLM-IND-510780",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-01-28",
+      "discharge_date": "2026-02-04",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "mixed_hindi",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 43622.17,
+          "amount": 130866.51,
+          "confidence": 0.958
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 3289.45,
+          "amount": 9868.35,
+          "confidence": 0.939
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 7,
+          "unit_price": 14249.29,
+          "amount": 99745.03,
+          "confidence": 0.935
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 2,
+          "unit_price": 2132.56,
+          "amount": 4265.12,
+          "confidence": 0.939
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 951.35,
+          "amount": 2854.05,
+          "confidence": 0.924
+        }
+      ],
+      "subtotal": 247599.06,
+      "tax_amount": 12379.95,
+      "total_amount": 259979.01,
+      "field_confidences": {
+        "patient_name": 0.989,
+        "hospital_name": 0.944,
+        "policy_number": 0.953,
+        "admission_date": 0.911,
+        "discharge_date": 0.925,
+        "diagnosis_code": 0.972,
+        "total_amount": 0.987
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260086",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "totals_mismatch",
+    "claim": {
+      "claim_id": "CLM-20260086",
+      "patient_name": "Neha Verma",
+      "patient_age": 43,
+      "policy_number": "CLM-IND-421727",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-07",
+      "discharge_date": "2026-03-09",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1977.07,
+          "amount": 5931.21,
+          "confidence": 0.955
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 4956.83,
+          "amount": 9913.66,
+          "confidence": 0.97
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1425.35,
+          "amount": 1425.35,
+          "confidence": 0.938
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1155.34,
+          "amount": 2310.68,
+          "confidence": 0.917
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 58861.59,
+          "amount": 176584.77,
+          "confidence": 0.964
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 3817.59,
+          "amount": 11452.77,
+          "confidence": 0.931
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 12722.74,
+          "amount": 25445.48,
+          "confidence": 0.93
+        }
+      ],
+      "subtotal": 233063.92,
+      "tax_amount": 11653.2,
+      "total_amount": 321507.74,
+      "field_confidences": {
+        "patient_name": 0.97,
+        "hospital_name": 0.942,
+        "policy_number": 0.939,
+        "admission_date": 0.939,
+        "discharge_date": 0.922,
+        "diagnosis_code": 0.921,
+        "total_amount": 0.983
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260096",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260096",
+      "patient_name": "Aarav Rao",
+      "patient_age": 36,
+      "policy_number": "CLM-IND-319553",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-10-23",
+      "discharge_date": "2026-10-30",
+      "diagnosis_code": "A90",
+      "diagnosis_description": "Dengue Fever (Classical)",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1745.4,
+          "amount": 3490.8,
+          "confidence": 0.987
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 4126.15,
+          "amount": 8252.3,
+          "confidence": 0.968
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 12579.72,
+          "amount": 12579.72,
+          "confidence": 0.981
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1337.04,
+          "amount": 4011.12,
+          "confidence": 0.96
+        }
+      ],
+      "subtotal": 28333.94,
+      "tax_amount": 1416.7,
+      "total_amount": 29750.64,
+      "field_confidences": {
+        "patient_name": 0.969,
+        "hospital_name": 0.957,
+        "policy_number": 0.912,
+        "admission_date": 0.937,
+        "discharge_date": 0.951,
+        "diagnosis_code": 0.897,
+        "total_amount": 0.979
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260106",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260106",
+      "patient_name": "Pooja Rao",
+      "patient_age": 30,
+      "policy_number": "CLM-IND-815819",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-04-06",
+      "discharge_date": "2026-04-08",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English + Hindi",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 2702.79,
+          "amount": 2702.79,
+          "confidence": 0.936
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 872.72,
+          "amount": 2618.16,
+          "confidence": 0.985
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 13604.52,
+          "amount": 13604.52,
+          "confidence": 0.914
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 16314.9,
+          "amount": 32629.8,
+          "confidence": 0.985
+        }
+      ],
+      "subtotal": 51555.27,
+      "tax_amount": 2577.76,
+      "total_amount": 54133.03,
+      "field_confidences": {
+        "patient_name": 0.966,
+        "hospital_name": 0.965,
+        "policy_number": 0.952,
+        "admission_date": 0.935,
+        "discharge_date": 0.965,
+        "diagnosis_code": 0.912,
+        "total_amount": 0.943
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260116",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260116",
+      "patient_name": "Rajesh Joshi",
+      "patient_age": 24,
+      "policy_number": "CLM-IND-605666",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-11-05",
+      "discharge_date": "2026-11-10",
+      "diagnosis_code": "A90",
+      "diagnosis_description": "Dengue Fever (Classical)",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 14653.52,
+          "amount": 14653.52,
+          "confidence": 0.985
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 3380.77,
+          "amount": 6761.54,
+          "confidence": 0.957
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 7075.42,
+          "amount": 21226.26,
+          "confidence": 0.983
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1426.12,
+          "amount": 4278.36,
+          "confidence": 0.93
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 5,
+          "unit_price": 4063.88,
+          "amount": 20319.4,
+          "confidence": 0.971
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 865.08,
+          "amount": 865.08,
+          "confidence": 0.943
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1700.44,
+          "amount": 1700.44,
+          "confidence": 0.91
+        }
+      ],
+      "subtotal": 69804.6,
+      "tax_amount": 3490.23,
+      "total_amount": 73294.83,
+      "field_confidences": {
+        "patient_name": 0.92,
+        "hospital_name": 0.966,
+        "policy_number": 0.947,
+        "admission_date": 0.936,
+        "discharge_date": 0.924,
+        "diagnosis_code": 0.96,
+        "total_amount": 0.955
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260126",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260126",
+      "patient_name": "Prashant Verma",
+      "patient_age": 56,
+      "policy_number": "CLM-IND-726612",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-10-16",
+      "discharge_date": "2026-10-20",
+      "diagnosis_code": "K80.20",
+      "diagnosis_description": "Cholelithiasis (Gallstones)",
+      "language_mix": "English",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 7726.26,
+          "amount": 15452.52,
+          "confidence": 0.934
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 51475.91,
+          "amount": 51475.91,
+          "confidence": 0.952
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1043.48,
+          "amount": 1043.48,
+          "confidence": 0.911
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 3901.46,
+          "amount": 7802.92,
+          "confidence": 0.986
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 4,
+          "unit_price": 4379.35,
+          "amount": 17517.4,
+          "confidence": 0.944
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 12542.79,
+          "amount": 25085.58,
+          "confidence": 0.958
+        }
+      ],
+      "subtotal": 118377.81,
+      "tax_amount": 5918.89,
+      "total_amount": 124296.7,
+      "field_confidences": {
+        "patient_name": 0.958,
+        "hospital_name": 0.949,
+        "policy_number": 0.979,
+        "admission_date": 0.941,
+        "discharge_date": 0.927,
+        "diagnosis_code": 0.951,
+        "total_amount": 0.969
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260136",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260136",
+      "patient_name": "Suresh Sharma",
+      "patient_age": 47,
+      "policy_number": "CLM-IND-147057",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-04-13",
+      "discharge_date": "2026-04-19",
+      "diagnosis_code": "I21.9",
+      "diagnosis_description": "Acute Myocardial Infarction",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 19013.65,
+          "amount": 114081.9,
+          "confidence": 0.976
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 3694.19,
+          "amount": 22165.14,
+          "confidence": 0.911
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1271.35,
+          "amount": 3814.05,
+          "confidence": 0.948
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 789.18,
+          "amount": 1578.36,
+          "confidence": 0.927
+        }
+      ],
+      "subtotal": 141639.45,
+      "tax_amount": 7081.97,
+      "total_amount": 148721.42,
+      "field_confidences": {
+        "patient_name": 0.934,
+        "hospital_name": 0.966,
+        "policy_number": 0.923,
+        "admission_date": 0.944,
+        "discharge_date": 0.961,
+        "diagnosis_code": 0.894,
+        "total_amount": 0.972
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260146",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260146",
+      "patient_name": "Rajesh Reddy",
+      "patient_age": 68,
+      "policy_number": "CLM-IND-106429",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-06-20",
+      "discharge_date": "2026-06-23",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1853.02,
+          "amount": 3706.04,
+          "confidence": 0.948
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1066.04,
+          "amount": 1066.04,
+          "confidence": 0.962
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 9433.49,
+          "amount": 18866.98,
+          "confidence": 0.979
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 3890.4,
+          "amount": 7780.8,
+          "confidence": 0.947
+        }
+      ],
+      "subtotal": 31419.86,
+      "tax_amount": 1570.99,
+      "total_amount": 32990.85,
+      "field_confidences": {
+        "patient_name": 0.985,
+        "hospital_name": 0.943,
+        "policy_number": 0.947,
+        "admission_date": 0.95,
+        "discharge_date": 0.957,
+        "diagnosis_code": 0.936,
+        "total_amount": 0.931
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260156",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260156",
+      "patient_name": "Ananya Nair",
+      "patient_age": 69,
+      "policy_number": "CLM-IND-834815",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-09-06",
+      "discharge_date": "2026-09-08",
+      "diagnosis_code": "I21.9",
+      "diagnosis_description": "Acute Myocardial Infarction",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 12878.9,
+          "amount": 25757.8,
+          "confidence": 0.972
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1200.22,
+          "amount": 1200.22,
+          "confidence": 0.923
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 9503.11,
+          "amount": 28509.33,
+          "confidence": 0.969
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 3753.84,
+          "amount": 7507.68,
+          "confidence": 0.976
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1265.58,
+          "amount": 1265.58,
+          "confidence": 0.923
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 6812.98,
+          "amount": 13625.96,
+          "confidence": 0.986
+        }
+      ],
+      "subtotal": 77866.57,
+      "tax_amount": 3893.33,
+      "total_amount": 81759.9,
+      "field_confidences": {
+        "patient_name": 0.936,
+        "hospital_name": 0.974,
+        "policy_number": 0.935,
+        "admission_date": 0.928,
+        "discharge_date": 0.947,
+        "diagnosis_code": 0.923,
+        "total_amount": 0.947
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260166",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "inflated_qty",
+    "claim": {
+      "claim_id": "CLM-20260166",
+      "patient_name": "Nikhil Sharma",
+      "patient_age": 77,
+      "policy_number": "CLM-IND-701568",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-08-02",
+      "discharge_date": "2026-08-03",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 22,
+          "unit_price": 3679.9,
+          "amount": 80957.8,
+          "confidence": 0.976
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 11584.04,
+          "amount": 23168.08,
+          "confidence": 0.97
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1804.94,
+          "amount": 5414.82,
+          "confidence": 0.969
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1340.7,
+          "amount": 1340.7,
+          "confidence": 0.962
+        }
+      ],
+      "subtotal": 110881.4,
+      "tax_amount": 5544.07,
+      "total_amount": 116425.47,
+      "field_confidences": {
+        "patient_name": 0.941,
+        "hospital_name": 0.975,
+        "policy_number": 0.977,
+        "admission_date": 0.962,
+        "discharge_date": 0.912,
+        "diagnosis_code": 0.925,
+        "total_amount": 0.976
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260176",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260176",
+      "patient_name": "Swati Reddy",
+      "patient_age": 30,
+      "policy_number": "CLM-IND-844378",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-01-15",
+      "discharge_date": "2026-01-21",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1067.39,
+          "amount": 1067.39,
+          "confidence": 0.944
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1254.91,
+          "amount": 1254.91,
+          "confidence": 0.971
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1783.54,
+          "amount": 1783.54,
+          "confidence": 0.926
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 18093.5,
+          "amount": 108561.0,
+          "confidence": 0.957
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 3425.32,
+          "amount": 6850.64,
+          "confidence": 0.92
+        }
+      ],
+      "subtotal": 119517.48,
+      "tax_amount": 5975.87,
+      "total_amount": 125493.35,
+      "field_confidences": {
+        "patient_name": 0.925,
+        "hospital_name": 0.973,
+        "policy_number": 0.968,
+        "admission_date": 0.965,
+        "discharge_date": 0.974,
+        "diagnosis_code": 0.901,
+        "total_amount": 0.984
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260186",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "duplicate_line",
+    "claim": {
+      "claim_id": "CLM-20260186",
+      "patient_name": "Aditya Gupta",
+      "patient_age": 74,
+      "policy_number": "CLM-IND-166670",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-07-06",
+      "discharge_date": "2026-07-12",
+      "diagnosis_code": "E11.65",
+      "diagnosis_description": "Type 2 Diabetes with Hyperglycemia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1750.27,
+          "amount": 5250.81,
+          "confidence": 0.93
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 12699.6,
+          "amount": 76197.6,
+          "confidence": 0.981
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 9431.58,
+          "amount": 9431.58,
+          "confidence": 0.935
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 747.81,
+          "amount": 2243.43,
+          "confidence": 0.969
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 8366.72,
+          "amount": 25100.16,
+          "confidence": 0.927
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 12699.6,
+          "amount": 76197.6,
+          "confidence": 0.981
+        }
+      ],
+      "subtotal": 194421.18,
+      "tax_amount": 9721.06,
+      "total_amount": 204142.24,
+      "field_confidences": {
+        "patient_name": 0.988,
+        "hospital_name": 0.962,
+        "policy_number": 0.923,
+        "admission_date": 0.951,
+        "discharge_date": 0.944,
+        "diagnosis_code": 0.917,
+        "total_amount": 0.987
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260196",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260196",
+      "patient_name": "Manisha Rao",
+      "patient_age": 30,
+      "policy_number": "CLM-IND-924366",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-07-21",
+      "discharge_date": "2026-07-22",
+      "diagnosis_code": "A90",
+      "diagnosis_description": "Dengue Fever (Classical)",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 7606.02,
+          "amount": 7606.02,
+          "confidence": 0.927
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 47847.56,
+          "amount": 47847.56,
+          "confidence": 0.98
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 9505.81,
+          "amount": 9505.81,
+          "confidence": 0.945
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1049.56,
+          "amount": 1049.56,
+          "confidence": 0.924
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1506.4,
+          "amount": 3012.8,
+          "confidence": 0.947
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 2,
+          "unit_price": 2505.64,
+          "amount": 5011.28,
+          "confidence": 0.958
+        }
+      ],
+      "subtotal": 74033.03,
+      "tax_amount": 3701.65,
+      "total_amount": 77734.68,
+      "field_confidences": {
+        "patient_name": 0.963,
+        "hospital_name": 0.989,
+        "policy_number": 0.932,
+        "admission_date": 0.957,
+        "discharge_date": 0.958,
+        "diagnosis_code": 0.919,
+        "total_amount": 0.948
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260206",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260206",
+      "patient_name": "Rahul Singh",
+      "patient_age": 72,
+      "policy_number": "CLM-IND-855009",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-12",
+      "discharge_date": "2026-03-17",
+      "diagnosis_code": "A90",
+      "diagnosis_description": "Dengue Fever (Classical)",
+      "language_mix": "English",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1343.42,
+          "amount": 2686.84,
+          "confidence": 0.929
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 8256.28,
+          "amount": 16512.56,
+          "confidence": 0.964
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 5,
+          "unit_price": 15149.06,
+          "amount": 75745.3,
+          "confidence": 0.945
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 2285.3,
+          "amount": 4570.6,
+          "confidence": 0.967
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 631.77,
+          "amount": 1895.31,
+          "confidence": 0.96
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 11355.52,
+          "amount": 34066.56,
+          "confidence": 0.962
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1535.55,
+          "amount": 1535.55,
+          "confidence": 0.925
+        }
+      ],
+      "subtotal": 137012.72,
+      "tax_amount": 6850.64,
+      "total_amount": 143863.36,
+      "field_confidences": {
+        "patient_name": 0.96,
+        "hospital_name": 0.943,
+        "policy_number": 0.951,
+        "admission_date": 0.923,
+        "discharge_date": 0.943,
+        "diagnosis_code": 0.97,
+        "total_amount": 0.937
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260216",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "duplicate_line",
+    "claim": {
+      "claim_id": "CLM-20260216",
+      "patient_name": "Suresh Kulkarni",
+      "patient_age": 50,
+      "policy_number": "CLM-IND-330063",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-04-25",
+      "discharge_date": "2026-05-01",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 44891.75,
+          "amount": 44891.75,
+          "confidence": 0.976
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 8117.84,
+          "amount": 8117.84,
+          "confidence": 0.912
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 3422.83,
+          "amount": 3422.83,
+          "confidence": 0.921
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 6,
+          "unit_price": 11212.93,
+          "amount": 67277.58,
+          "confidence": 0.983
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1329.17,
+          "amount": 2658.34,
+          "confidence": 0.914
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 8117.84,
+          "amount": 8117.84,
+          "confidence": 0.912
+        }
+      ],
+      "subtotal": 134486.18,
+      "tax_amount": 6724.31,
+      "total_amount": 141210.49,
+      "field_confidences": {
+        "patient_name": 0.94,
+        "hospital_name": 0.951,
+        "policy_number": 0.924,
+        "admission_date": 0.922,
+        "discharge_date": 0.969,
+        "diagnosis_code": 0.905,
+        "total_amount": 0.942
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260226",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260226",
+      "patient_name": "Rajesh Joshi",
+      "patient_age": 43,
+      "policy_number": "CLM-IND-823880",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-08-16",
+      "discharge_date": "2026-08-17",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1242.16,
+          "amount": 2484.32,
+          "confidence": 0.976
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1811.97,
+          "amount": 5435.91,
+          "confidence": 0.964
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 9153.56,
+          "amount": 9153.56,
+          "confidence": 0.977
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 1,
+          "unit_price": 14211.15,
+          "amount": 14211.15,
+          "confidence": 0.963
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 3587.13,
+          "amount": 10761.39,
+          "confidence": 0.919
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 1,
+          "unit_price": 5309.09,
+          "amount": 5309.09,
+          "confidence": 0.936
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 754.25,
+          "amount": 2262.75,
+          "confidence": 0.985
+        }
+      ],
+      "subtotal": 49618.17,
+      "tax_amount": 2480.91,
+      "total_amount": 52099.08,
+      "field_confidences": {
+        "patient_name": 0.95,
+        "hospital_name": 0.952,
+        "policy_number": 0.91,
+        "admission_date": 0.933,
+        "discharge_date": 0.911,
+        "diagnosis_code": 0.945,
+        "total_amount": 0.931
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260236",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260236",
+      "patient_name": "Swati Mehta",
+      "patient_age": 64,
+      "policy_number": "CLM-IND-250115",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-07",
+      "discharge_date": "2026-03-11",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1555.67,
+          "amount": 1555.67,
+          "confidence": 0.927
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 47123.07,
+          "amount": 141369.21,
+          "confidence": 0.989
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 4,
+          "unit_price": 13377.64,
+          "amount": 53510.56,
+          "confidence": 0.912
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1548.99,
+          "amount": 3097.98,
+          "confidence": 0.928
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 7031.25,
+          "amount": 14062.5,
+          "confidence": 0.963
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1027.3,
+          "amount": 3081.9,
+          "confidence": 0.953
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 13330.23,
+          "amount": 39990.69,
+          "confidence": 0.949
+        }
+      ],
+      "subtotal": 256668.51,
+      "tax_amount": 12833.43,
+      "total_amount": 269501.94,
+      "field_confidences": {
+        "patient_name": 0.943,
+        "hospital_name": 0.951,
+        "policy_number": 0.952,
+        "admission_date": 0.975,
+        "discharge_date": 0.915,
+        "diagnosis_code": 0.914,
+        "total_amount": 0.985
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260246",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260246",
+      "patient_name": "Rohan Patil",
+      "patient_age": 23,
+      "policy_number": "CLM-IND-865411",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-02-17",
+      "discharge_date": "2026-02-19",
+      "diagnosis_code": "I21.9",
+      "diagnosis_description": "Acute Myocardial Infarction",
+      "language_mix": "English + Hindi",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 14190.13,
+          "amount": 42570.39,
+          "confidence": 0.965
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 53323.94,
+          "amount": 159971.82,
+          "confidence": 0.981
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 4204.79,
+          "amount": 8409.58,
+          "confidence": 0.959
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 958.6,
+          "amount": 2875.8,
+          "confidence": 0.911
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 7767.31,
+          "amount": 15534.62,
+          "confidence": 0.93
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 631.8,
+          "amount": 1895.4,
+          "confidence": 0.963
+        }
+      ],
+      "subtotal": 231257.61,
+      "tax_amount": 11562.88,
+      "total_amount": 242820.49,
+      "field_confidences": {
+        "patient_name": 0.99,
+        "hospital_name": 0.987,
+        "policy_number": 0.962,
+        "admission_date": 0.913,
+        "discharge_date": 0.941,
+        "diagnosis_code": 0.897,
+        "total_amount": 0.986
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260256",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260256",
+      "patient_name": "Sneha Reddy",
+      "patient_age": 73,
+      "policy_number": "CLM-IND-841821",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-04-14",
+      "discharge_date": "2026-04-16",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 3,
+          "unit_price": 1536.86,
+          "amount": 4610.58,
+          "confidence": 0.965
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 910.13,
+          "amount": 2730.39,
+          "confidence": 0.914
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 8415.95,
+          "amount": 25247.85,
+          "confidence": 0.934
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1395.84,
+          "amount": 4187.52,
+          "confidence": 0.91
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 12805.09,
+          "amount": 25610.18,
+          "confidence": 0.928
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 44960.78,
+          "amount": 44960.78,
+          "confidence": 0.962
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 4724.63,
+          "amount": 9449.26,
+          "confidence": 0.928
+        }
+      ],
+      "subtotal": 116796.56,
+      "tax_amount": 5839.83,
+      "total_amount": 122636.39,
+      "field_confidences": {
+        "patient_name": 0.947,
+        "hospital_name": 0.984,
+        "policy_number": 0.974,
+        "admission_date": 0.918,
+        "discharge_date": 0.922,
+        "diagnosis_code": 0.891,
+        "total_amount": 0.936
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260266",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260266",
+      "patient_name": "Vikram Patil",
+      "patient_age": 36,
+      "policy_number": "CLM-IND-524745",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-06-02",
+      "discharge_date": "2026-06-09",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1088.95,
+          "amount": 2177.9,
+          "confidence": 0.987
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1665.98,
+          "amount": 3331.96,
+          "confidence": 0.944
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 7,
+          "unit_price": 5216.87,
+          "amount": 36518.09,
+          "confidence": 0.948
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 51288.48,
+          "amount": 153865.44,
+          "confidence": 0.945
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 565.65,
+          "amount": 1696.95,
+          "confidence": 0.956
+        }
+      ],
+      "subtotal": 197590.34,
+      "tax_amount": 9879.52,
+      "total_amount": 207469.86,
+      "field_confidences": {
+        "patient_name": 0.959,
+        "hospital_name": 0.985,
+        "policy_number": 0.918,
+        "admission_date": 0.961,
+        "discharge_date": 0.95,
+        "diagnosis_code": 0.894,
+        "total_amount": 0.97
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260276",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260276",
+      "patient_name": "Swati Joshi",
+      "patient_age": 20,
+      "policy_number": "CLM-IND-334896",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-01-06",
+      "discharge_date": "2026-01-08",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1330.94,
+          "amount": 3992.82,
+          "confidence": 0.973
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1299.84,
+          "amount": 1299.84,
+          "confidence": 0.914
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 13845.56,
+          "amount": 27691.12,
+          "confidence": 0.965
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 52424.49,
+          "amount": 104848.98,
+          "confidence": 0.932
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 10268.0,
+          "amount": 10268.0,
+          "confidence": 0.92
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 11175.86,
+          "amount": 22351.72,
+          "confidence": 0.979
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 4535.89,
+          "amount": 9071.78,
+          "confidence": 0.987
+        }
+      ],
+      "subtotal": 179524.26,
+      "tax_amount": 8976.21,
+      "total_amount": 188500.47,
+      "field_confidences": {
+        "patient_name": 0.951,
+        "hospital_name": 0.946,
+        "policy_number": 0.947,
+        "admission_date": 0.95,
+        "discharge_date": 0.956,
+        "diagnosis_code": 0.978,
+        "total_amount": 0.949
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260286",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260286",
+      "patient_name": "Sneha Iyer",
+      "patient_age": 32,
+      "policy_number": "CLM-IND-208639",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-01-13",
+      "discharge_date": "2026-01-20",
+      "diagnosis_code": "K80.20",
+      "diagnosis_description": "Cholelithiasis (Gallstones)",
+      "language_mix": "English",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1087.1,
+          "amount": 1087.1,
+          "confidence": 0.976
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 2408.91,
+          "amount": 7226.73,
+          "confidence": 0.945
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 43268.12,
+          "amount": 129804.36,
+          "confidence": 0.961
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 7,
+          "unit_price": 12713.68,
+          "amount": 88995.76,
+          "confidence": 0.925
+        }
+      ],
+      "subtotal": 227113.95,
+      "tax_amount": 11355.7,
+      "total_amount": 238469.65,
+      "field_confidences": {
+        "patient_name": 0.966,
+        "hospital_name": 0.949,
+        "policy_number": 0.967,
+        "admission_date": 0.948,
+        "discharge_date": 0.943,
+        "diagnosis_code": 0.909,
+        "total_amount": 0.97
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260296",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260296",
+      "patient_name": "Aarav Nair",
+      "patient_age": 70,
+      "policy_number": "CLM-IND-815756",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-02-13",
+      "discharge_date": "2026-02-15",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 5328.62,
+          "amount": 10657.24,
+          "confidence": 0.936
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1132.54,
+          "amount": 2265.08,
+          "confidence": 0.978
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 6929.02,
+          "amount": 13858.04,
+          "confidence": 0.947
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1587.46,
+          "amount": 3174.92,
+          "confidence": 0.948
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 48418.39,
+          "amount": 145255.17,
+          "confidence": 0.985
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 3455.31,
+          "amount": 6910.62,
+          "confidence": 0.982
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1743.02,
+          "amount": 5229.06,
+          "confidence": 0.924
+        }
+      ],
+      "subtotal": 187350.13,
+      "tax_amount": 9367.51,
+      "total_amount": 196717.64,
+      "field_confidences": {
+        "patient_name": 0.939,
+        "hospital_name": 0.983,
+        "policy_number": 0.911,
+        "admission_date": 0.954,
+        "discharge_date": 0.92,
+        "diagnosis_code": 0.942,
+        "total_amount": 0.933
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260306",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "date_anomaly",
+    "claim": {
+      "claim_id": "CLM-20260306",
+      "patient_name": "Manisha Iyer",
+      "patient_age": 40,
+      "policy_number": "CLM-IND-767173",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-06-07",
+      "discharge_date": "2026-06-05",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 14386.02,
+          "amount": 28772.04,
+          "confidence": 0.986
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1425.99,
+          "amount": 1425.99,
+          "confidence": 0.974
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 4,
+          "unit_price": 17793.7,
+          "amount": 71174.8,
+          "confidence": 0.983
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1117.81,
+          "amount": 3353.43,
+          "confidence": 0.915
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 2493.7,
+          "amount": 2493.7,
+          "confidence": 0.926
+        }
+      ],
+      "subtotal": 107219.96,
+      "tax_amount": 5361.0,
+      "total_amount": 112580.96,
+      "field_confidences": {
+        "patient_name": 0.98,
+        "hospital_name": 0.951,
+        "policy_number": 0.972,
+        "admission_date": 0.974,
+        "discharge_date": 0.933,
+        "diagnosis_code": 0.902,
+        "total_amount": 0.974
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260316",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260316",
+      "patient_name": "Prashant Patil",
+      "patient_age": 55,
+      "policy_number": "CLM-IND-585496",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-01",
+      "discharge_date": "2026-03-02",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English + Hindi",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1683.88,
+          "amount": 5051.64,
+          "confidence": 0.968
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 1,
+          "unit_price": 4762.81,
+          "amount": 4762.81,
+          "confidence": 0.93
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 3,
+          "unit_price": 1028.2,
+          "amount": 3084.6,
+          "confidence": 0.925
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 1941.02,
+          "amount": 5823.06,
+          "confidence": 0.921
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 11186.06,
+          "amount": 11186.06,
+          "confidence": 0.932
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 1,
+          "unit_price": 15914.35,
+          "amount": 15914.35,
+          "confidence": 0.955
+        }
+      ],
+      "subtotal": 45822.52,
+      "tax_amount": 2291.13,
+      "total_amount": 48113.65,
+      "field_confidences": {
+        "patient_name": 0.978,
+        "hospital_name": 0.954,
+        "policy_number": 0.918,
+        "admission_date": 0.979,
+        "discharge_date": 0.928,
+        "diagnosis_code": 0.924,
+        "total_amount": 0.936
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260326",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260326",
+      "patient_name": "Deepika Sharma",
+      "patient_age": 43,
+      "policy_number": "CLM-IND-736613",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-02-19",
+      "discharge_date": "2026-02-23",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1885.36,
+          "amount": 1885.36,
+          "confidence": 0.943
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1676.15,
+          "amount": 5028.45,
+          "confidence": 0.96
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 4465.66,
+          "amount": 13396.98,
+          "confidence": 0.981
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 962.9,
+          "amount": 2888.7,
+          "confidence": 0.953
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 981.96,
+          "amount": 1963.92,
+          "confidence": 0.928
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 10044.65,
+          "amount": 20089.3,
+          "confidence": 0.976
+        }
+      ],
+      "subtotal": 45252.71,
+      "tax_amount": 2262.64,
+      "total_amount": 47515.35,
+      "field_confidences": {
+        "patient_name": 0.985,
+        "hospital_name": 0.949,
+        "policy_number": 0.926,
+        "admission_date": 0.947,
+        "discharge_date": 0.933,
+        "diagnosis_code": 0.926,
+        "total_amount": 0.94
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260336",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "upcoding",
+    "claim": {
+      "claim_id": "CLM-20260336",
+      "patient_name": "Sunita Iyer",
+      "patient_age": 36,
+      "policy_number": "CLM-IND-736176",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-01-31",
+      "discharge_date": "2026-02-01",
+      "diagnosis_code": "E11.65",
+      "diagnosis_description": "Type 2 Diabetes with Hyperglycemia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 204107.87,
+          "amount": 408215.74,
+          "confidence": 0.988
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 851.68,
+          "amount": 2555.04,
+          "confidence": 0.922
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 1,
+          "unit_price": 15239.65,
+          "amount": 15239.65,
+          "confidence": 0.934
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 951.52,
+          "amount": 951.52,
+          "confidence": 0.936
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1637.26,
+          "amount": 4911.78,
+          "confidence": 0.971
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 1,
+          "unit_price": 4425.46,
+          "amount": 4425.46,
+          "confidence": 0.933
+        }
+      ],
+      "subtotal": 436299.19,
+      "tax_amount": 21814.96,
+      "total_amount": 458114.15,
+      "field_confidences": {
+        "patient_name": 0.969,
+        "hospital_name": 0.977,
+        "policy_number": 0.986,
+        "admission_date": 0.935,
+        "discharge_date": 0.964,
+        "diagnosis_code": 0.955,
+        "total_amount": 0.943
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260346",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "totals_mismatch",
+    "claim": {
+      "claim_id": "CLM-20260346",
+      "patient_name": "Siddharth Chavan",
+      "patient_age": 52,
+      "policy_number": "CLM-IND-730127",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-10-16",
+      "discharge_date": "2026-10-23",
+      "diagnosis_code": "A90",
+      "diagnosis_description": "Dengue Fever (Classical)",
+      "language_mix": "English + Hindi",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 14077.75,
+          "amount": 42233.25,
+          "confidence": 0.959
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1505.94,
+          "amount": 4517.82,
+          "confidence": 0.922
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 3,
+          "unit_price": 1291.05,
+          "amount": 3873.15,
+          "confidence": 0.914
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 49853.08,
+          "amount": 99706.16,
+          "confidence": 0.934
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 7,
+          "unit_price": 19932.35,
+          "amount": 139526.45,
+          "confidence": 0.981
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 7,
+          "unit_price": 3097.02,
+          "amount": 21679.14,
+          "confidence": 0.947
+        }
+      ],
+      "subtotal": 311535.97,
+      "tax_amount": 15576.8,
+      "total_amount": 386012.73,
+      "field_confidences": {
+        "patient_name": 0.938,
+        "hospital_name": 0.968,
+        "policy_number": 0.928,
+        "admission_date": 0.975,
+        "discharge_date": 0.953,
+        "diagnosis_code": 0.976,
+        "total_amount": 0.934
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260356",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260356",
+      "patient_name": "Rajesh Nair",
+      "patient_age": 20,
+      "policy_number": "CLM-IND-735604",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-10-13",
+      "discharge_date": "2026-10-14",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 15222.71,
+          "amount": 30445.42,
+          "confidence": 0.935
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 1,
+          "unit_price": 4860.64,
+          "amount": 4860.64,
+          "confidence": 0.94
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 1,
+          "unit_price": 1307.1,
+          "amount": 1307.1,
+          "confidence": 0.986
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1231.07,
+          "amount": 1231.07,
+          "confidence": 0.953
+        }
+      ],
+      "subtotal": 37844.23,
+      "tax_amount": 1892.21,
+      "total_amount": 39736.44,
+      "field_confidences": {
+        "patient_name": 0.927,
+        "hospital_name": 0.974,
+        "policy_number": 0.914,
+        "admission_date": 0.936,
+        "discharge_date": 0.922,
+        "diagnosis_code": 0.924,
+        "total_amount": 0.981
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260366",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260366",
+      "patient_name": "Pooja Patil",
+      "patient_age": 42,
+      "policy_number": "CLM-IND-753505",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-10-26",
+      "discharge_date": "2026-11-02",
+      "diagnosis_code": "N20.0",
+      "diagnosis_description": "Renal Calculus (Kidney Stone)",
+      "language_mix": "English",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1043.26,
+          "amount": 1043.26,
+          "confidence": 0.943
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1665.94,
+          "amount": 4997.82,
+          "confidence": 0.983
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 7,
+          "unit_price": 11792.45,
+          "amount": 82547.15,
+          "confidence": 0.96
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 3717.77,
+          "amount": 11153.31,
+          "confidence": 0.989
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 13462.42,
+          "amount": 40387.26,
+          "confidence": 0.919
+        }
+      ],
+      "subtotal": 140128.8,
+      "tax_amount": 7006.44,
+      "total_amount": 147135.24,
+      "field_confidences": {
+        "patient_name": 0.984,
+        "hospital_name": 0.945,
+        "policy_number": 0.904,
+        "admission_date": 0.972,
+        "discharge_date": 0.943,
+        "diagnosis_code": 0.928,
+        "total_amount": 0.976
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260376",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260376",
+      "patient_name": "Siddharth Sharma",
+      "patient_age": 37,
+      "policy_number": "CLM-IND-126511",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-08-04",
+      "discharge_date": "2026-08-05",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 44919.28,
+          "amount": 89838.56,
+          "confidence": 0.919
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 2721.04,
+          "amount": 5442.08,
+          "confidence": 0.959
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1563.5,
+          "amount": 3127.0,
+          "confidence": 0.923
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 933.66,
+          "amount": 933.66,
+          "confidence": 0.914
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1241.48,
+          "amount": 2482.96,
+          "confidence": 0.954
+        }
+      ],
+      "subtotal": 101824.26,
+      "tax_amount": 5091.21,
+      "total_amount": 106915.47,
+      "field_confidences": {
+        "patient_name": 0.942,
+        "hospital_name": 0.976,
+        "policy_number": 0.95,
+        "admission_date": 0.954,
+        "discharge_date": 0.955,
+        "diagnosis_code": 0.92,
+        "total_amount": 0.95
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260386",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260386",
+      "patient_name": "Rohan Singh",
+      "patient_age": 35,
+      "policy_number": "CLM-IND-670147",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-02-12",
+      "discharge_date": "2026-02-14",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 37718.24,
+          "amount": 113154.72,
+          "confidence": 0.989
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 2779.5,
+          "amount": 2779.5,
+          "confidence": 0.966
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 10206.56,
+          "amount": 20413.12,
+          "confidence": 0.927
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 14195.61,
+          "amount": 28391.22,
+          "confidence": 0.92
+        }
+      ],
+      "subtotal": 164738.56,
+      "tax_amount": 8236.93,
+      "total_amount": 172975.49,
+      "field_confidences": {
+        "patient_name": 0.975,
+        "hospital_name": 0.987,
+        "policy_number": 0.94,
+        "admission_date": 0.945,
+        "discharge_date": 0.942,
+        "diagnosis_code": 0.95,
+        "total_amount": 0.953
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260396",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260396",
+      "patient_name": "Meera Chavan",
+      "patient_age": 43,
+      "policy_number": "CLM-IND-121489",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-08-12",
+      "discharge_date": "2026-08-18",
+      "diagnosis_code": "K80.20",
+      "diagnosis_description": "Cholelithiasis (Gallstones)",
+      "language_mix": "English",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1142.03,
+          "amount": 1142.03,
+          "confidence": 0.962
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 11063.88,
+          "amount": 33191.64,
+          "confidence": 0.952
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1594.25,
+          "amount": 1594.25,
+          "confidence": 0.939
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 697.66,
+          "amount": 697.66,
+          "confidence": 0.917
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 4166.93,
+          "amount": 4166.93,
+          "confidence": 0.914
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 14359.99,
+          "amount": 14359.99,
+          "confidence": 0.952
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 43217.46,
+          "amount": 86434.92,
+          "confidence": 0.979
+        }
+      ],
+      "subtotal": 141587.42,
+      "tax_amount": 7079.37,
+      "total_amount": 148666.79,
+      "field_confidences": {
+        "patient_name": 0.984,
+        "hospital_name": 0.951,
+        "policy_number": 0.928,
+        "admission_date": 0.946,
+        "discharge_date": 0.926,
+        "diagnosis_code": 0.889,
+        "total_amount": 0.933
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260406",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260406",
+      "patient_name": "Rahul Gokhale",
+      "patient_age": 70,
+      "policy_number": "CLM-IND-346546",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-06-17",
+      "discharge_date": "2026-06-19",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 3646.79,
+          "amount": 7293.58,
+          "confidence": 0.922
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 15798.0,
+          "amount": 31596.0,
+          "confidence": 0.968
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 2,
+          "unit_price": 1797.68,
+          "amount": 3595.36,
+          "confidence": 0.972
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 887.07,
+          "amount": 2661.21,
+          "confidence": 0.949
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 52015.49,
+          "amount": 104030.98,
+          "confidence": 0.92
+        }
+      ],
+      "subtotal": 149177.13,
+      "tax_amount": 7458.86,
+      "total_amount": 156635.99,
+      "field_confidences": {
+        "patient_name": 0.986,
+        "hospital_name": 0.968,
+        "policy_number": 0.953,
+        "admission_date": 0.976,
+        "discharge_date": 0.925,
+        "diagnosis_code": 0.927,
+        "total_amount": 0.932
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260416",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260416",
+      "patient_name": "Pooja Chavan",
+      "patient_age": 27,
+      "policy_number": "CLM-IND-524170",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-10-24",
+      "discharge_date": "2026-10-27",
+      "diagnosis_code": "E11.65",
+      "diagnosis_description": "Type 2 Diabetes with Hyperglycemia",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 1810.15,
+          "amount": 1810.15,
+          "confidence": 0.942
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 943.81,
+          "amount": 943.81,
+          "confidence": 0.956
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 38802.54,
+          "amount": 116407.62,
+          "confidence": 0.956
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 3,
+          "unit_price": 5166.32,
+          "amount": 15498.96,
+          "confidence": 0.967
+        }
+      ],
+      "subtotal": 134660.54,
+      "tax_amount": 6733.03,
+      "total_amount": 141393.57,
+      "field_confidences": {
+        "patient_name": 0.937,
+        "hospital_name": 0.942,
+        "policy_number": 0.906,
+        "admission_date": 0.938,
+        "discharge_date": 0.978,
+        "diagnosis_code": 0.908,
+        "total_amount": 0.937
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260426",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260426",
+      "patient_name": "Vikram Singh",
+      "patient_age": 37,
+      "policy_number": "CLM-IND-614996",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-19",
+      "discharge_date": "2026-03-21",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 8182.73,
+          "amount": 24548.19,
+          "confidence": 0.958
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 3269.01,
+          "amount": 3269.01,
+          "confidence": 0.963
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 41853.96,
+          "amount": 41853.96,
+          "confidence": 0.917
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 5388.95,
+          "amount": 10777.9,
+          "confidence": 0.968
+        }
+      ],
+      "subtotal": 80449.06,
+      "tax_amount": 4022.45,
+      "total_amount": 84471.51,
+      "field_confidences": {
+        "patient_name": 0.93,
+        "hospital_name": 0.959,
+        "policy_number": 0.911,
+        "admission_date": 0.939,
+        "discharge_date": 0.966,
+        "diagnosis_code": 0.931,
+        "total_amount": 0.989
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260436",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260436",
+      "patient_name": "Swati Rao",
+      "patient_age": 24,
+      "policy_number": "CLM-IND-647579",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-16",
+      "discharge_date": "2026-03-21",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 3,
+          "unit_price": 1770.78,
+          "amount": 5312.34,
+          "confidence": 0.981
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 5511.1,
+          "amount": 16533.3,
+          "confidence": 0.926
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 5,
+          "unit_price": 9893.19,
+          "amount": 49465.95,
+          "confidence": 0.924
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 1,
+          "unit_price": 2394.24,
+          "amount": 2394.24,
+          "confidence": 0.975
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 5,
+          "unit_price": 5583.01,
+          "amount": 27915.05,
+          "confidence": 0.928
+        }
+      ],
+      "subtotal": 101620.88,
+      "tax_amount": 5081.04,
+      "total_amount": 106701.92,
+      "field_confidences": {
+        "patient_name": 0.974,
+        "hospital_name": 0.961,
+        "policy_number": 0.951,
+        "admission_date": 0.977,
+        "discharge_date": 0.914,
+        "diagnosis_code": 0.942,
+        "total_amount": 0.931
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260446",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260446",
+      "patient_name": "Meera Rao",
+      "patient_age": 59,
+      "policy_number": "CLM-IND-672199",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-01-19",
+      "discharge_date": "2026-01-25",
+      "diagnosis_code": "K80.20",
+      "diagnosis_description": "Cholelithiasis (Gallstones)",
+      "language_mix": "English + Hindi",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1014.16,
+          "amount": 2028.32,
+          "confidence": 0.926
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 14484.41,
+          "amount": 43453.23,
+          "confidence": 0.946
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 2,
+          "unit_price": 4812.01,
+          "amount": 9624.02,
+          "confidence": 0.972
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 2318.24,
+          "amount": 6954.72,
+          "confidence": 0.988
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 51276.23,
+          "amount": 102552.46,
+          "confidence": 0.959
+        }
+      ],
+      "subtotal": 164612.75,
+      "tax_amount": 8230.64,
+      "total_amount": 172843.39,
+      "field_confidences": {
+        "patient_name": 0.958,
+        "hospital_name": 0.983,
+        "policy_number": 0.952,
+        "admission_date": 0.941,
+        "discharge_date": 0.945,
+        "diagnosis_code": 0.965,
+        "total_amount": 0.98
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260456",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260456",
+      "patient_name": "Sunita Iyer",
+      "patient_age": 29,
+      "policy_number": "CLM-IND-947502",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-05-29",
+      "discharge_date": "2026-05-31",
+      "diagnosis_code": "E11.65",
+      "diagnosis_description": "Type 2 Diabetes with Hyperglycemia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "mixed_hindi",
+      "line_items": [
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1163.16,
+          "amount": 1163.16,
+          "confidence": 0.978
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1461.83,
+          "amount": 4385.49,
+          "confidence": 0.945
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 42170.63,
+          "amount": 42170.63,
+          "confidence": 0.923
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 11477.03,
+          "amount": 22954.06,
+          "confidence": 0.93
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 6700.33,
+          "amount": 20100.99,
+          "confidence": 0.95
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 4716.47,
+          "amount": 9432.94,
+          "confidence": 0.919
+        }
+      ],
+      "subtotal": 100207.27,
+      "tax_amount": 5010.36,
+      "total_amount": 105217.63,
+      "field_confidences": {
+        "patient_name": 0.983,
+        "hospital_name": 0.956,
+        "policy_number": 0.952,
+        "admission_date": 0.949,
+        "discharge_date": 0.974,
+        "diagnosis_code": 0.904,
+        "total_amount": 0.939
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260466",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260466",
+      "patient_name": "Priya Rao",
+      "patient_age": 56,
+      "policy_number": "CLM-IND-609244",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-05",
+      "discharge_date": "2026-03-08",
+      "diagnosis_code": "K80.20",
+      "diagnosis_description": "Cholelithiasis (Gallstones)",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 3,
+          "unit_price": 1368.6,
+          "amount": 4105.8,
+          "confidence": 0.979
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1092.13,
+          "amount": 3276.39,
+          "confidence": 0.935
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 3,
+          "unit_price": 11416.54,
+          "amount": 34249.62,
+          "confidence": 0.963
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 4403.3,
+          "amount": 13209.9,
+          "confidence": 0.913
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 9555.44,
+          "amount": 28666.32,
+          "confidence": 0.959
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1009.75,
+          "amount": 1009.75,
+          "confidence": 0.976
+        }
+      ],
+      "subtotal": 84517.78,
+      "tax_amount": 4225.89,
+      "total_amount": 88743.67,
+      "field_confidences": {
+        "patient_name": 0.985,
+        "hospital_name": 0.96,
+        "policy_number": 0.955,
+        "admission_date": 0.979,
+        "discharge_date": 0.955,
+        "diagnosis_code": 0.945,
+        "total_amount": 0.942
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260476",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "inflated_qty",
+    "claim": {
+      "claim_id": "CLM-20260476",
+      "patient_name": "Priya Reddy",
+      "patient_age": 69,
+      "policy_number": "CLM-IND-556973",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-24",
+      "discharge_date": "2026-03-25",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 17,
+          "unit_price": 3961.58,
+          "amount": 67346.86,
+          "confidence": 0.973
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 7279.14,
+          "amount": 14558.28,
+          "confidence": 0.971
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 50529.19,
+          "amount": 50529.19,
+          "confidence": 0.959
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 2,
+          "unit_price": 2244.42,
+          "amount": 4488.84,
+          "confidence": 0.92
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 2,
+          "unit_price": 1187.07,
+          "amount": 2374.14,
+          "confidence": 0.941
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1855.87,
+          "amount": 1855.87,
+          "confidence": 0.978
+        }
+      ],
+      "subtotal": 141153.18,
+      "tax_amount": 7057.66,
+      "total_amount": 148210.84,
+      "field_confidences": {
+        "patient_name": 0.969,
+        "hospital_name": 0.943,
+        "policy_number": 0.936,
+        "admission_date": 0.933,
+        "discharge_date": 0.953,
+        "diagnosis_code": 0.903,
+        "total_amount": 0.933
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260486",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260486",
+      "patient_name": "Ananya Bhosale",
+      "patient_age": 57,
+      "policy_number": "CLM-IND-581415",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-09-28",
+      "discharge_date": "2026-09-30",
+      "diagnosis_code": "J18.9",
+      "diagnosis_description": "Community-Acquired Pneumonia",
+      "language_mix": "English",
+      "scan_quality": "skewed",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 49343.49,
+          "amount": 148030.47,
+          "confidence": 0.974
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 2,
+          "unit_price": 12741.9,
+          "amount": 25483.8,
+          "confidence": 0.924
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 2,
+          "unit_price": 2088.85,
+          "amount": 4177.7,
+          "confidence": 0.982
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 2391.02,
+          "amount": 2391.02,
+          "confidence": 0.965
+        }
+      ],
+      "subtotal": 180082.99,
+      "tax_amount": 9004.15,
+      "total_amount": 189087.14,
+      "field_confidences": {
+        "patient_name": 0.922,
+        "hospital_name": 0.944,
+        "policy_number": 0.939,
+        "admission_date": 0.959,
+        "discharge_date": 0.979,
+        "diagnosis_code": 0.925,
+        "total_amount": 0.988
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260496",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260496",
+      "patient_name": "Meera Iyer",
+      "patient_age": 77,
+      "policy_number": "CLM-IND-491957",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-17",
+      "discharge_date": "2026-03-18",
+      "diagnosis_code": "N20.0",
+      "diagnosis_description": "Renal Calculus (Kidney Stone)",
+      "language_mix": "English + Hindi",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 2564.74,
+          "amount": 2564.74,
+          "confidence": 0.983
+        },
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 51801.61,
+          "amount": 155404.83,
+          "confidence": 0.915
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 1,
+          "unit_price": 3130.95,
+          "amount": 3130.95,
+          "confidence": 0.948
+        },
+        {
+          "description": "CT Scan / MRI Contrast Study",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 7810.03,
+          "amount": 7810.03,
+          "confidence": 0.972
+        }
+      ],
+      "subtotal": 168910.55,
+      "tax_amount": 8445.53,
+      "total_amount": 177356.08,
+      "field_confidences": {
+        "patient_name": 0.99,
+        "hospital_name": 0.965,
+        "policy_number": 0.962,
+        "admission_date": 0.919,
+        "discharge_date": 0.972,
+        "diagnosis_code": 0.902,
+        "total_amount": 0.942
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260506",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260506",
+      "patient_name": "Sneha Gokhale",
+      "patient_age": 28,
+      "policy_number": "CLM-IND-770532",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-06-09",
+      "discharge_date": "2026-06-16",
+      "diagnosis_code": "I21.9",
+      "diagnosis_description": "Acute Myocardial Infarction",
+      "language_mix": "English",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1538.7,
+          "amount": 4616.1,
+          "confidence": 0.986
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1038.88,
+          "amount": 1038.88,
+          "confidence": 0.981
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 15034.11,
+          "amount": 45102.33,
+          "confidence": 0.928
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 2,
+          "unit_price": 1974.44,
+          "amount": 3948.88,
+          "confidence": 0.986
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 1,
+          "unit_price": 1594.01,
+          "amount": 1594.01,
+          "confidence": 0.916
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 7,
+          "unit_price": 12769.65,
+          "amount": 89387.55,
+          "confidence": 0.977
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 2447.58,
+          "amount": 7342.74,
+          "confidence": 0.94
+        }
+      ],
+      "subtotal": 153030.49,
+      "tax_amount": 7651.52,
+      "total_amount": 160682.01,
+      "field_confidences": {
+        "patient_name": 0.946,
+        "hospital_name": 0.963,
+        "policy_number": 0.965,
+        "admission_date": 0.974,
+        "discharge_date": 0.949,
+        "diagnosis_code": 0.907,
+        "total_amount": 0.95
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260516",
+    "template_id": "TPL_MAX",
+    "is_fraud": 1,
+    "fraud_pattern": "inflated_qty",
+    "claim": {
+      "claim_id": "CLM-20260516",
+      "patient_name": "Ritu Reddy",
+      "patient_age": 40,
+      "policy_number": "CLM-IND-549068",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-01-09",
+      "discharge_date": "2026-01-14",
+      "diagnosis_code": "S82.20",
+      "diagnosis_description": "Closed Fracture of Tibia",
+      "language_mix": "English + Hindi",
+      "scan_quality": "mixed_hindi",
+      "line_items": [
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 13,
+          "unit_price": 1353.47,
+          "amount": 17595.11,
+          "confidence": 0.974
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 1,
+          "unit_price": 3467.05,
+          "amount": 3467.05,
+          "confidence": 0.948
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1217.96,
+          "amount": 1217.96,
+          "confidence": 0.923
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 914.51,
+          "amount": 914.51,
+          "confidence": 0.963
+        }
+      ],
+      "subtotal": 23194.63,
+      "tax_amount": 1159.73,
+      "total_amount": 24354.36,
+      "field_confidences": {
+        "patient_name": 0.93,
+        "hospital_name": 0.973,
+        "policy_number": 0.913,
+        "admission_date": 0.915,
+        "discharge_date": 0.924,
+        "diagnosis_code": 0.904,
+        "total_amount": 0.973
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260526",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260526",
+      "patient_name": "Amit Chavan",
+      "patient_age": 32,
+      "policy_number": "CLM-IND-158772",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-03-30",
+      "discharge_date": "2026-04-01",
+      "diagnosis_code": "K35.80",
+      "diagnosis_description": "Acute Appendicitis",
+      "language_mix": "English",
+      "scan_quality": "low_light",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 57254.88,
+          "amount": 171764.64,
+          "confidence": 0.914
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 3,
+          "unit_price": 1193.86,
+          "amount": 3581.58,
+          "confidence": 0.934
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 1,
+          "unit_price": 1623.18,
+          "amount": 1623.18,
+          "confidence": 0.975
+        },
+        {
+          "description": "Room & Nursing Charges (Semi-Private)",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 3968.21,
+          "amount": 7936.42,
+          "confidence": 0.974
+        },
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 2,
+          "unit_price": 14894.42,
+          "amount": 29788.84,
+          "confidence": 0.946
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 1,
+          "unit_price": 12301.36,
+          "amount": 12301.36,
+          "confidence": 0.987
+        }
+      ],
+      "subtotal": 226996.02,
+      "tax_amount": 11349.8,
+      "total_amount": 238345.82,
+      "field_confidences": {
+        "patient_name": 0.929,
+        "hospital_name": 0.943,
+        "policy_number": 0.934,
+        "admission_date": 0.941,
+        "discharge_date": 0.972,
+        "diagnosis_code": 0.921,
+        "total_amount": 0.98
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260536",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260536",
+      "patient_name": "Sneha Deshmukh",
+      "patient_age": 23,
+      "policy_number": "CLM-IND-299095",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-09-16",
+      "discharge_date": "2026-09-23",
+      "diagnosis_code": "A90",
+      "diagnosis_description": "Dengue Fever (Classical)",
+      "language_mix": "English",
+      "scan_quality": "clean",
+      "line_items": [
+        {
+          "description": "ICU Monitoring & Bed Charges",
+          "category": "Accommodation",
+          "quantity": 7,
+          "unit_price": 11215.95,
+          "amount": 78511.65,
+          "confidence": 0.978
+        },
+        {
+          "description": "Anesthesia & OT Charges",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 13221.02,
+          "amount": 39663.06,
+          "confidence": 0.948
+        },
+        {
+          "description": "Complete Blood Count (CBC) & CRP",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1577.5,
+          "amount": 4732.5,
+          "confidence": 0.966
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1282.63,
+          "amount": 2565.26,
+          "confidence": 0.986
+        },
+        {
+          "description": "Physiotherapy & Post-Op Care",
+          "category": "Therapy",
+          "quantity": 2,
+          "unit_price": 1621.48,
+          "amount": 3242.96,
+          "confidence": 0.913
+        }
+      ],
+      "subtotal": 128715.43,
+      "tax_amount": 6435.77,
+      "total_amount": 135151.2,
+      "field_confidences": {
+        "patient_name": 0.971,
+        "hospital_name": 0.981,
+        "policy_number": 0.915,
+        "admission_date": 0.954,
+        "discharge_date": 0.975,
+        "diagnosis_code": 0.932,
+        "total_amount": 0.981
+      }
+    }
+  },
+  {
+    "claim_id": "CLM-20260546",
+    "template_id": "TPL_MAX",
+    "is_fraud": 0,
+    "fraud_pattern": "none",
+    "claim": {
+      "claim_id": "CLM-20260546",
+      "patient_name": "Siddharth Deshmukh",
+      "patient_age": 37,
+      "policy_number": "CLM-IND-967392",
+      "hospital_name": "Max Super Speciality Hospital",
+      "hospital_city": "Delhi",
+      "admission_date": "2026-04-05",
+      "discharge_date": "2026-04-08",
+      "diagnosis_code": "E11.65",
+      "diagnosis_description": "Type 2 Diabetes with Hyperglycemia",
+      "language_mix": "English",
+      "scan_quality": "blurred",
+      "line_items": [
+        {
+          "description": "Laparoscopic Surgical Package",
+          "category": "Surgery",
+          "quantity": 3,
+          "unit_price": 49240.8,
+          "amount": 147722.4,
+          "confidence": 0.928
+        },
+        {
+          "description": "Chest X-Ray / Digital Radiography",
+          "category": "Diagnostics",
+          "quantity": 3,
+          "unit_price": 1123.27,
+          "amount": 3369.81,
+          "confidence": 0.914
+        },
+        {
+          "description": "IV Antibiotics & Consumables",
+          "category": "Pharmacy",
+          "quantity": 3,
+          "unit_price": 2871.5,
+          "amount": 8614.5,
+          "confidence": 0.944
+        },
+        {
+          "description": "Consultant Physician Visit",
+          "category": "Consultation",
+          "quantity": 2,
+          "unit_price": 1434.2,
+          "amount": 2868.4,
+          "confidence": 0.925
+        }
+      ],
+      "subtotal": 162575.11,
+      "tax_amount": 8128.76,
+      "total_amount": 170703.87,
+      "field_confidences": {
+        "patient_name": 0.947,
+        "hospital_name": 0.944,
+        "policy_number": 0.943,
+        "admission_date": 0.962,
+        "discharge_date": 0.975,
+        "diagnosis_code": 0.939,
+        "total_amount": 0.954
+      }
+    }
+  }
+]
