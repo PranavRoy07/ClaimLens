@@ -739,9 +739,37 @@ async function runStartAnalysis(openViewAfter = "studio") {
   btn1.textContent = "Uploading & Running Cloud OCR (may take 15-40s on Render wake-up)...";
   btn2.textContent = "Scanning...";
 
+  async function compressMobileImage(file) {
+    if (!file || !file.type || !file.type.startsWith("image/") || file.size < 350000) return file;
+    return new Promise((resolve) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        try {
+          const maxDim = 1400;
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (Math.max(w, h) > maxDim) {
+            const s = maxDim / Math.max(w, h);
+            w = Math.round(w * s); h = Math.round(h * s);
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          c.toBlob((blob) => {
+            URL.revokeObjectURL(url);
+            resolve(blob ? new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" }) : file);
+          }, "image/jpeg", 0.86);
+        } catch (_) { URL.revokeObjectURL(url); resolve(file); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+
   try {
+    const uploadFile = await compressMobileImage(state.stagedFile);
     const fd = new FormData();
-    fd.append("file", state.stagedFile);
+    fd.append("file", uploadFile);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 90000);
     const res = await fetch(apiUrl("/api/claims/upload"), { method: "POST", body: fd, cache: "no-store", signal: controller.signal });
@@ -1133,6 +1161,8 @@ if ("serviceWorker" in navigator) {
 }
 
 (async function init() {
+  // Pre-wake Render backend immediately while user selects a bill
+  fetch(apiUrl("/api/health"), { cache: "no-store" }).catch(() => {});
   renderQaPrompts();
   renderChat();
   await loadOverview();

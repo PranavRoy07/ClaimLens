@@ -29,6 +29,12 @@ def preprocess_image_bytes(image_bytes: bytes) -> Tuple[np.ndarray, Dict[str, An
     if img is None:
         raise ValueError("Could not decode image bytes. Provide a valid PNG/JPG image.")
 
+    # Resize large mobile camera photos immediately so Render Free (0.1 vCPU / 512MB RAM) finishes in <1s
+    h0, w0 = img.shape[:2]
+    if max(h0, w0) > 1400:
+        scale = 1400.0 / max(h0, w0)
+        img = cv2.resize(img, (int(w0 * scale), int(h0 * scale)), interpolation=cv2.INTER_AREA)
+
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     blur_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
     brightness = float(np.mean(gray))
@@ -39,10 +45,11 @@ def preprocess_image_bytes(image_bytes: bytes) -> Tuple[np.ndarray, Dict[str, An
     if abs(skew_deg) > 0.4:
         h, w = img.shape[:2]
         mat = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), skew_deg, 1.0)
-        processed = cv2.warpAffine(img, mat, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        processed = cv2.warpAffine(img, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
-    # Gentle denoise
-    processed = cv2.fastNlMeansDenoisingColored(processed, None, 5, 5, 7, 21)
+    # Fast lightweight denoise (replaces slow fastNlMeansDenoisingColored that timed out on Render Free CPU)
+    if blur_var < 90:
+        processed = cv2.medianBlur(processed, 3)
 
     quality_label = "clean"
     if blur_var < 120:

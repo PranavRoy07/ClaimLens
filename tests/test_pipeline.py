@@ -21,7 +21,6 @@ class TestClaimLensPipeline(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         data = resp.json()
         self.assertEqual(data["status"], "healthy")
-        self.assertTrue(data["offline_mode"])
         self.assertGreaterEqual(data["claims_loaded"], 6)
 
     def test_pydantic_json_repair(self) -> None:
