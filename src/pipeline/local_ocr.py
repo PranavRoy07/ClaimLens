@@ -207,70 +207,159 @@ def _parse_money(val: str) -> float:
         return 0.0
 
 
+def _norm_any_date(d: str) -> str:
+    """Normalize YYYY-MM-DD, DD/MM/YYYY, DD-MM-YY, or '12 Dec 2026' / 'Dec 12, 2026' to YYYY-MM-DD."""
+    s = d.strip()
+    m = re.match(r"^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$", s)
+    if m:
+        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    m = re.match(r"^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$", s)
+    if m:
+        yr = int(m.group(3))
+        if yr < 100:
+            yr += 2000
+        return f"{yr:04d}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    months = {
+        "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+        "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+    }
+    m = re.match(r"^(\d{1,2})[\s\-]+([A-Za-z]{3,9})[\s,\-]+(\d{2,4})$", s)
+    if m and m.group(2)[:3].lower() in months:
+        yr = int(m.group(3))
+        if yr < 100:
+            yr += 2000
+        return f"{yr:04d}-{months[m.group(2)[:3].lower()]:02d}-{int(m.group(1)):02d}"
+    m = re.match(r"^([A-Za-z]{3,9})[\s]+(\d{1,2})[\s,]+(\d{2,4})$", s)
+    if m and m.group(1)[:3].lower() in months:
+        yr = int(m.group(3))
+        if yr < 100:
+            yr += 2000
+        return f"{yr:04d}-{months[m.group(1)[:3].lower()]:02d}-{int(m.group(2)):02d}"
+    return s
+
+
 def parse_ocr_text_to_claim(
     raw_text: str,
     claim_id: str,
     scan_quality: str = "clean",
     avg_conf: float = 0.92,
 ) -> Tuple[ExtractedClaim, int]:
-    """Parse real OCR / PDF text into a validated ExtractedClaim with itemized line items."""
+    """Parse real OCR / PDF text from any Indian or international medical bill into a validated ExtractedClaim."""
     lines = [ln.strip() for ln in raw_text.splitlines() if ln.strip()]
 
-    def _find(pattern: str, default: str) -> str:
+    def _find(pattern: str, default: str = "") -> str:
         m = re.search(pattern, raw_text, flags=re.IGNORECASE)
         return m.group(1).strip() if m else default
 
-    # Hospital name: usually first prominent line or explicit "Hospital:" label
-    hospital = _find(r"(?:Hospital(?:\s+Name)?\s*[:\-]\s*)([^\n|]+)", "")
+    # 1. Hospital / Clinic / Pharmacy name
+    hospital = _find(r"(?:Hospital(?:\s+Name)?|Clinic(?:\s+Name)?|Facility|Provider)\s*[:\-]\s*([^\n|]+)")
     if not hospital and lines:
-        for ln in lines[:4]:
-            if any(k in ln.lower() for k in ["hospital", "clinic", "health", "medical", "centre", "center", "care"]):
-                hospital = ln[:70]
+        hosp_kw = ("hospital", "clinic", "health", "medical", "centre", "center", "care", "diagnostic", "pharmacy", "labs", "institute", "nursing", "medicare", "apollo", "fortis", "manipal", "ruby", "sahyadri", "max ", "aiims")
+        for ln in lines[:8]:
+            if any(k in ln.lower() for k in hosp_kw) and len(ln) >= 4:
+                hospital = ln[:75]
                 break
         if not hospital:
-            hospital = lines[0][:70]
-    hospital = hospital or "Detected Medical Facility"
+            for ln in lines[:4]:
+                if len(re.sub(r"[^A-Za-z]", "", ln)) >= 4 and not re.match(r"^(invoice|receipt|bill|tax|date|page)\b", ln, re.I):
+                    hospital = ln[:75]
+                    break
+    hospital = (hospital or (lines[0][:70] if lines else "Detected Medical Facility")).strip(" -|:")
 
-    # Patient name & age
-    patient_raw = _find(r"(?:Patient(?:\s+Name)?\s*[:\-]\s*)([^\n|]+)", "Unknown Patient")
-    age_match = re.search(r"\((\d{1,3})\s*(?:Y|yrs?|years?)\)", patient_raw, re.I) or re.search(r"Age\s*[:\-]\s*(\d{1,3})", raw_text, re.I)
-    patient_age = int(age_match.group(1)) if age_match else 36
+    # 2. Patient Name (flexible across real hospital bills, receipts & AI-generated bills)
+    patient_patterns = [
+        r"(?:Patient(?:'s)?\s+Name|Name\s+of\s+(?:the\s+)?Patient|PT\.?\s*Name)\s*[:\-]?\s*([A-Za-z][^\n|]{1,60})",
+        r"(?:Patient|Bill\s+To|Billed\s+To|Received\s+From|Customer\s+Name)\s*[:\-]\s*([A-Za-z][^\n|]{1,60})",
+        r"(?:^|\n)\s*Name\s*[:\-]\s*([A-Za-z][^\n|]{1,60})",
+        r"\b(?:Mr\.?|Mrs\.?|Ms\.?|Miss|Shri|Smt\.?)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2})",
+    ]
+    patient_raw = ""
+    for pat in patient_patterns:
+        m = re.search(pat, raw_text, flags=re.IGNORECASE)
+        if m:
+            cand = m.group(1).strip()
+            if not any(bad in cand.lower() for bad in ("hospital", "clinic", "invoice", "receipt", "pharmacy", "total")):
+                patient_raw = cand
+                break
+
+    # 3. Patient Age (handles Age: 45, Age/Sex: 45/M, 45 Yrs, (45Y), 45/F, etc.)
+    age_match = (
+        re.search(r"\((\d{1,3})\s*(?:Y|yrs?|years?)\b", patient_raw, re.I)
+        or re.search(r"Age\s*(?:/\s*(?:Sex|Gender))?\s*[:\-]?\s*(\d{1,3})\b", raw_text, re.I)
+        or re.search(r"\b(\d{1,3})\s*(?:Yrs?|Years?|Y)\s*(?:/\s*[MF]|/\s*Male|/\s*Female|\b)", raw_text, re.I)
+        or re.search(r"\b(\d{1,3})\s*/\s*(?:M|F|Male|Female)\b", raw_text, re.I)
+    )
+    if age_match:
+        parsed_age = int(age_match.group(1))
+        patient_age = parsed_age if 0 < parsed_age <= 115 else 35
+    else:
+        patient_age = 35
+
     patient_name = re.sub(r"\(\d{1,3}\s*(?:Y|yrs?|years?)\).*", "", patient_raw, flags=re.I)
-    patient_name = re.split(r"Policy\s*No|Bill\s*Ref", patient_name, flags=re.I)[0].strip(" -|:")
-    patient_name = patient_name or "Unknown Patient"
+    patient_name = re.split(
+        r"\b(?:Policy\s*No|Bill\s*(?:No|Ref|Date)|Age|Sex|Gender|DOB|Date|UHID|IPD|OPD|Mobile|Phone|ID\s*[:#])\b",
+        patient_name,
+        flags=re.I,
+    )[0].strip(" -|:.,")
+    patient_name = patient_name if len(patient_name) >= 2 else "Not Listed on Bill"
 
-    policy = _find(r"(?:Policy(?:\s+No\.?|\s+Number)?\s*[:\-]\s*)([A-Z0-9\-\/]+)", "NOT-FOUND")
-    admit = _find(r"(?:Admission(?:\s+Date)?\s*[:\-]\s*)(\d{4}-\d{2}-\d{2}|\d{2}[\/\-]\d{2}[\/\-]\d{4})", "2026-12-01")
-    discharge = _find(r"(?:Discharge(?:\s+Date)?\s*[:\-]\s*)(\d{4}-\d{2}-\d{2}|\d{2}[\/\-]\d{2}[\/\-]\d{4})", "2026-12-04")
+    # 4. Policy / Bill / Invoice / Claim / UHID Number
+    policy = (
+        _find(r"(?:Policy(?:\s+No\.?|\s+Number|\s*#)?)\s*[:\-#]?\s*([A-Z0-9][A-Z0-9\-\/]{3,28})")
+        or _find(r"(?:Claim(?:\s+No\.?|\s+ID|\s*#)?)\s*[:\-#]?\s*([A-Z0-9][A-Z0-9\-\/]{3,28})")
+        or _find(r"(?:Invoice|Bill|Receipt|UHID|MRN|IPD|OPD|Reg(?:istration)?|Patient)\s*(?:No\.?|Number|ID|#)\s*[:\-#]?\s*([A-Z0-9][A-Z0-9\-\/]{2,28})")
+        or "NOT-LISTED"
+    )
 
-    # Normalize DD/MM/YYYY to YYYY-MM-DD if needed
-    def _norm_date(d: str) -> str:
-        m = re.match(r"^(\d{2})[\/\-](\d{2})[\/\-](\d{4})$", d)
-        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else d
+    # 5. Dates (Admission / Discharge / Bill Date / any date found in bill)
+    date_pat = r"(\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}|\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{1,2}[\s\-]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s,\-]+\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}[\s,]+\d{2,4})"
+    admit_raw = _find(r"(?:Admission(?:\s+Date)?|Date\s+of\s+Admission|Admitted(?:\s+On)?|DOA)\s*[:\-]?\s*" + date_pat)
+    discharge_raw = _find(r"(?:Discharge(?:\s+Date)?|Date\s+of\s+Discharge|Discharged(?:\s+On)?|DOD)\s*[:\-]?\s*" + date_pat)
+    bill_date_raw = _find(r"(?:Bill\s+Date|Invoice\s+Date|Receipt\s+Date|Date)\s*[:\-]?\s*" + date_pat)
 
-    admit = _norm_date(admit)
-    discharge = _norm_date(discharge)
+    all_dates = [_norm_any_date(m.group(1)) for m in re.finditer(date_pat, raw_text, re.I)]
+    admit = _norm_any_date(admit_raw) if admit_raw else (_norm_any_date(bill_date_raw) if bill_date_raw else (all_dates[0] if all_dates else "2026-12-01"))
+    discharge = _norm_any_date(discharge_raw) if discharge_raw else (all_dates[1] if len(all_dates) >= 2 else admit)
 
-    icd = _find(r"(?:ICD-?10(?:\s+Code)?|Diagnosis\s+Code)\s*[:\-]\s*([A-Z]\d{2}(?:\.\d{1,2})?)", "R69")
-    diag_desc = _find(r"(?:ICD-?10(?:\s+Code)?\s*[:\-]\s*[A-Z]\d{2}(?:\.\d{1,2})?\s*[—\-–:]\s*)([^\n]+)", "Extracted Clinical Diagnosis")
+    # 6. Diagnosis / ICD-10 / Reason for visit
+    icd = (
+        _find(r"(?:ICD-?10(?:\s+Code)?|Diagnosis\s+Code)\s*[:\-]?\s*([A-Z]\d{2}(?:\.\d{1,2})?)")
+        or _find(r"\b([A-TV-Z]\d{2}\.\d{1,2})\b")
+        or "R69"
+    )
+    diag_desc = (
+        _find(r"(?:ICD-?10(?:\s+Code)?\s*[:\-]?\s*[A-Z]\d{2}(?:\.\d{1,2})?\s*[—\-–:]\s*)([^\n]+)")
+        or _find(r"(?:Diagnosis|Clinical\s+Diagnosis|Reason\s+for\s+(?:Visit|Admission)|Chief\s+Complaint|Treatment|Department|Specialty)\s*[:\-]\s*([^\n|]{3,80})")
+        or "Extracted Clinical Diagnosis"
+    )
 
-    # Parse tabular line items: "<Description> <Qty> <Rate> <Amount>"
+    # 7. Itemized Line Items (supports BOTH decimal 1,500.00 AND integer 1,500 / ₹800 / Rs. 4500/- / $250)
     line_items: List[Dict[str, Any]] = []
-    row_regex = re.compile(r"^(.+?)\s+(\d{1,3})\s+([\d,]+\.\d{2})\s+([\d,]+\.\d{2})$")
-    simple_row_regex = re.compile(r"^([A-Za-z][A-Za-z0-9\s&\(\)\-\/\.]{3,55}?)\s+(?:INR|Rs\.?|₹)?\s*([\d,]+\.\d{2})$")
+    money_tok = r"(?:INR|Rs\.?|₹|\$|USD)?\s*([\d,]+(?:\.\d{1,2})?)\s*(?:/-)?"
+    row_regex = re.compile(
+        r"^(?:\d{1,2}[\.\)]\s*)?([A-Za-z][A-Za-z0-9\s&\(\)\-\/\.,]{2,60}?)\s+(\d{1,3})\s+" + money_tok + r"\s+" + money_tok + r"$"
+    )
+    simple_row_regex = re.compile(
+        r"^(?:\d{1,2}[\.\)]\s*)?([A-Za-z][A-Za-z0-9\s&\(\)\-\/\.,]{2,60}?)\s*[:\-]?\s+(?:INR|Rs\.?|₹|\$|USD)?\s*([\d,]+(?:\.\d{1,2})?)\s*(?:/-)?$"
+    )
 
-    skip_keywords = ("subtotal", "sub total", "gst", "tax", "grand total", "total amount", "net payable", "description", "qty")
+    skip_keywords = (
+        "subtotal", "sub total", "sub-total", "gross total", "gst", "cgst", "sgst", "tax", "vat",
+        "grand total", "total amount", "net payable", "amount payable", "total due", "balance due",
+        "final amount", "bill total", "discount", "paid", "description", "particulars", "qty",
+        "patient", "policy", "uhid", "mobile", "phone", "tel", "pin", "pincode", "date", "age", "invoice", "bill no", "receipt",
+    )
     for ln in lines:
         low = ln.lower()
-        if any(sk in low for sk in skip_keywords):
+        if any(sk in low for sk in skip_keywords) or low.startswith("total"):
             continue
         m = row_regex.match(ln)
         if m:
-            desc, qty_s, rate_s, amt_s = m.group(1).strip(), m.group(2), m.group(3), m.group(4)
+            desc, qty_s, rate_s, amt_s = m.group(1).strip(" .:-"), m.group(2), m.group(3), m.group(4)
             qty = max(1, int(qty_s))
             rate = _parse_money(rate_s)
             amt = _parse_money(amt_s)
-            if amt > 0:
+            if amt >= 10 and amt <= 50_000_000:
                 line_items.append({
                     "description": desc,
                     "category": _categorize_item(desc),
@@ -282,9 +371,12 @@ def parse_ocr_text_to_claim(
                 continue
         m2 = simple_row_regex.match(ln)
         if m2:
-            desc, amt_s = m2.group(1).strip(), m2.group(2)
+            desc, amt_s = m2.group(1).strip(" .:-"), m2.group(2)
+            # Avoid capturing years like 2026 or phone numbers as charges
+            if re.fullmatch(r"20\d{2}|19\d{2}", amt_s):
+                continue
             amt = _parse_money(amt_s)
-            if amt >= 50:
+            if 10 <= amt <= 5_000_000 and len(re.sub(r"[^A-Za-z]", "", desc)) >= 3:
                 line_items.append({
                     "description": desc,
                     "category": _categorize_item(desc),
@@ -294,21 +386,37 @@ def parse_ocr_text_to_claim(
                     "confidence": avg_conf,
                 })
 
-    # Totals
-    sub_str = _find(r"(?:Subtotal|Sub\s+Total)\s*[:\-]?\s*(?:INR|Rs\.?|₹)?\s*([\d,]+(?:\.\d{1,2})?)", "")
-    tax_str = _find(r"(?:GST|Tax)(?:\s*\([^\)]*\))?\s*[:\-]?\s*(?:INR|Rs\.?|₹)?\s*([\d,]+(?:\.\d{1,2})?)", "")
-    tot_str = _find(r"(?:Grand\s+Total|Total\s+Amount|Net\s+Payable|Total)\s*[:\-]?\s*(?:INR|Rs\.?|₹)?\s*([\d,]+(?:\.\d{1,2})?)", "")
+    # 8. Totals (matches INR/Rs/₹/$ with or without decimals; picks the largest/final Grand Total)
+    sub_str = _find(r"(?:Subtotal|Sub[\s\-]?Total|Gross\s+Total)\s*[:\-]?\s*(?:INR|Rs\.?|₹|\$|USD)?\s*([\d,]+(?:\.\d{1,2})?)")
+    tax_matches = re.findall(r"(?:GST|CGST|SGST|IGST|Tax|VAT)(?:\s*\([^\)]*\))?\s*[:\-]?\s*(?:INR|Rs\.?|₹|\$|USD)?\s*([\d,]+(?:\.\d{1,2})?)", raw_text, re.I)
+    tot_matches = re.findall(
+        r"(?:Grand\s+Total|Total\s+Amount|Net\s+(?:Amount|Payable|Total)|Amount\s+Payable|Total\s+Payable|Total\s+Due|Balance\s+Due|Final\s+Amount|Bill\s+Total|Total\s+Charges|Total)\s*[:\-]?\s*(?:INR|Rs\.?|₹|\$|USD)?\s*([\d,]+(?:\.\d{1,2})?)",
+        raw_text,
+        re.I,
+    )
 
     item_sum = round(sum(i["amount"] for i in line_items), 2)
     subtotal = _parse_money(sub_str) if sub_str else item_sum
-    tax_amount = _parse_money(tax_str) if tax_str else (round(subtotal * 0.05, 2) if subtotal > 0 else 0.0)
-    total_amount = _parse_money(tot_str) if tot_str else round(subtotal + tax_amount, 2)
+    tax_vals = [_parse_money(t) for t in tax_matches if _parse_money(t) > 0]
+    tax_amount = round(sum(tax_vals), 2) if tax_vals else (round(subtotal * 0.05, 2) if subtotal > 0 else 0.0)
+    tot_vals = [_parse_money(t) for t in tot_matches if _parse_money(t) > 0]
+    total_amount = tot_vals[-1] if tot_vals else round(subtotal + tax_amount, 2)
+
+    # Last-resort currency scan if total is still 0 (e.g., unusual OCR table layout)
+    if total_amount <= 0:
+        curr_vals = [
+            _parse_money(m)
+            for m in re.findall(r"(?:INR|Rs\.?|₹|\$|USD)\s*([\d,]+(?:\.\d{1,2})?)", raw_text, re.I)
+            if 10 <= _parse_money(m) <= 5_000_000
+        ]
+        if curr_vals:
+            total_amount = max(curr_vals)
 
     if not line_items and total_amount > 0:
-        est_sub = subtotal if subtotal > 0 else round(total_amount / 1.05, 2)
+        est_sub = subtotal if subtotal > 0 else round(total_amount - tax_amount if total_amount > tax_amount else total_amount, 2)
         line_items.append({
-            "description": "Consolidated Hospitalization Charges (OCR Extracted)",
-            "category": "General",
+            "description": diag_desc if diag_desc != "Extracted Clinical Diagnosis" else "Consolidated Medical Charges (OCR Extracted)",
+            "category": _categorize_item(diag_desc),
             "quantity": 1,
             "unit_price": est_sub,
             "amount": est_sub,
@@ -316,8 +424,8 @@ def parse_ocr_text_to_claim(
         })
         subtotal = est_sub
 
-    city = "Pune"
-    for c_name in ["Pune", "Mumbai", "Delhi", "Bengaluru", "Bangalore", "Hyderabad", "Chennai", "Kolkata", "Solapur"]:
+    city = "Detected City"
+    for c_name in ["Pune", "Mumbai", "Delhi", "New Delhi", "Bengaluru", "Bangalore", "Hyderabad", "Chennai", "Kolkata", "Solapur", "Ahmedabad", "Jaipur", "Nagpur", "Nashik", "Surat", "Noida", "Gurugram", "New York", "London", "Chicago", "Houston"]:
         if c_name.lower() in raw_text.lower():
             city = c_name
             break
