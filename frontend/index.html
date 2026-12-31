@@ -358,7 +358,7 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: 
 
 
     <div class="rail-footer">
-      <div class="status-pill"><span class="dot-live"></span> 100% Offline Local AI</div>
+      <div class="status-pill"><span class="dot-live"></span> Online Cloud AI · Zero API Keys</div>
       <label class="status-pill" style="cursor:pointer;">
         <input type="checkbox" id="piiToggle" /> Mask Patient PII
       </label>
@@ -373,6 +373,7 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: 
         <span class="stamp LOW" id="workspaceStateBadge">WAITING FOR BILL UPLOAD</span>
       </div>
       <div class="ribbon-actions">
+        <button class="btn" id="backendBtn" onclick="configureBackendUrl()" title="Connect live Python OCR backend URL">Backend URL</button>
         <button class="btn" id="installAppBtn" title="Install ClaimLens as a mobile or desktop app">Install App</button>
         <button class="btn secondary" onclick="switchView('qa')">Open AI Q&amp;A Chat</button>
       </div>
@@ -383,7 +384,7 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: 
       <section id="view-overview" class="view active">
         <div class="intake-hero" id="intakeZone">
           <div>
-            <span class="stamp LOW" style="margin-bottom:10px;">100% Offline · Zero API Keys</span>
+            <span class="stamp LOW" style="margin-bottom:10px;">Online FastAPI OCR · Zero API Keys</span>
             <h2>Upload a Hospital Bill, Prescription, or Doctor's Note to Start</h2>
             <p>Select any medical document (<strong>PNG, JPG, or PDF</strong>) and click <strong>Start Analysis</strong>. ClaimLens runs offline local OCR, verifies every rupee and line item, scores fraud risk with SHAP, and unlocks the full <strong>OCR Bill Scanner</strong>, <strong>Fraud Gauge &amp; SHAP</strong>, <strong>Golden-Set Evals</strong>, and <strong>Drift &amp; Registry</strong> pages.</p>
           </div>
@@ -615,8 +616,20 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: 
 </nav>
 <div class="toast" id="toast"></div>
 
-<script src="./offline-engine.js"></script>
 <script>
+const DEFAULT_API_BASE = ""; // Optional: set to your Hugging Face Space or Render URL (e.g. https://your-space.hf.space)
+let API_BASE = (localStorage.getItem("claimlens_api_base") || DEFAULT_API_BASE).replace(/\/+$/, "");
+function apiUrl(p) { return API_BASE + p; }
+function configureBackendUrl() {
+  const cur = API_BASE || "";
+  const entered = prompt("Paste your live ClaimLens Backend URL (Hugging Face Spaces or Render, e.g. https://your-space.hf.space). Leave blank for same-origin:", cur);
+  if (entered === null) return;
+  API_BASE = entered.trim().replace(/\/+$/, "");
+  if (API_BASE) localStorage.setItem("claimlens_api_base", API_BASE);
+  else localStorage.removeItem("claimlens_api_base");
+  toast(API_BASE ? `Connected to ${API_BASE}` : "Using same-origin backend");
+  location.reload();
+}
 const VIEW_TITLES = {
   overview: "Command Overview",
   qa: "AI Bill Q&A Assistant",
@@ -724,25 +737,25 @@ async function runStartAnalysis(openViewAfter = "studio") {
   btn2.textContent = "Scanning...";
 
   try {
-    let data = null;
-    try {
-      const fd = new FormData();
-      fd.append("file", state.stagedFile);
-      const res = await fetch("/api/claims/upload", { method: "POST", body: fd });
-      if (res.ok) data = await res.json();
-    } catch (_) {}
-
-    if (!data && window.ClaimLensOffline) {
-      const offRec = await window.ClaimLensOffline.uploadFile(state.stagedFile);
-      const offAudit = window.ClaimLensOffline.getAudit(offRec.claim_id);
-      data = { record: offRec, audit: offAudit, ocr_engine: offRec.ocr_engine };
-    }
-    if (!data) {
-      toast("Could not read file — please upload a clear PNG, JPG, or PDF bill.");
+    const fd = new FormData();
+    fd.append("file", state.stagedFile);
+    const res = await fetch(apiUrl("/api/claims/upload"), { method: "POST", body: fd, cache: "no-store" });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      toast(err.detail || "Upload failed — make sure the ClaimLens online backend is running and the scan is legible.");
       return;
     }
+    const data = await res.json();
     const rec = data.record;
-    state.uploadedClaims.unshift(rec);
+
+    // Reset staged file inputs so the next upload is always fresh and never repeats the previous bill
+    state.stagedFile = null;
+    document.getElementById("stagedFileInput").value = "";
+    document.getElementById("qaFileInput").value = "";
+    document.getElementById("stagedFileName").textContent = "Ready for another bill (PNG, JPG, PDF)";
+    document.getElementById("stagedFileSize").textContent = "";
+
+    state.uploadedClaims = [rec, ...state.uploadedClaims.filter(c => c.claim_id !== rec.claim_id)];
     state.activeId = rec.claim_id;
 
     unlockWorkbench();
@@ -750,24 +763,21 @@ async function runStartAnalysis(openViewAfter = "studio") {
     await renderClaimEverywhere(rec, data.audit);
     await Promise.all([loadEval(), loadDrift(), runCostMatrix()]);
 
-    let verdictResp = null;
-    try {
-      const vr = await fetch("/api/chat", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: "Is this bill right, wrong, or fraud?", claim_id: rec.claim_id }),
-      });
-      if (vr.ok) verdictResp = await vr.json();
-    } catch (_) {}
-    if (!verdictResp && window.ClaimLensOffline) {
-      verdictResp = window.ClaimLensOffline.chat("Is this bill right, wrong, or fraud?", rec.claim_id);
-    }
-    state.messages.push({ role: "ai", text: verdictResp.answer });
+    const vr = await fetch(apiUrl("/api/chat"), {
+      method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: "Is this bill right, wrong, or fraud?", claim_id: rec.claim_id }),
+    });
+    const verdictResp = await vr.json();
+    // Start a fresh chat thread for this newly uploaded bill so prior bill answers never bleed over
+    state.messages = [{ role: "ai", text: verdictResp.answer }];
     renderChat();
 
     const vLabel = data.audit.verdict_label || data.audit.verdict || "Analyzed";
-    toast(`Read via ${data.ocr_engine} → ${vLabel}`);
+    toast(`Freshly read ${rec.claim_id} via ${data.ocr_engine} → ${vLabel}`);
     switchView(openViewAfter);
     if (openViewAfter === "studio") triggerLaserScan();
+  } catch (err) {
+    toast("Cannot reach ClaimLens online backend. Wait 30s if Render is waking up, then retry.");
   } finally {
     btn1.disabled = false; btn2.disabled = false;
     btn1.textContent = "Start Analysis & Unlock Workbench →";
@@ -802,19 +812,13 @@ async function selectUploadedClaim(id) {
 
 async function refreshActiveClaim() {
   if (!state.activeId) return;
-  let rec = null, audit = null;
-  try {
-    const [r1, r2] = await Promise.all([
-      fetch(`/api/claims/${state.activeId}?redact_pii=${state.redactPii}`),
-      fetch(`/api/claims/${state.activeId}/audit`)
-    ]);
-    if (r1.ok && r2.ok) { rec = await r1.json(); audit = await r2.json(); }
-  } catch (_) {}
-  if ((!rec || !audit) && window.ClaimLensOffline) {
-    rec = window.ClaimLensOffline.getClaim(state.activeId, state.redactPii);
-    audit = window.ClaimLensOffline.getAudit(state.activeId);
-  }
-  if (!rec) return;
+  const [r1, r2] = await Promise.all([
+    fetch(apiUrl(`/api/claims/${state.activeId}?redact_pii=${state.redactPii}`), { cache: "no-store" }),
+    fetch(apiUrl(`/api/claims/${state.activeId}/audit`), { cache: "no-store" })
+  ]);
+  if (!r1.ok || !r2.ok) { toast("Could not refresh claim from server."); return; }
+  const rec = await r1.json();
+  const audit = await r2.json();
   const idx = state.uploadedClaims.findIndex(c => c.claim_id === rec.claim_id);
   if (idx >= 0) state.uploadedClaims[idx] = rec;
   renderClaimStrip();
@@ -851,7 +855,7 @@ async function renderClaimEverywhere(rec, audit) {
   const img = document.getElementById("billImg");
   const layer = document.getElementById("bboxLayer");
   if (rec.image_url) {
-    img.src = rec.image_url;
+    img.src = rec.image_url.startsWith("http") ? rec.image_url : apiUrl(rec.image_url);
     img.style.display = "block";
     layer.innerHTML = state.showBbox ? (rec.tokens || []).slice(0, 18).map(t => {
       const [x1, y1, x2, y2] = t.bbox;
@@ -903,18 +907,16 @@ async function askQuestion(question) {
   if (!question.trim()) return;
   state.messages.push({ role: "user", text: question });
   renderChat();
-  let data = null;
   try {
-    const res = await fetch("/api/chat", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+    const res = await fetch(apiUrl("/api/chat"), {
+      method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question, claim_id: state.activeId }),
     });
-    if (res.ok) data = await res.json();
-  } catch (_) {}
-  if (!data && window.ClaimLensOffline) {
-    data = window.ClaimLensOffline.chat(question, state.activeId);
+    const data = await res.json();
+    state.messages.push({ role: "ai", text: data.answer || "No response from server." });
+  } catch (_) {
+    state.messages.push({ role: "ai", text: "Could not reach ClaimLens online backend. Please check your internet connection and try again." });
   }
-  state.messages.push({ role: "ai", text: data ? data.answer : "Offline engine unavailable." });
   renderChat();
 }
 
@@ -929,17 +931,12 @@ document.getElementById("toggleBboxBtn").addEventListener("click", () => { state
 
 document.getElementById("extractTextBtn").addEventListener("click", async () => {
   const txt = document.getElementById("rawTextInput").value.trim();
-  let rec = null;
-  try {
-    const res = await fetch("/api/claims/extract-text", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ raw_text: txt || null, redact_pii: state.redactPii }),
-    });
-    if (res.ok) rec = await res.json();
-  } catch (_) {}
-  if (!rec && window.ClaimLensOffline) {
-    rec = window.ClaimLensOffline.extractText(txt);
-  }
+  const res = await fetch(apiUrl("/api/claims/extract-text"), {
+    method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ raw_text: txt || null, redact_pii: state.redactPii }),
+  });
+  if (!res.ok) { toast("Text parsing failed on backend."); return; }
+  const rec = await res.json();
   state.uploadedClaims.unshift(rec);
   state.activeId = rec.claim_id;
   unlockWorkbench();
@@ -958,17 +955,11 @@ async function submitReview(status) {
     total_amount: parseFloat(document.getElementById("editTotal").value),
     reviewer_notes: document.getElementById("reviewerNotes").value,
   };
-  let data = null;
-  try {
-    const res = await fetch(`/api/claims/${state.activeId}/review`, {
-      method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
-    });
-    if (res.ok) data = await res.json();
-  } catch (_) {}
-  if (!data && window.ClaimLensOffline) {
-    data = window.ClaimLensOffline.reviewClaim(state.activeId, payload);
-  }
-  toast(data && data.sent_to_label_studio ? "Saved & pushed correction to Label Studio queue!" : `Claim marked ${status}`);
+  const res = await fetch(apiUrl(`/api/claims/${state.activeId}/review`), {
+    method: "PATCH", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  toast(data.sent_to_label_studio ? "Saved & pushed correction to Label Studio queue!" : `Claim marked ${status}`);
   await refreshActiveClaim();
   await loadDrift();
 }
@@ -1015,15 +1006,10 @@ function renderFraudGaugeAndShap(rec) {
 async function runCostMatrix() {
   const missed = parseFloat(document.getElementById("missedCostInput").value) || 45000;
   const rev = parseFloat(document.getElementById("reviewCostInput").value) || 1200;
-  let d = null;
-  try {
-    const res = await fetch("/api/fraud/cost-matrix", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ missed_fraud_cost: missed, manual_review_cost: rev }),
-    });
-    if (res.ok) d = await res.json();
-  } catch (_) {}
-  if (!d && window.ClaimLensOffline) d = window.ClaimLensOffline.costMatrix(missed, rev);
+  const d = await (await fetch(apiUrl("/api/fraud/cost-matrix"), {
+    method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ missed_fraud_cost: missed, manual_review_cost: rev }),
+  })).json();
   document.getElementById("costMatrixOut").innerHTML = [
     { v: d.optimal_threshold.toFixed(2), l: "Optimal Decision Threshold" },
     { v: "₹" + Math.round(d.expected_cost_inr).toLocaleString("en-IN"), l: "Expected Residual Cost" },
@@ -1033,12 +1019,15 @@ async function runCostMatrix() {
 document.getElementById("runCostMatrixBtn").addEventListener("click", runCostMatrix);
 
 async function loadOverview() {
-  let data = null;
+  let data;
   try {
-    const res = await fetch("/api/overview");
-    if (res.ok) data = await res.json();
-  } catch (_) {}
-  if (!data && window.ClaimLensOffline) data = window.ClaimLensOffline.getOverview();
+    const res = await fetch(apiUrl("/api/overview"), { cache: "no-store" });
+    if (!res.ok) throw new Error("Backend not connected");
+    data = await res.json();
+  } catch (_) {
+    toast("Click 'Backend URL' in the top bar to connect your Hugging Face Space or Render backend.");
+    return;
+  }
   const k = data.kpis;
   const spark = `<svg width="54" height="18" viewBox="0 0 54 18" fill="none"><polyline points="2,14 14,11 26,13 38,6 52,3" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   document.getElementById("overviewKpis").innerHTML = [
@@ -1052,12 +1041,7 @@ async function loadOverview() {
 }
 
 async function loadEval() {
-  let r = null;
-  try {
-    const res = await fetch("/api/eval/report");
-    if (res.ok) r = await res.json();
-  } catch (_) {}
-  if (!r && window.ClaimLensOffline) r = window.ClaimLensOffline.getEvalReport();
+  const r = await (await fetch(apiUrl("/api/eval/report"), { cache: "no-store" })).json();
   document.getElementById("benchTableBody").innerHTML = Object.values(r.extraction_benchmark.models).map(m => `
     <tr><td><strong>${m.display_name}</strong></td><td class="mono">${m.macro_f1.toFixed(4)}</td><td class="mono">${m.invalid_json_pct}%</td><td class="mono">${m.p95_latency_ms} ms</td><td class="mono">₹${m.cost_per_doc_inr.toFixed(2)}</td></tr>
   `).join("");
@@ -1076,12 +1060,7 @@ async function loadEval() {
 }
 
 async function loadDrift() {
-  let d = null;
-  try {
-    const res = await fetch("/api/monitoring/drift");
-    if (res.ok) d = await res.json();
-  } catch (_) {}
-  if (!d && window.ClaimLensOffline) d = window.ClaimLensOffline.getDrift();
+  const d = await (await fetch(apiUrl("/api/monitoring/drift"), { cache: "no-store" })).json();
   document.getElementById("driftKpis").innerHTML = [
     { v: d.status, l: "Pipeline Status" },
     { v: d.input_amount_psi.toFixed(3), l: "Input Amount PSI" },
@@ -1110,12 +1089,7 @@ async function loadDrift() {
 }
 
 document.getElementById("retrainBtn").addEventListener("click", async () => {
-  let d = null;
-  try {
-    const res = await fetch("/api/monitoring/retrain", { method: "POST" });
-    if (res.ok) d = await res.json();
-  } catch (_) {}
-  if (!d && window.ClaimLensOffline) d = window.ClaimLensOffline.retrain();
+  const d = await (await fetch(apiUrl("/api/monitoring/retrain"), { method: "POST", cache: "no-store" })).json();
   toast(d.promoted ? `Challenger ${d.challenger.version} beat champion & promoted!` : "Challenger kept in staging");
   await loadDrift();
 });

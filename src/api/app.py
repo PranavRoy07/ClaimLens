@@ -49,6 +49,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def disable_api_cache(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/api/") or request.url.path == "/":
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return response
+
 FRAUD_ENGINE: FraudDetectionEngine | None = None
 MONITORING: MonitoringService | None = None
 CLAIMS_STORE: Dict[str, ClaimRecord] = {}
@@ -120,8 +128,8 @@ def bootstrap_state() -> None:
 
 bootstrap_state()
 
-if (DATA_DIR / "demo_images").exists():
-    app.mount("/demo-images", StaticFiles(directory=str(DATA_DIR / "demo_images")), name="demo-images")
+(DATA_DIR / "demo_images").mkdir(parents=True, exist_ok=True)
+app.mount("/demo-images", StaticFiles(directory=str(DATA_DIR / "demo_images")), name="demo-images")
 if (FRONTEND_DIR / "icons").exists():
     app.mount("/icons", StaticFiles(directory=str(FRONTEND_DIR / "icons")), name="pwa-icons")
 
@@ -129,15 +137,6 @@ if (FRONTEND_DIR / "icons").exists():
 @app.get("/manifest.json")
 def serve_manifest() -> FileResponse:
     return FileResponse(FRONTEND_DIR / "manifest.json", media_type="application/manifest+json")
-
-
-@app.get("/offline-engine.js")
-def serve_offline_engine() -> FileResponse:
-    return FileResponse(
-        FRONTEND_DIR / "offline-engine.js",
-        media_type="application/javascript",
-        headers={"Cache-Control": "no-cache"},
-    )
 
 
 @app.get("/service-worker.js")
@@ -159,7 +158,7 @@ def serve_home() -> HTMLResponse:
 
 @app.get("/api/health")
 def health() -> Dict[str, Any]:
-    return {"status": "healthy", "service": "ClaimLens Offline AI", "claims_loaded": len(CLAIMS_STORE), "offline_mode": True}
+    return {"status": "healthy", "service": "ClaimLens Online Document-AI", "claims_loaded": len(CLAIMS_STORE), "mode": "online_fastapi"}
 
 
 @app.get("/api/overview")
@@ -282,7 +281,8 @@ async def upload_claim_document(file: UploadFile = File(...)) -> Dict[str, Any]:
             ocr_out = run_offline_ocr_on_image(content)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
-        img_name = f"{new_id}.png"
+        (DATA_DIR / "demo_images").mkdir(parents=True, exist_ok=True)
+        img_name = f"{new_id}_{int(time.time() * 1000)}.png"
         (DATA_DIR / "demo_images" / img_name).write_bytes(content)
         image_url = f"/demo-images/{img_name}"
 

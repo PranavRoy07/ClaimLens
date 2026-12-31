@@ -1,8 +1,7 @@
 services:
   - type: web
-    name: claimlens-api
-    env: python
+    name: claimlens-app
+    runtime: docker
     plan: free
-    buildCommand: pip install -r requirements.txt && python -m src.eval.eval_harness
-    startCommand: uvicorn src.api.app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
+    autoDeploy: true
