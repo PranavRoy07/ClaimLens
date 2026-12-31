@@ -47,18 +47,20 @@
 
 <img src="docs/assets/pipeline-animated.svg" alt="ClaimLens 7-Stage Document-AI Pipeline" width="100%" />
 
-### Where the Backend Runs & Where Uploads Go
-- **Backend Server (`src/api/app.py`):** Runs inside a Docker container on **Render** (free Web Service) using Python 3.11 + `uvicorn` + `tesseract-ocr` + `rapidocr-onnxruntime` + `opencv-python-headless` + `pdfplumber`.
-- **Frontend & PWA (`frontend/`):** Served directly by the same FastAPI server (`/`), so your frontend and backend share one single HTTPS domain (`<your-app>.onrender.com`)—zero CORS issues and instant **Chrome `Install App ↓`** support on Android, iOS, and Desktop.
-- **User Uploads:** Sent via `POST /api/claims/upload` to the live FastAPI backend, assigned a unique timestamped filename (`CLM-OCR-XXX_<timestamp>.png`), processed fresh by real OCR + Fraud ML + SHAP, and returned immediately with `Cache-Control: no-store` so a second uploaded bill never repeats the first bill's data.
+### Where the Frontend & Backend Run (Live Production Architecture)
+- **Frontend & Installable Chrome PWA (Vercel):** Hosted at **[https://claimlens-frontend.vercel.app/](https://claimlens-frontend.vercel.app/)** (`frontend/`). Runs **real client-side OCR (`Tesseract.js` v5)** directly on your phone or laptop CPU (~3–6s with live `0% → 100%` progress) so image uploads never hit Render Free Tier CPU/RAM timeouts, while keeping your exact bill preview and word bounding boxes visible in **OCR Bill Scanner**.
+- **Backend ML & Audit API (Render Docker):** Hosted at **[https://claimlens-api-9ug1.onrender.com/](https://claimlens-api-9ug1.onrender.com/)** (`src/api/app.py`, Python 3.11 + FastAPI + `uvicorn` + `tesseract-ocr` + `rapidocr-onnxruntime` + `opencv-python-headless` + `pdfplumber`).
+- **How Every Upload Flows (Zero Repeated Data):**
+  1. **PNG / JPG bills:** Compressed cleanly on-device via `<canvas>`, scanned by **Tesseract.js v5**, and sent to **`POST /api/claims/extract-text`** on Render, where the upgraded medical parser, Pydantic v2 validation, **GBDT + Isolation Forest + Platt calibration + SHAP**, arithmetic/GST audit, AI Q&A, and MLOps drift logging run in **under 1 second** (`Cache-Control: no-store`).
+  2. **PDF bills (and server fallback):** Sent to **`POST /api/claims/upload`**, executed non-blocking via FastAPI's `run_in_threadpool` with `pdfplumber` / `pypdf` and a cached `RapidOCR` singleton.
 
 ```mermaid
 flowchart LR
-    U["Phone / Laptop Chrome<br/>(Installable PWA)"] -->|HTTPS POST /api/claims/upload| R["Render Cloud Container<br/>(FastAPI + Docker)"]
-    R --> O["OpenCV + RapidOCR<br/>+ Tesseract + pdfplumber"]
-    O --> S["Pydantic v2 Schema<br/>& Auto-Repair"]
-    S --> A["Arithmetic & GST Audit<br/>+ AI Bill Q&A Engine"]
-    S --> F["GBDT + Isolation Forest<br/>+ Diverging SHAP"]
+    U["Phone / Laptop Chrome<br/>(Vercel PWA + Tesseract.js v5)"] -->|HTTPS POST /api/claims/extract-text| R["Render Cloud Container<br/>(FastAPI + Docker)"]
+    U -.->|PDF Fallback /api/claims/upload| R
+    R --> P["Flexible Medical Bill Parser<br/>+ Pydantic v2 Auto-Repair"]
+    P --> A["Arithmetic & GST Audit<br/>+ AI Bill Q&A Engine"]
+    P --> F["GBDT + Isolation Forest<br/>+ Diverging SHAP"]
     A --> U
     F --> U
 ```
@@ -146,23 +148,20 @@ flowchart LR
 
 <img src="docs/assets/divider-pulse.svg" alt="Medical ECG divider" width="100%" />
 
-## 🚀 Deploy Online on Render & Install from Chrome
+## 🚀 Live Deployment Steps & Production Engineering Fixes
 
-1. **Push to GitHub** from VS Code PowerShell:
-   ```powershell
-   git add .
-   git commit -m "ClaimLens: Online Full-Stack FastAPI + Real OCR + Chrome PWA"
-   git push
-   ```
-2. **Deploy Full-Stack Backend + Frontend on Render (Free)**
-   - Go to **Render → New + → Web Service** (or **Blueprint** using `render.yaml`).
-   - Connect your `ClaimLens` GitHub repository.
-   - Choose **Runtime: Docker**, **Instance Type: Free**, and click **Create Web Service**.
-   - Render builds `Dockerfile` (Python + Tesseract + RapidOCR + OpenCV) and gives you one live HTTPS URL (`<your-app>.onrender.com`).
-3. **Download / Install Directly from Chrome (Phone or PC)**
-   - Open your Render HTTPS URL in **Chrome** on Android, iOS, or Laptop.
-   - Click **`Install App ↓`** in the top-right header (or **⋮ → Install app**).
-   - Every uploaded PNG/JPG/PDF now runs live through **real Python OCR + Fraud ML + SHAP** on your Render cloud backend!
+1. **GitHub + CI/CD Evaluation Gate (`ClaimLens CI & Evaluation Gate`)**
+   - Connected the repository (`https://github.com/PranavRoy07/ClaimLens`) to GitHub Actions to run unit tests (`tests/test_pipeline.py`) and the 165-document golden-set evaluation gate on every push.
+2. **Backend Deployment on Render (Docker Web Service)**
+   - Deployed `Dockerfile` + `render.yaml` (`runtime: docker`) to **[https://claimlens-api-9ug1.onrender.com/](https://claimlens-api-9ug1.onrender.com/)**.
+   - Added `Cache-Control: no-store` middleware, non-blocking `run_in_threadpool` OCR execution, and a cached `RapidOCR` singleton.
+3. **Frontend & PWA Deployment on Vercel**
+   - Deployed `frontend/` to **[https://claimlens-frontend.vercel.app/](https://claimlens-frontend.vercel.app/)**, wired directly to the live Render API (`DEFAULT_API_BASE = "https://claimlens-api-9ug1.onrender.com"`), with automatic `/api/health` pre-wake on page load and pass-through Service Worker (`v5`).
+4. **Key Production Fixes Completed Before Launch**
+   - **Eliminated Repeated Demo Data:** Removed the offline JS fallback (`offline-engine.js`) and stale caches so every uploaded bill parses its own fresh content.
+   - **Eliminated Render Free 90s Mobile Timeout:** Moved heavy PNG/JPG OCR to **browser-side Tesseract.js v5** (~3–6s on phone/laptop CPU) and routed extracted text to Render's `/api/claims/extract-text` (<1s ML fraud/SHAP/audit), keeping full mobile Chrome reliability.
+   - **Upgraded Real-World & AI Bill Parser (`src/pipeline/local_ocr.py`):** Expanded parsing for `Name:`, `Age/Sex: 45/M`, `Bill/Invoice/UHID No`, multi-format dates, integer + decimal currency amounts (`₹`, `Rs.`, `INR`, `$`), and `CGST/SGST/GST` totals so real hospital bills and AI-generated bills each produce accurate fields and distinct fraud risk scores.
+   - **UI & Mobile Polish:** Kept **Start Analysis** disabled until a new file is staged, unlocked all workbench tabs immediately on completion, and verified identical results across Desktop Chrome and Mobile Chrome PWA (`Install App ↓`).
 
 ---
 
