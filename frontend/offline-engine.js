@@ -1,4 +1,4 @@
-/* ClaimLens 100% Standalone In-Browser Offline AI Engine
+﻿/* ClaimLens 100% Standalone In-Browser Offline AI Engine
  * Runs OCR parsing, arithmetic/GST audit, fraud scoring + SHAP, Cost-Matrix optimization,
  * PII masking, Drift/Registry telemetry, and Universal Q&A completely inside the browser
  * with ZERO laptop, ZERO Python server, ZERO internet, and ZERO API keys required.
@@ -115,11 +115,10 @@
     "Grand Total: INR 41100.00",
   ].join("\n");
 
-  function loadStore() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (_) {}
+  let MEMORY_STORE = null;
+  const MEMORY_IMAGES = {};
+
+  function defaultStore() {
     return {
       claims: {},
       traces: [],
@@ -138,9 +137,37 @@
     };
   }
 
-  function saveStore(store) {
+  function loadStore() {
+    if (MEMORY_STORE) return MEMORY_STORE;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        MEMORY_STORE = JSON.parse(raw);
+        return MEMORY_STORE;
+      }
+    } catch (_) {}
+    MEMORY_STORE = defaultStore();
+    return MEMORY_STORE;
+  }
+
+  function saveStore(store) {
+    MEMORY_STORE = store;
+    try {
+      // Strip large base64 image blobs before writing to localStorage to prevent 5MB QuotaExceededError
+      const slim = {
+        claims: {},
+        traces: (store.traces || []).slice(0, 50),
+        registry: store.registry,
+      };
+      for (const [k, v] of Object.entries(store.claims || {})) {
+        const copy = Object.assign({}, v);
+        if (copy.image_url && String(copy.image_url).startsWith("data:")) {
+          MEMORY_IMAGES[k] = copy.image_url;
+          copy.image_url = null;
+        }
+        slim.claims[k] = copy;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
     } catch (_) {}
   }
 
@@ -274,7 +301,7 @@
       total_amount: round2(grandTotal),
       scan_quality: scanQuality,
       line_items: lineItems,
-      field_confidence: {
+      field_confidences: {
         patient_name: patientMatch ? Math.min(0.98, avgConf) : 0.62,
         hospital_name: 0.96,
         policy_number: policyMatch ? 0.95 : 0.65,
@@ -376,12 +403,18 @@
     })).sort((a, b) => Math.abs(b.shap_value) - Math.abs(a.shap_value));
 
     return {
-      gbdt_score: Number(gbdtScore.toFixed(4)),
-      isolation_forest_score: Number(isoScore.toFixed(4)),
+      gbdt_probability: Number(gbdtScore.toFixed(4)),
+      isolation_anomaly_score: Number(isoScore.toFixed(4)),
       calibrated_probability: Number(calibrated.toFixed(4)),
-      optimal_threshold: threshold,
+      threshold_used: threshold,
       flagged,
       risk_level: riskLevel,
+      triggered_rules: rules,
+      shap_explanations: topFactors,
+      // Keep legacy aliases for Q&A helpers
+      gbdt_score: Number(gbdtScore.toFixed(4)),
+      isolation_forest_score: Number(isoScore.toFixed(4)),
+      optimal_threshold: threshold,
       rule_hits: rules,
       top_factors: topFactors,
     };
@@ -417,13 +450,17 @@
         : "RIGHT — VERIFIED CLEAN";
 
     return {
+      verdict: verdictCode,
       verdict_code: verdictCode,
-      verdict: verdictLabel,
+      verdict_label: verdictLabel,
+      computed_line_sum: lineSum,
       line_items_sum: lineSum,
       tax_amount: tax,
       expected_grand_total: expectedTotal,
       claimed_grand_total: claimedTotal,
+      total_difference_inr: diff,
       arithmetic_difference: diff,
+      math_ok: Math.abs(diff) <= 1,
       issues,
     };
   }
@@ -506,7 +543,7 @@
       : "- ✅ No arithmetic mismatches, duplicates, or upcoding outliers found.";
     return {
       answer:
-        `### Verdict: ${audit.verdict}\n` +
+        `### Verdict: ${audit.verdict_label}\n` +
         `- **Claim:** \`${rec.claim_id}\` — **${c.patient_name}** at **${c.hospital_name}**\n` +
         `- **Fraud Risk:** **${rec.fraud.risk_level}** — Calibrated probability **${(rec.fraud.calibrated_probability * 100).toFixed(1)}%** (GBDT: ${(rec.fraud.gbdt_score * 100).toFixed(1)}%, IsoForest: ${(rec.fraud.isolation_forest_score * 100).toFixed(1)}%, Threshold: ${(rec.fraud.optimal_threshold * 100).toFixed(1)}%)\n` +
         `- **Math Verification:** Line items ${formatINR(audit.line_items_sum)} + Tax ${formatINR(audit.tax_amount)} = **${formatINR(audit.expected_grand_total)}** vs. Claimed **${formatINR(audit.claimed_grand_total)}** (Diff: \`${formatINR(audit.arithmetic_difference)}\`)\n\n` +
@@ -593,6 +630,7 @@
       fraud,
     };
 
+    if (imageDataUrl) MEMORY_IMAGES[newId] = imageDataUrl;
     store.claims[newId] = rec;
     store.traces.unshift({
       trace_id: `tr_${1000 + store.traces.length + 1}`,
@@ -627,6 +665,7 @@
       tokens: [],
       fraud,
     };
+    if (imageDataUrl) MEMORY_IMAGES[newId] = imageDataUrl;
     store.claims[newId] = rec;
     store.traces.unshift({
       trace_id: `tr_${1000 + store.traces.length + 1}`,
@@ -697,7 +736,9 @@
       const store = loadStore();
       const rec = store.claims[id];
       if (!rec) return null;
-      return redact ? redactClaimPii(rec) : rec;
+      const out = redact ? redactClaimPii(rec) : Object.assign({}, rec);
+      if (!out.image_url && MEMORY_IMAGES[id]) out.image_url = MEMORY_IMAGES[id];
+      return out;
     },
     getAudit(id) {
       const rec = this.getClaim(id, false);
