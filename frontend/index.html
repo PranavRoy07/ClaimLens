@@ -427,7 +427,7 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: 
       <section id="view-qa" class="view">
         <div class="panel">
           <div class="panel-head">
-            <h2>AI Bill Q&amp;A Assistant (100% Offline)</h2>
+            <h2>AI Bill Q&amp;A Assistant</h2>
             <span id="qaVerdictBadge" class="stamp LOW">READY TO CHAT</span>
           </div>
           <div class="qa-layout">
@@ -939,7 +939,8 @@ async function runStartAnalysis(openViewAfter = "studio") {
   } catch (err) {
     toast(err && err.name === "AbortError" ? "Render waking up — tap Start Analysis once more." : `Backend error: ${err && err.message ? err.message : "Render waking up — retry in 15s"}`);
   } finally {
-    btn1.disabled = false; btn2.disabled = false;
+    const hasFile = Boolean(state.stagedFile);
+    btn1.disabled = !hasFile; btn2.disabled = !hasFile;
     btn1.textContent = "Start Analysis & Unlock Workbench →";
     btn2.textContent = "Start Analysis →";
   }
