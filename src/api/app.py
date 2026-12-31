@@ -275,10 +275,12 @@ async def upload_claim_document(file: UploadFile = File(...)) -> Dict[str, Any]:
     image_url = None
 
     if is_pdf:
-        ocr_out = extract_text_from_pdf_bytes(content)
+        from fastapi.concurrency import run_in_threadpool
+        ocr_out = await run_in_threadpool(extract_text_from_pdf_bytes, content)
     else:
         try:
-            ocr_out = run_offline_ocr_on_image(content)
+            from fastapi.concurrency import run_in_threadpool
+            ocr_out = await run_in_threadpool(run_offline_ocr_on_image, content)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
         (DATA_DIR / "demo_images").mkdir(parents=True, exist_ok=True)

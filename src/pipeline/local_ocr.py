@@ -21,6 +21,8 @@ from PIL import Image
 from src.pipeline.preprocess import preprocess_image_bytes
 from src.schemas import BoundingBoxToken, ExtractedClaim, validate_and_repair_claim
 
+_RAPID_OCR_INSTANCE = None
+
 
 def _configure_tesseract_windows() -> str | None:
     """Locate tesseract executable on PATH or standard Windows install directories."""
@@ -88,8 +90,11 @@ def run_offline_ocr_on_image(image_bytes: bytes) -> Dict[str, Any]:
     # Engine 2: RapidOCR (pure pip ONNX offline OCR — works on Windows with zero system binary)
     if not raw_text.strip():
         try:
-            from rapidocr_onnxruntime import RapidOCR
-            ocr = RapidOCR()
+            global _RAPID_OCR_INSTANCE
+            if _RAPID_OCR_INSTANCE is None:
+                from rapidocr_onnxruntime import RapidOCR
+                _RAPID_OCR_INSTANCE = RapidOCR()
+            ocr = _RAPID_OCR_INSTANCE
             result, _ = ocr(rgb)
             if result:
                 lines = []

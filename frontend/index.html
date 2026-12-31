@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -10,7 +10,8 @@
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
 <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-<title>ClaimLens — Offline Clinical Document-AI &amp; Fraud Workbench</title>
+<title>ClaimLens — Clinical Document-AI &amp; Fraud Workbench</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 <style>
 /* ========== UNIFIED LIGHT MEDICAL PALETTE (WHITE + BLUE + GREEN + RED) & SINGLE MEDICAL EDITORIAL FONT ========== */
 :root {
@@ -661,6 +662,7 @@ const state = {
   unlocked: false,
   stagedFile: null,
   uploadedClaims: [],
+  localMedia: {},
   activeId: null,
   showBbox: true,
   redactPii: false,
@@ -736,11 +738,10 @@ async function runStartAnalysis(openViewAfter = "studio") {
   const btn1 = document.getElementById("startAnalysisBtn");
   const btn2 = document.getElementById("qaStartBtn");
   btn1.disabled = true; btn2.disabled = true;
-  btn1.textContent = "Uploading & Running Cloud OCR (may take 15-40s on Render wake-up)...";
+  btn1.textContent = "Preparing bill image...";
   btn2.textContent = "Scanning...";
 
-  async function compressMobileImage(file) {
-    if (!file || !file.type || !file.type.startsWith("image/") || file.size < 350000) return file;
+  async function prepareImageForOcr(file) {
     return new Promise((resolve) => {
       const img = new Image();
       const url = URL.createObjectURL(file);
@@ -754,33 +755,154 @@ async function runStartAnalysis(openViewAfter = "studio") {
           }
           const c = document.createElement("canvas");
           c.width = w; c.height = h;
-          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL("image/jpeg", 0.88);
           c.toBlob((blob) => {
             URL.revokeObjectURL(url);
-            resolve(blob ? new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" }) : file);
+            resolve({
+              dataUrl, w, h,
+              file: blob ? new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" }) : file
+            });
           }, "image/jpeg", 0.86);
-        } catch (_) { URL.revokeObjectURL(url); resolve(file); }
+        } catch (_) { URL.revokeObjectURL(url); resolve({ dataUrl: null, w: 820, h: 1080, file }); }
       };
-      img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve({ dataUrl: null, w: 820, h: 1080, file }); };
       img.src = url;
     });
   }
 
-  try {
-    const uploadFile = await compressMobileImage(state.stagedFile);
-    const fd = new FormData();
-    fd.append("file", uploadFile);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 90000);
-    const res = await fetch(apiUrl("/api/claims/upload"), { method: "POST", body: fd, cache: "no-store", signal: controller.signal });
-    clearTimeout(timer);
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      toast(err.detail || `Server error (${res.status}) — please try again in 10 seconds.`);
-      return;
+  function inferTokenField(txt) {
+    const low = (txt || "").toLowerCase();
+    if (/\b(patient|name|mr|mrs|ms)\b/.test(low)) return "patient_name";
+    if (/\b(hospital|clinic|medical|care)\b/.test(low)) return "hospital_name";
+    if (/\b(total|subtotal|gst|amount|inr|rs)\b|₹/.test(low)) return "total_amount";
+    if (/\b(icd|[a-z]\d{2}(\.\d+)?)\b/.test(low)) return "diagnosis_code";
+    if (/\b(policy|claim|uhid|id)\b/.test(low)) return "policy_number";
+    return "line_item";
+  }
+
+  async function postJsonWithWakeRetry(path, payload) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 55000);
+      try {
+        const res = await fetch(apiUrl(path), {
+          method: "POST",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (res.ok) return await res.json();
+        if (attempt === 1 && res.status >= 500) {
+          btn1.textContent = "Waking Render cloud ML engine...";
+          await new Promise(r => setTimeout(r, 2500));
+          continue;
+        }
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || `Server error (${res.status})`);
+      } catch (e) {
+        clearTimeout(timer);
+        if (attempt === 1) {
+          btn1.textContent = "Waking Render cloud ML engine (retrying)...";
+          await new Promise(r => setTimeout(r, 2500));
+          continue;
+        }
+        throw e;
+      }
     }
-    const data = await res.json();
-    const rec = data.record;
+  }
+
+  try {
+    const file = state.stagedFile;
+    const isImage = (file.type && file.type.startsWith("image/")) || /\.(png|jpe?g|webp|bmp)$/i.test(file.name || "");
+    let rec = null;
+    let audit = null;
+    let ocrEngineUsed = "cloud_ocr";
+
+    if (isImage && window.Tesseract) {
+      const prep = await prepareImageForOcr(file);
+      btn1.textContent = "Reading bill text (0%)...";
+      btn2.textContent = "OCR 0%...";
+      try {
+        const ocrRes = await window.Tesseract.recognize(prep.dataUrl || prep.file, "eng", {
+          logger: (m) => {
+            if (m && m.status === "recognizing text" && typeof m.progress === "number") {
+              const pct = Math.round(m.progress * 100);
+              btn1.textContent = `Reading bill text (${pct}%)...`;
+              btn2.textContent = `OCR ${pct}%...`;
+            }
+          }
+        });
+        const extractedText = (ocrRes && ocrRes.data && ocrRes.data.text ? ocrRes.data.text : "").trim();
+        if (extractedText.length >= 12) {
+          btn1.textContent = "Scoring Fraud, SHAP & Audit on Render...";
+          btn2.textContent = "Analyzing...";
+          const words = (ocrRes.data && ocrRes.data.words) ? ocrRes.data.words : [];
+          const tokens = words
+            .filter(w => w && (w.text || "").trim() && (w.confidence || 0) >= 35 && w.bbox)
+            .slice(0, 40)
+            .map(w => ({
+              text: w.text.trim(),
+              field: inferTokenField(w.text),
+              bbox: [w.bbox.x0, w.bbox.y0, w.bbox.x1, w.bbox.y1],
+              confidence: Math.round(Math.min(1, Math.max(0, (w.confidence || 80) / 100)) * 1000) / 1000
+            }));
+
+          rec = await postJsonWithWakeRetry("/api/claims/extract-text", {
+            raw_text: extractedText,
+            scan_quality: "clean",
+            redact_pii: state.redactPii
+          });
+          const auditRes = await fetch(apiUrl(`/api/claims/${rec.claim_id}/audit`), { cache: "no-store" });
+          audit = auditRes.ok ? await auditRes.json() : {
+            verdict: rec.fraud.flagged ? "FRAUD_ALERT" : "VERIFIED_OK",
+            verdict_label: rec.fraud.flagged ? "HIGH FRAUD RISK" : "VERIFIED CLEAN",
+            computed_line_sum: rec.extracted.subtotal || rec.extracted.total_amount || 0,
+            expected_grand_total: rec.extracted.total_amount || 0,
+            claimed_grand_total: rec.extracted.total_amount || 0,
+            math_ok: true,
+            total_difference_inr: 0,
+            issues: []
+          };
+          ocrEngineUsed = "tesseract_browser_ocr + render_ml";
+          rec.ocr_engine = ocrEngineUsed;
+          if (prep.dataUrl) {
+            rec.image_url = prep.dataUrl;
+            rec.tokens = tokens;
+            rec._imgW = prep.w;
+            rec._imgH = prep.h;
+            state.localMedia[rec.claim_id] = { image_url: prep.dataUrl, tokens, w: prep.w, h: prep.h, ocr_engine: ocrEngineUsed };
+          }
+        }
+      } catch (ocrErr) {
+        console.warn("Browser OCR fallback to server:", ocrErr);
+      }
+    }
+
+    if (!rec) {
+      btn1.textContent = "Uploading & Running Cloud OCR on Render...";
+      const uploadFile = isImage ? (await prepareImageForOcr(file)).file : file;
+      const fd = new FormData();
+      fd.append("file", uploadFile);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 90000);
+      const res = await fetch(apiUrl("/api/claims/upload"), { method: "POST", body: fd, cache: "no-store", signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        toast(err.detail || `Server error (${res.status}) — please try again in 10 seconds.`);
+        return;
+      }
+      const data = await res.json();
+      rec = data.record;
+      audit = data.audit;
+      ocrEngineUsed = data.ocr_engine || rec.ocr_engine;
+    }
 
     state.stagedFile = null;
     document.getElementById("stagedFileInput").value = "";
@@ -793,15 +915,13 @@ async function runStartAnalysis(openViewAfter = "studio") {
 
     unlockWorkbench();
     renderClaimStrip();
-    await renderClaimEverywhere(rec, data.audit);
-    // Navigate forward immediately so secondary panel loads can never block the user
+    await renderClaimEverywhere(rec, audit);
     switchView(openViewAfter);
     if (openViewAfter === "studio") triggerLaserScan();
 
-    const vLabel = data.audit.verdict_label || data.audit.verdict || "Analyzed";
-    toast(`Read ${rec.claim_id} via ${data.ocr_engine} → ${vLabel}`);
+    const vLabel = audit.verdict_label || audit.verdict || "Analyzed";
+    toast(`Read ${rec.claim_id} via ${ocrEngineUsed} → ${vLabel}`);
 
-    // Populate secondary tabs & initial AI verdict in parallel without blocking navigation
     Promise.allSettled([
       loadEval(),
       loadDrift(),
@@ -817,7 +937,7 @@ async function runStartAnalysis(openViewAfter = "studio") {
       })
     ]);
   } catch (err) {
-    toast(err && err.name === "AbortError" ? "Render timed out (90s) — tap Start Analysis once more now that the server is awake." : `Backend error: ${err && err.message ? err.message : "Render waking up — retry in 20s"}`);
+    toast(err && err.name === "AbortError" ? "Render waking up — tap Start Analysis once more." : `Backend error: ${err && err.message ? err.message : "Render waking up — retry in 15s"}`);
   } finally {
     btn1.disabled = false; btn2.disabled = false;
     btn1.textContent = "Start Analysis & Unlock Workbench →";
@@ -859,6 +979,14 @@ async function refreshActiveClaim() {
   if (!r1.ok || !r2.ok) { toast("Could not refresh claim from server."); return; }
   const rec = await r1.json();
   const audit = await r2.json();
+  const lm = state.localMedia && state.localMedia[rec.claim_id];
+  if (lm) {
+    if (!rec.image_url && lm.image_url) rec.image_url = lm.image_url;
+    if ((!rec.tokens || !rec.tokens.length) && lm.tokens) rec.tokens = lm.tokens;
+    if (lm.w) rec._imgW = lm.w;
+    if (lm.h) rec._imgH = lm.h;
+    if (lm.ocr_engine) rec.ocr_engine = lm.ocr_engine;
+  }
   const idx = state.uploadedClaims.findIndex(c => c.claim_id === rec.claim_id);
   if (idx >= 0) state.uploadedClaims[idx] = rec;
   renderClaimStrip();
@@ -895,11 +1023,11 @@ async function renderClaimEverywhere(rec, audit) {
   const img = document.getElementById("billImg");
   const layer = document.getElementById("bboxLayer");
   if (rec.image_url) {
-    img.src = rec.image_url.startsWith("http") ? rec.image_url : apiUrl(rec.image_url);
+    const isDirectUrl = rec.image_url.startsWith("http") || rec.image_url.startsWith("data:") || rec.image_url.startsWith("blob:"); img.src = isDirectUrl ? rec.image_url : apiUrl(rec.image_url);
     img.style.display = "block";
     layer.innerHTML = state.showBbox ? (rec.tokens || []).slice(0, 18).map(t => {
       const [x1, y1, x2, y2] = t.bbox;
-      return `<div class="bbox" style="left:${(x1/820)*100}%;top:${(y1/1080)*100}%;width:${((x2-x1)/820)*100}%;height:${((y2-y1)/1080)*100}%;"><span>${t.field}</span></div>`;
+      return `<div class="bbox" style="left:${(x1/(rec._imgW||820))*100}%;top:${(y1/(rec._imgH||1080))*100}%;width:${((x2-x1)/(rec._imgW||820))*100}%;height:${((y2-y1)/(rec._imgH||1080))*100}%;"><span>${t.field}</span></div>`;
     }).join("") : "";
   } else {
     img.style.display = "none";
