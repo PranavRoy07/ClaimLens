@@ -15,11 +15,11 @@
 </table>
 
 <p>
+  <a href="https://claimlens-frontend.vercel.app/"><b>🚀 Live App (Vercel)</b></a> ·
+  <a href="https://claimlens-api-9ug1.onrender.com/"><b>⚙️ Live Backend (Render)</b></a> ·
   <a href="#-live-visual-walkthrough-7-screenshots"><b>Visual Walkthrough</b></a> ·
   <a href="#-how-claimlens-works-online"><b>Architecture</b></a> ·
-  <a href="#-deploy-online-on-render--install-from-chrome"><b>Deploy &amp; Chrome Install</b></a> ·
-  <a href="#-benchmarks--golden-set-results"><b>Benchmarks</b></a> ·
-  <a href="#-run-locally-in-vs-code"><b>Local Dev</b></a>
+  <a href="#-benchmarks--golden-set-results"><b>Benchmarks</b></a>
 </p>
 
 </div>

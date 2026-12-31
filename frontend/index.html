@@ -617,7 +617,8 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: 
 <div class="toast" id="toast"></div>
 
 <script>
-const DEFAULT_API_BASE = "https://claimlens-api.onrender.com"; // Optional: set to your Hugging Face Space or Render URL (e.g. https://your-space.hf.space)
+const IS_LOCAL_OR_RENDER = ["127.0.0.1", "localhost", "claimlens-api-9ug1.onrender.com"].includes(location.hostname);
+const DEFAULT_API_BASE = IS_LOCAL_OR_RENDER ? "" : "https://claimlens-api-9ug1.onrender.com";
 let API_BASE = (localStorage.getItem("claimlens_api_base") || DEFAULT_API_BASE).replace(/\/+$/, "");
 function apiUrl(p) { return API_BASE + p; }
 function configureBackendUrl() {
