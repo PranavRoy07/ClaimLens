@@ -42,6 +42,11 @@ def run_offline_ocr_on_image(image_bytes: bytes) -> Dict[str, Any]:
     """Run OpenCV preprocessing + 100% offline local OCR (Tesseract or RapidOCR) on an image."""
     processed_bgr, diagnostics = preprocess_image_bytes(image_bytes)
     rgb = cv2.cvtColor(processed_bgr, cv2.COLOR_BGR2RGB)
+    # Resize huge images (>1600px) to keep Render Free (512MB RAM / 0.1 CPU) fast and prevent OOM/timeouts
+    h0, w0 = rgb.shape[:2]
+    if max(h0, w0) > 1600:
+        scale = 1600.0 / max(h0, w0)
+        rgb = cv2.resize(rgb, (int(w0 * scale), int(h0 * scale)), interpolation=cv2.INTER_AREA)
     pil_img = Image.fromarray(rgb)
 
     raw_text = ""
@@ -49,20 +54,22 @@ def run_offline_ocr_on_image(image_bytes: bytes) -> Dict[str, Any]:
     engine_used = "none"
     avg_conf = 0.0
 
-    # Engine 1: Local Tesseract via pytesseract
+    # Engine 1: Local Tesseract via pytesseract (single pass for speed & low RAM)
     tess_cmd = _configure_tesseract_windows()
     if tess_cmd:
         try:
             import pytesseract
             pytesseract.pytesseract.tesseract_cmd = tess_cmd
             data = pytesseract.image_to_data(pil_img, output_type=pytesseract.Output.DICT, config="--psm 6")
-            raw_text = pytesseract.image_to_string(pil_img, config="--psm 6")
             confs = []
+            lines_map: Dict[Tuple[int, int, int], List[str]] = {}
             n = len(data["text"])
             for i in range(n):
                 txt = (data["text"][i] or "").strip()
                 conf_raw = float(data["conf"][i]) if str(data["conf"][i]).lstrip("-").replace(".", "", 1).isdigit() else -1.0
-                if txt and conf_raw >= 25:
+                if txt and conf_raw >= 20:
+                    key = (int(data["block_num"][i]), int(data["par_num"][i]), int(data["line_num"][i]))
+                    lines_map.setdefault(key, []).append(txt)
                     x, y, w, h = int(data["left"][i]), int(data["top"][i]), int(data["width"][i]), int(data["height"][i])
                     c_norm = round(min(1.0, max(0.0, conf_raw / 100.0)), 3)
                     confs.append(c_norm)
@@ -72,6 +79,7 @@ def run_offline_ocr_on_image(image_bytes: bytes) -> Dict[str, Any]:
                         "bbox": [x, y, x + w, y + h],
                         "confidence": c_norm,
                     })
+            raw_text = "\n".join(" ".join(words) for _, words in sorted(lines_map.items()))
             avg_conf = round(float(np.mean(confs)), 3) if confs else 0.85
             engine_used = "tesseract_local"
         except Exception:

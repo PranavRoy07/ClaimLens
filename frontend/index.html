@@ -619,6 +619,8 @@ th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: 
 <script>
 const IS_LOCAL_OR_RENDER = ["127.0.0.1", "localhost", "claimlens-api-9ug1.onrender.com"].includes(location.hostname);
 const DEFAULT_API_BASE = IS_LOCAL_OR_RENDER ? "" : "https://claimlens-api-9ug1.onrender.com";
+// Auto-clear stale placeholder URL if previously saved in localStorage
+if (localStorage.getItem("claimlens_api_base") === "https://claimlens-api.onrender.com") localStorage.removeItem("claimlens_api_base");
 let API_BASE = (localStorage.getItem("claimlens_api_base") || DEFAULT_API_BASE).replace(/\/+$/, "");
 function apiUrl(p) { return API_BASE + p; }
 function configureBackendUrl() {
@@ -734,22 +736,24 @@ async function runStartAnalysis(openViewAfter = "studio") {
   const btn1 = document.getElementById("startAnalysisBtn");
   const btn2 = document.getElementById("qaStartBtn");
   btn1.disabled = true; btn2.disabled = true;
-  btn1.textContent = "Scanning with Offline Local OCR...";
+  btn1.textContent = "Uploading & Running Cloud OCR (may take 15-40s on Render wake-up)...";
   btn2.textContent = "Scanning...";
 
   try {
     const fd = new FormData();
     fd.append("file", state.stagedFile);
-    const res = await fetch(apiUrl("/api/claims/upload"), { method: "POST", body: fd, cache: "no-store" });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 90000);
+    const res = await fetch(apiUrl("/api/claims/upload"), { method: "POST", body: fd, cache: "no-store", signal: controller.signal });
+    clearTimeout(timer);
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      toast(err.detail || "Upload failed — make sure the ClaimLens online backend is running and the scan is legible.");
+      toast(err.detail || `Server error (${res.status}) — please try again in 10 seconds.`);
       return;
     }
     const data = await res.json();
     const rec = data.record;
 
-    // Reset staged file inputs so the next upload is always fresh and never repeats the previous bill
     state.stagedFile = null;
     document.getElementById("stagedFileInput").value = "";
     document.getElementById("qaFileInput").value = "";
@@ -762,23 +766,30 @@ async function runStartAnalysis(openViewAfter = "studio") {
     unlockWorkbench();
     renderClaimStrip();
     await renderClaimEverywhere(rec, data.audit);
-    await Promise.all([loadEval(), loadDrift(), runCostMatrix()]);
-
-    const vr = await fetch(apiUrl("/api/chat"), {
-      method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: "Is this bill right, wrong, or fraud?", claim_id: rec.claim_id }),
-    });
-    const verdictResp = await vr.json();
-    // Start a fresh chat thread for this newly uploaded bill so prior bill answers never bleed over
-    state.messages = [{ role: "ai", text: verdictResp.answer }];
-    renderChat();
-
-    const vLabel = data.audit.verdict_label || data.audit.verdict || "Analyzed";
-    toast(`Freshly read ${rec.claim_id} via ${data.ocr_engine} → ${vLabel}`);
+    // Navigate forward immediately so secondary panel loads can never block the user
     switchView(openViewAfter);
     if (openViewAfter === "studio") triggerLaserScan();
+
+    const vLabel = data.audit.verdict_label || data.audit.verdict || "Analyzed";
+    toast(`Read ${rec.claim_id} via ${data.ocr_engine} → ${vLabel}`);
+
+    // Populate secondary tabs & initial AI verdict in parallel without blocking navigation
+    Promise.allSettled([
+      loadEval(),
+      loadDrift(),
+      runCostMatrix(),
+      fetch(apiUrl("/api/chat"), {
+        method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: "Is this bill right, wrong, or fraud?", claim_id: rec.claim_id }),
+      }).then(r => r.json()).then(verdictResp => {
+        if (verdictResp && verdictResp.answer) {
+          state.messages = [{ role: "ai", text: verdictResp.answer }];
+          renderChat();
+        }
+      })
+    ]);
   } catch (err) {
-    toast("Cannot reach ClaimLens online backend. Wait 30s if Render is waking up, then retry.");
+    toast(err && err.name === "AbortError" ? "Render timed out (90s) — tap Start Analysis once more now that the server is awake." : `Backend error: ${err && err.message ? err.message : "Render waking up — retry in 20s"}`);
   } finally {
     btn1.disabled = false; btn2.disabled = false;
     btn1.textContent = "Start Analysis & Unlock Workbench →";
